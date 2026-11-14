@@ -1,0 +1,37 @@
+# Game data is local-only. Keep this repository source-only.
+game/**
+!game/README.md
+
+# Large/generated analysis outputs
+analysis/raw/**
+analysis/dumps/**
+build/
+out/
+.cache/
+.vs/
+.vscode/
+*.bin
+*.xex
+*.elf
+*.iso
+*.pkg
+*.stfs
+*.con
+*.live
+*.pdb
+*.exe
+*.dll
+*.lib
+*.obj
+*.o
+
+# Python/local tooling
+.venv/
+__pycache__/
+*.pyc
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+*.user
+*.suo
