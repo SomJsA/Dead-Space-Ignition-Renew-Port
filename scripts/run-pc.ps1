@@ -9,3 +9,4 @@ if (-not $GameRoot) { $GameRoot = Join-Path $repo 'game\unpacked' }
 if (-not (Test-Path -LiteralPath $exe)) { throw "Build not found: $exe" }
 & $exe "--title.game_root=$GameRoot"
 exit $LASTEXITCODE
+

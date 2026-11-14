@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-15",
+  "parser": "D221/x360-rs",
+  "parser_commit": "7d108fbdcd85ada6fb6885de17c5203e3663a194",
+  "verify": "OK",
+  "verified_blocks": 426260,
+  "verified_tables": 2524,
+  "directory_entries": 346,
+  "canonical_root": "game/x360rs_verified/58410A7B",
+  "single_xpac": "Resource/Audio.xpac",
+  "missing_expected": [
+    "Resource/fe.xpac",
+    "Resource/packfile.xpac",
+    "Resource/RadialBlurParams.dat",
+    "Resource/Audio/reverb_xaudio2.cfg",
+    "Resource/Audio/music/music.xml",
+    "Update/Resource/updatedscripts.xpac"
+  ],
+  "smoke_with_verified_root": "same runtime initialization and same missing-path set"
+}
