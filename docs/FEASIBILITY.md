@@ -1,5 +1,9 @@
 # Xbox 360 feasibility plan
 
+## Product target
+
+The project target is a playable native Windows PC build and a playable native Android build, with stable 60 FPS on declared test configurations. The complete acceptance criteria are in the repository root [GOALS.md](../GOALS.md).
+
 ## Why this branch exists
 
 The PS3 project already contains substantial lifting, HLE, renderer, localization, Android, and VM work. This repository isolates the Xbox 360 question so that a second binary/runtime route can be measured without disturbing that work.
@@ -15,7 +19,8 @@ Continue only if the title can be unpacked and the XEX can be analyzed with a pr
 - executable section layout and compression/encryption state;
 - number of unresolved or dynamically generated code paths;
 - first visible frame and input path under the chosen runtime;
-- graphics/runtime work required beyond the ReXGlue baseline.
+- graphics/runtime work required beyond the ReXGlue baseline;
+- PC and Android frame-time evidence during active gameplay.
 
 ## Comparison rule
 

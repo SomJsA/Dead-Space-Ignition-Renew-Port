@@ -1,6 +1,8 @@
 # Xbox 360 recompilation workspace
 
-This repository is an independent feasibility branch for a native PC/Android port of **Dead Space Ignition** from the Xbox 360/XBLA release.
+This repository is an independent feasibility and implementation branch for a native PC/Android port of **Dead Space Ignition** from the Xbox 360/XBLA release.
+
+The active product goal is documented in [GOALS.md](GOALS.md): a playable Windows PC build and a playable Android build, with stable 60 FPS as the performance target on declared test configurations.
 
 The existing PS3 recompilation project remains separate. This repository contains only tooling, notes, analysis, and reproducible metadata. The acquired game package and extracted LIVE payload stay local and are ignored by Git.
 
@@ -13,13 +15,15 @@ The existing PS3 recompilation project remains separate. This repository contain
 - Extracted payload size: `1,756,344,320` bytes
 - Extracted payload SHA-256: `DA6B7B184957CBF8DCC6E5A0C4B07EA48AD8748C4CF95E0D50EBFBB37A656324`
 
-The payload is an Xbox 360 LIVE/STFS-style container under `game/`. It is not yet unpacked into an XEX and loose assets.
+The payload is an Xbox 360 LIVE/STFS-style container under `game/`. It has been unpacked into 333 local files, including `default.xex`, movies, localized STZ resources, minigame data, and shader caches.
 
 ## Initial decision
 
 This is a feasibility branch, not a replacement for the PS3 project. The first milestone is to identify the LIVE package layout and recover the executable metadata, then test whether the title is a practical ReXGlue/XenonRecomp candidate.
 
 ## Planned milestones
+
+The release-oriented milestones and acceptance gates are in [GOALS.md](GOALS.md). The immediate technical sequence is:
 
 1. Parse the LIVE/STFS container and inventory its files without committing game data.
 2. Locate and identify the XEX, title ID, media ID, and executable sections.
