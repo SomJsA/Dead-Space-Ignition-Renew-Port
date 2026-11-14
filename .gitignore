@@ -35,3 +35,9 @@ __pycache__/
 Thumbs.db
 *.user
 *.suo
+
+# ReXGlue generated code and local builds
+projects/*/generated/
+projects/*/out/
+projects/**/*.log
+

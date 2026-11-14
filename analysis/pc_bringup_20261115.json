@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-15",
+  "sdk": "0.11.0-dev.g351bc94d",
+  "sdk_source_commit": "351bc94d",
+  "sdk_package_sha256": "6C44C8884E07C31652DE21D5BC29EBF9684CB1871DAE32432DC3DE957BBAE163",
+  "xex_title_id": "58410A7B",
+  "xex_media_id": "7879DB15",
+  "codegen_written": 142,
+  "codegen_files": 145,
+  "codegen_bytes": 72620840,
+  "pc_configure": "passed",
+  "pc_release_build": "passed",
+  "pc_exe_sha256": "904640F84AA16B2DFFE47D8C6C8F9A0E912763D8D73637EF2BA8FFBFDB605E56",
+  "pc_exe_bytes": 16012800,
+  "smoke": "process remained alive for 12 seconds; SDL input and D3D12 initialized",
+  "next_blocker": "game Resource virtual path mapping and missing optional/resource files"
+}
