@@ -1,0 +1,71 @@
+============================================================
+XEX2 Binary Analysis
+============================================================
+File size:         2383872 bytes (2.3 MB)
+Module flags:      0x00000001
+PE data offset:    0x3000
+Security offset:   0x90
+Header count:      15
+
+Security Info:
+  Header size:     0x1BF4
+  Image size:      0x11A0000 (17.6 MB)
+  SHA1 hash:       247a99cbcb6c72817f7a54307c2b131c39b4edc7
+
+Optional Headers:
+  EXECUTION_INFO_TABLE: 0x00001C84
+  SYSTEM_FLAGS: 0x00001C98
+  BOUNDING_PATH: 0x8214D2F0
+  IMAGE_BASE_ADDRESS:       0x82000000
+  IMPORT_LIBRARIES:         (size 0x734)
+    String table size:      0x18
+    Library count:          2
+      - xam.xex
+      - xboxkrnl.exe
+  LAN_KEY: 0x00001CBC
+  ORIGINAL_BASE_ADDRESS:    0x47616D65
+  BASE_REFERENCE: 0x00001CE0
+  DELTA_PATCH_DESCRIPTOR: 0x00001E24
+  DEFAULT_HEAP_SIZE:        0x40000 (256 KB)
+  ENTRY_POINT:              0x00000204
+  TLS_INFO:
+    Slot count:    2021251861
+    Data size:     0x1
+    Raw data addr: 0x00000001
+  DEFAULT_STACK_SIZE:       0x80E0E0E (131971 KB)
+  DEFAULT_FS_CACHE_SIZE:    0x0 (0 KB)
+  STATIC_LIBRARIES:         (size 0x6C8)
+      -  v0.0.0
+      -  v4353.0.0
+      -  v0.0.32
+      - 1 v4354.0.0
+      -  v0.0.25958
+      - ff&fff v18278.26214.512
+      - lff v1024.0.53657
+      - V v39359.768.64
+      - ,eff v3072.12391.26214
+      - y v153.39289.152
+      -   v39321.39401.668
+      -  v39194.80.39321
+      -  v39321.63745.149
+      -  v0.0.37017
+      -  v10646.39321.1968
+      - ( v1536.151.39321
+      -  v39321.39182.20633
+      -  v2304.39833.39321
+      -  v153.39321.1941
+      -  v39321.39321.35216
+
+PE Data:
+  First 16 bytes: a0b51d50d3b0d8b1c2a9cca2ff1c4dfc
+  Format: Compressed/raw PE image
+
+============================================================
+Summary for Static Recompilation:
+============================================================
+  File:            C:\Users\somjs\Documents\ChatGPT\HLEIG-Xbox360\game\unpacked\default.xex
+  Base address:    0x82000000
+  Entry point:     0x00000204
+  PE offset:       0x3000
+  Image size:      0x11A0000 (17.6 MB)
+  Code range:      0x82000000 - 0x831A0000
