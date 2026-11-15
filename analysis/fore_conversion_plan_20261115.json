@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-15",
+  "kind": "read-only FORE conversion plan summary",
+  "policy": {
+    "keep_xbox_zif_section_layout": true,
+    "translate_payload_bytes": true,
+    "rebase_platform_pointers_only_after_target_decode": true,
+    "raw_byte_copy_safe": false
+  },
+  "families": {
+    "HardwareCrack": {
+      "xbox_zig_bytes": 24535040,
+      "ps3_zig_bytes": 18763776,
+      "descriptor_flag": "0xc0026086",
+      "xbox_descriptors": 2,
+      "ps3_descriptors": 2,
+      "paired_records": 2,
+      "shared_header_and_sections": true
+    },
+    "SoftwareHack": {
+      "xbox_zig_bytes": 24518656,
+      "ps3_zig_bytes": 14479360,
+      "descriptor_flag": "0xc0026086",
+      "xbox_descriptors": 0,
+      "ps3_descriptors": 0,
+      "paired_records": 0,
+      "shared_header_and_sections": true
+    },
+    "SystemOverride": {
+      "xbox_zig_bytes": 7913472,
+      "ps3_zig_bytes": 5246976,
+      "descriptor_flag": "0xc0026086",
+      "xbox_descriptors": 0,
+      "ps3_descriptors": 0,
+      "paired_records": 0,
+      "shared_header_and_sections": true
+    }
+  },
+  "next_converter_input": "tools/fore_conversion_plan.py; extend the descriptor grammar beyond 0xc0026086 for the ffff0000 family before writing any asset"
+}

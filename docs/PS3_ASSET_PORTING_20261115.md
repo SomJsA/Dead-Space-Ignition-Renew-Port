@@ -48,6 +48,12 @@ ordinal, while the `0xFFFF0000` records and the corresponding Software Hack and
 System Override records have platform-specific counts and layouts. The exact
 read-only counts are in `analysis/fore_section_records_20261115.json`.
 
+`tools/fore_conversion_plan.py` now turns that evidence into a converter
+contract. It confirms two safe Hardware Crack pairs and no unproven pairs for
+Software Hack/System Override, while requiring Xbox section layout retention,
+payload translation, and delayed pointer rebasing. The summary is recorded in
+`analysis/fore_conversion_plan_20261115.json`; no asset bytes are written.
+
 A new isolated hybrid test kept the Xbox Software Hack `.zif`, replaced only `.zig` with a PS3 chunk stream decoded and rewrapped using the Xbox outer size/zlib convention, and ran for 45 seconds with the scripted-input trace. The process stayed alive and the GPU trace created 20 `2048x2048` DXT2/3 textures without an access violation. The framebuffer capture was black because the current window-capture path does not reliably capture this SDL/D3D12 window, so this is a loader/asset-acceptance result rather than visual-equivalence proof.
 
 The reverse hybrid confirms the split: PS3 `.zif` rewrapped with the Xbox zlib outer format, while keeping the Xbox `.zig`, reproduces the guest read fault at `0x27ED1516` during boot. Only the Xbox `.zif` + rewrapped PS3 `.zig` path survives startup/resource loading. The converter should therefore keep or regenerate the Xbox-facing index/record layout and operate on the PS3 payload stream separately.

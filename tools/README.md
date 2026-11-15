@@ -14,3 +14,7 @@ next converter stage.
 `fore_section_records.py` counts the known descriptor flags inside those shared
 sections, which helps separate stable resource records from platform-specific
 record layouts.
+
+`fore_conversion_plan.py` combines the section map and stable descriptor pairs
+into a read-only converter contract. It deliberately reports zero pairs for
+families whose descriptor grammar is not proven yet.
