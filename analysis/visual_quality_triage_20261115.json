@@ -1,5 +1,11 @@
 {
   "date": "2026-11-15",
+  "active_test_stage": {
+    "category": 2,
+    "name": "SoftwareHack",
+    "label": "second_game",
+    "save_state": "completed_final_save_loaded; stage_checkpoint_not_created"
+  },
   "manual_play": {
     "all_three_games_completed": true,
     "save_backup": "backups/three_games_completed_20261115_20261115_135935"
