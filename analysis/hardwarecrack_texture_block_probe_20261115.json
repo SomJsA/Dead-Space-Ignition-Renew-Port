@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-15",
+  "family": "HardwareCrack",
+  "xbox_probe": {
+    "zig_offset": "0x0087a000",
+    "width": 256,
+    "height": 256,
+    "format": "k_DXT2_3",
+    "xenos_endian": "k8in32",
+    "decoded_png_sha256": "e2d5ef415bb0aa60a9edc32cd434b03edea66e8485fe7d6e4c6c3b98d97abc6f",
+    "decoded_png_bytes": 85745,
+    "visual_result": "valid icon-like texture; Xenos untile and endian handling verified"
+  },
+  "ps3_probe": {
+    "zig_offset": "0x00585580",
+    "same_nominal_dimensions": true,
+    "xbox_dxt23_linear_probe_png_sha256": "9e925fea88a5320c9ac0e5fc69e8397033a86d4f651dfd7e4bce5381a66df200",
+    "visual_result": "flat/invalid under Xbox BC2 assumptions; PS3 block format/layout requires its own decoder"
+  },
+  "source_written": false,
+  "promotion_performed": false,
+  "next": "decode the PS3 block format, then transcode one matched 256x256 page into the Xbox tiled DXT2/3 layout"
+}

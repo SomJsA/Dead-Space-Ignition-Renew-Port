@@ -1,0 +1,353 @@
+{
+  "date": "2026-11-15",
+  "family": "HardwareCrack",
+  "purpose": "map decoded zif words that address the companion zig payload",
+  "sections": [
+    {
+      "ordinal": 76,
+      "xbox_offsets": [
+        "0x00200a00",
+        "0x003ba000"
+      ],
+      "ps3_offsets": [],
+      "xbox_ranges": [
+        {
+          "zig_offset": 2099712,
+          "bytes_to_next_candidate": 1807872
+        },
+        {
+          "zig_offset": 3907584,
+          "bytes_to_next_candidate": 20627456
+        }
+      ],
+      "ps3_ranges": [],
+      "xbox_record_count": 12,
+      "ps3_record_count": 0
+    },
+    {
+      "ordinal": 77,
+      "xbox_offsets": [
+        "0x00100a00",
+        "0x0066a000"
+      ],
+      "ps3_offsets": [],
+      "xbox_ranges": [
+        {
+          "zig_offset": 1051136,
+          "bytes_to_next_candidate": 5674496
+        },
+        {
+          "zig_offset": 6725632,
+          "bytes_to_next_candidate": 17809408
+        }
+      ],
+      "ps3_ranges": [],
+      "xbox_record_count": 12,
+      "ps3_record_count": 0
+    },
+    {
+      "ordinal": 78,
+      "xbox_offsets": [
+        "0x007ca000"
+      ],
+      "ps3_offsets": [
+        "0x00430000"
+      ],
+      "xbox_ranges": [
+        {
+          "zig_offset": 8167424,
+          "bytes_to_next_candidate": 16367616
+        }
+      ],
+      "ps3_ranges": [
+        {
+          "zig_offset": 4390912,
+          "bytes_to_next_candidate": 14372864
+        }
+      ],
+      "xbox_record_count": 12,
+      "ps3_record_count": 4
+    },
+    {
+      "ordinal": 79,
+      "xbox_offsets": [
+        "0x0087a000"
+      ],
+      "ps3_offsets": [
+        "0x00585580",
+        "0x01000100"
+      ],
+      "xbox_ranges": [
+        {
+          "zig_offset": 8888320,
+          "bytes_to_next_candidate": 15646720
+        }
+      ],
+      "ps3_ranges": [
+        {
+          "zig_offset": 5789056,
+          "bytes_to_next_candidate": 10988416
+        },
+        {
+          "zig_offset": 16777472,
+          "bytes_to_next_candidate": 1986304
+        }
+      ],
+      "xbox_record_count": 12,
+      "ps3_record_count": 8
+    },
+    {
+      "ordinal": 80,
+      "xbox_offsets": [
+        "0x0089a000"
+      ],
+      "ps3_offsets": [
+        "0x00630080"
+      ],
+      "xbox_ranges": [
+        {
+          "zig_offset": 9019392,
+          "bytes_to_next_candidate": 15515648
+        }
+      ],
+      "ps3_ranges": [
+        {
+          "zig_offset": 6488192,
+          "bytes_to_next_candidate": 12275584
+        }
+      ],
+      "xbox_record_count": 12,
+      "ps3_record_count": 4
+    },
+    {
+      "ordinal": 81,
+      "xbox_offsets": [
+        "0x008fa000"
+      ],
+      "ps3_offsets": [
+        "0x00645600"
+      ],
+      "xbox_ranges": [
+        {
+          "zig_offset": 9412608,
+          "bytes_to_next_candidate": 15122432
+        }
+      ],
+      "ps3_ranges": [
+        {
+          "zig_offset": 6575616,
+          "bytes_to_next_candidate": 12188160
+        }
+      ],
+      "xbox_record_count": 12,
+      "ps3_record_count": 4
+    },
+    {
+      "ordinal": 82,
+      "xbox_offsets": [
+        "0x0095a000"
+      ],
+      "ps3_offsets": [
+        "0x0069ab80",
+        "0x01000100"
+      ],
+      "xbox_ranges": [
+        {
+          "zig_offset": 9805824,
+          "bytes_to_next_candidate": 14729216
+        }
+      ],
+      "ps3_ranges": [
+        {
+          "zig_offset": 6925184,
+          "bytes_to_next_candidate": 9852288
+        },
+        {
+          "zig_offset": 16777472,
+          "bytes_to_next_candidate": 1986304
+        }
+      ],
+      "xbox_record_count": 12,
+      "ps3_record_count": 8
+    },
+    {
+      "ordinal": 83,
+      "xbox_offsets": [
+        "0x00100a00",
+        "0x009ba000"
+      ],
+      "ps3_offsets": [
+        "0x006f0100"
+      ],
+      "xbox_ranges": [
+        {
+          "zig_offset": 1051136,
+          "bytes_to_next_candidate": 9147904
+        },
+        {
+          "zig_offset": 10199040,
+          "bytes_to_next_candidate": 14336000
+        }
+      ],
+      "ps3_ranges": [
+        {
+          "zig_offset": 7274752,
+          "bytes_to_next_candidate": 11489024
+        }
+      ],
+      "xbox_record_count": 12,
+      "ps3_record_count": 4
+    },
+    {
+      "ordinal": 84,
+      "xbox_offsets": [
+        "0x00b1a000"
+      ],
+      "ps3_offsets": [
+        "0x00730300"
+      ],
+      "xbox_ranges": [
+        {
+          "zig_offset": 11640832,
+          "bytes_to_next_candidate": 12894208
+        }
+      ],
+      "ps3_ranges": [
+        {
+          "zig_offset": 7537408,
+          "bytes_to_next_candidate": 11226368
+        }
+      ],
+      "xbox_record_count": 12,
+      "ps3_record_count": 4
+    },
+    {
+      "ordinal": 85,
+      "xbox_offsets": [
+        "0x00b52000"
+      ],
+      "ps3_offsets": [
+        "0x00885880"
+      ],
+      "xbox_ranges": [
+        {
+          "zig_offset": 11870208,
+          "bytes_to_next_candidate": 12664832
+        }
+      ],
+      "ps3_ranges": [
+        {
+          "zig_offset": 8935552,
+          "bytes_to_next_candidate": 9828224
+        }
+      ],
+      "xbox_record_count": 12,
+      "ps3_record_count": 4
+    },
+    {
+      "ordinal": 86,
+      "xbox_offsets": [
+        "0x00b8a000"
+      ],
+      "ps3_offsets": [
+        "0x0089ae80"
+      ],
+      "xbox_ranges": [
+        {
+          "zig_offset": 12099584,
+          "bytes_to_next_candidate": 12435456
+        }
+      ],
+      "ps3_ranges": [
+        {
+          "zig_offset": 9023104,
+          "bytes_to_next_candidate": 9740672
+        }
+      ],
+      "xbox_record_count": 12,
+      "ps3_record_count": 4
+    },
+    {
+      "ordinal": 87,
+      "xbox_offsets": [
+        "0x00100a00",
+        "0x00bc2000"
+      ],
+      "ps3_offsets": [
+        "0x008b0480"
+      ],
+      "xbox_ranges": [
+        {
+          "zig_offset": 1051136,
+          "bytes_to_next_candidate": 11277824
+        },
+        {
+          "zig_offset": 12328960,
+          "bytes_to_next_candidate": 12206080
+        }
+      ],
+      "ps3_ranges": [
+        {
+          "zig_offset": 9110656,
+          "bytes_to_next_candidate": 9653120
+        }
+      ],
+      "xbox_record_count": 12,
+      "ps3_record_count": 4
+    },
+    {
+      "ordinal": 88,
+      "xbox_offsets": [
+        "0x00100a00",
+        "0x00d22000"
+      ],
+      "ps3_offsets": [
+        "0x008c5a80"
+      ],
+      "xbox_ranges": [
+        {
+          "zig_offset": 1051136,
+          "bytes_to_next_candidate": 12719616
+        },
+        {
+          "zig_offset": 13770752,
+          "bytes_to_next_candidate": 10764288
+        }
+      ],
+      "ps3_ranges": [
+        {
+          "zig_offset": 9198208,
+          "bytes_to_next_candidate": 9565568
+        }
+      ],
+      "xbox_record_count": 12,
+      "ps3_record_count": 4
+    },
+    {
+      "ordinal": 89,
+      "xbox_offsets": [
+        "0x00e82000"
+      ],
+      "ps3_offsets": [
+        "0x00a1b000"
+      ],
+      "xbox_ranges": [
+        {
+          "zig_offset": 15212544,
+          "bytes_to_next_candidate": 9322496
+        }
+      ],
+      "ps3_ranges": [
+        {
+          "zig_offset": 10596352,
+          "bytes_to_next_candidate": 8167424
+        }
+      ],
+      "xbox_record_count": 12,
+      "ps3_record_count": 4
+    }
+  ],
+  "source_written": false,
+  "policy": "candidate ranges only; no payload bytes copied or promoted",
+  "finding": "sections 78-89 expose ordered platform-local zig offsets; corresponding PS3 offsets and block sizes differ, so a converter must decode/transcode each block instead of replacing bytes in place"
+}

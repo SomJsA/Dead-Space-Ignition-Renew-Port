@@ -152,6 +152,18 @@ resolution upgrade. The comparison is recorded in
 step is individual texture-block mapping and sampling work, not another whole
 FORE `.zif` transplant.
 
+That block mapping is now concrete on Hardware Crack. Sections 78–89 contain
+ordered words that address the companion `.zig`; the Xbox and PS3 offsets and
+block spans differ, so the candidate map is recorded in
+`analysis/hardwarecrack_zig_pointer_map_20261115.json`. The new
+`tools/xenos_block_export.py` then decoded Xbox offset `0x87A000` as a valid
+256×256 Xenos DXT2/3 page using the runtime's untile and 8-in-32 endian rules.
+The nominal PS3 counterpart at `0x585580` is flat under those Xbox assumptions,
+which is the first direct proof that the missing work is a PS3 block decoder plus
+Xbox re-encoder. The inspection evidence is in
+`analysis/hardwarecrack_texture_block_probe_20261115.json`; no asset was
+written or promoted.
+
 The first real three-family staging run linked all 333 Xbox package files and
 rewrapped the three PS3 payloads. The staged tree kept the Xbox `.zif` hashes,
 and a PC startup probe stayed alive for 45 seconds without the known guest
