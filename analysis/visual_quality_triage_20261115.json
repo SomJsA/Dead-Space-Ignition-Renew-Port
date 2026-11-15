@@ -21,6 +21,26 @@
     "log": "projects/ds_ignition/out/build/win-amd64-x64/Release/logs/ds_ignition_109.log",
     "result": "D3D12 initialized and process remained alive for 8 seconds; stopped cleanly for the probe"
   },
+  "radial_trace": {
+    "log": "projects/ds_ignition/out/build/win-amd64-x64/Release/logs/ds_ignition_116.log",
+    "request": "game:/Resource/RadialBlurParams.dat",
+    "guest_return_after_open": "0x8214975c",
+    "guest_saved_caller": "0x820e3ee8",
+    "assessment": "The request enters a generic guest file helper before the missing-file result. This identifies the IO path but does not prove the parameter file is the source of the visible quality issue; no guessed fallback is installed."
+  },
+  "performance_target": {
+    "profile": "4k60",
+    "output": "3840x2160",
+    "internal_scale": 3,
+    "frame_limit": 60,
+    "measurement": {
+      "hardware": "NVIDIA GeForce RTX 4090 D",
+      "observed_guest_fps": "59-60",
+      "observed_frame_time_ms": "16.66-16.67",
+      "scene": "title_and_intro_probe"
+    },
+    "status": "title_intro_reaches_target; heavy_minigame_scene_measurement_pending"
+  },
   "missing_runtime_resources": [
     "Resource/RadialBlurParams.dat",
     "Resource/fe.xpac",

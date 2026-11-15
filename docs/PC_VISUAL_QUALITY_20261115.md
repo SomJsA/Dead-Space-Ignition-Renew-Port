@@ -7,20 +7,21 @@ The manual run completed all three games and produced a usable save. The remaini
 - A 1920x1080 window with 2x internal draw resolution and anisotropic filtering level 5 rendered correctly through the EA and Visceral screens.
 - The film grain/scanline treatment remains at higher resolution. That is an in-game presentation effect, so increasing resolution alone cannot remove it.
 - The runtime repeatedly requests `Resource/RadialBlurParams.dat`, but the verified XBLA container does not contain it. The same verified extraction also lacks `Resource/fe.xpac`, `Resource/packfile.xpac`, `Resource/Audio/reverb_xaudio2.cfg`, `Resource/Audio/music/music.xml`, and `Update/Resource/updatedscripts.xpac`.
-- The missing `RadialBlurParams.dat` is the strongest current candidate for incomplete radial-blur/post-processing transitions. Its binary format is not known, so an empty or guessed replacement would risk changing game behavior.
+- The missing `RadialBlurParams.dat` remains a candidate for incomplete radial-blur/post-processing transitions, but the trace does not prove it is the visible-quality cause. Its binary format is not known, so an empty or guessed replacement would risk changing game behavior.
+- A temporary PC trace placed the request inside the title's generic guest file helper (`0x8214975c`, saved caller `0x820e3ee8`). That confirms the IO path but does not prove the file controls the visible degradation, so the diagnostic hook was removed after the trace.
 
 ## Current PC preset
 
-`scripts/run-pc.ps1` now starts with a 2x internal resolution, anisotropic override 5, and the runtime's FXAA swap post-effect. The preset is configurable:
+`scripts/run-pc.ps1` now has a `4k60` profile: 3840x2160 output, 3x internal draw scaling, anisotropic override 5, and the runtime's FXAA swap post-effect. The preset is configurable:
 
 ```powershell
-.\scripts\run-pc.ps1 -QualityScale 1       # original-resolution baseline
-.\scripts\run-pc.ps1 -QualityScale 2       # recommended PC preset
-.\scripts\run-pc.ps1 -QualityScale 3 -AnisotropicOverride 5
-.\scripts\run-pc.ps1 -SwapPostEffect none  # disable the extra host-side AA pass
+.\scripts\run-pc.ps1                         # 4k60 profile target
+.\scripts\run-pc.ps1 -Fullscreen -FrameLimit 60
+.\scripts\run-pc.ps1 -Profile balanced       # 1920x1080, 2x internal scale
+.\scripts\run-pc.ps1 -QualityScale 1 -SwapPostEffect none
 ```
 
-The scale affects Xenos render targets and resolve paths; it is separate from the window size. FXAA is a host-side edge pass and does not recreate missing title assets such as `RadialBlurParams.dat`. Both settings should be rechecked against the 60 FPS target on slower GPUs.
+The scale affects Xenos render targets and resolve paths; it is separate from the window size. A visible PC probe at 3840x2160 output, 3x internal scale, FXAA, and a 60 FPS cap reported 59-60 guest FPS (16.66-16.67 ms) on the RTX 4090 D. This proves the title/intro path reaches the target; a longer playthrough still needs to confirm the heaviest minigame scenes. FXAA is a host-side edge pass and does not recreate missing title assets such as `RadialBlurParams.dat`.
 
 ## Next implementation target
 
