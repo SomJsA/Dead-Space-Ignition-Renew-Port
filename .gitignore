@@ -43,3 +43,4 @@ projects/**/*.log
 
 
 android-app/app/src/main/jniLibs/
+android-app/.gradle/

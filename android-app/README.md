@@ -11,7 +11,7 @@ The APK does not include the Xbox game data. Stage the verified `58410A7B` tree 
 The current source-probe build is staged with:
 
 ```powershell
-\.\scripts\stage-android.ps1
+.\scripts\stage-android.ps1
 Push-Location android-app
 .\gradlew.bat assembleDebug
 Pop-Location
