@@ -34,5 +34,29 @@
     }
   ],
   "conclusion": "All three resource families differ between PS3 and Xbox 360. PS3 assets are viable conversion inputs, but direct replacement and simple container rewrapping are invalid. A real converter must translate the FORE/geometry records and platform GPU data before testing visual quality.",
-  "next": "identify FORE record schema and texture/geometry payload formats before converting all three families"
+  "next": "identify FORE record schema and texture/geometry payload formats before converting all three families",
+  "format_observations": {
+    "xbox_outer": "Xbox .zif/.zig files are zlib-wrapped; after inflate, .zif begins with a 32-bit payload size followed by FORE.",
+    "ps3_stream": "PS3 decoded .zif/.zig use the native 64 KiB chunk stream; decoded .zif begins with FORE.",
+    "shared_fore": "HardwareCrack, SoftwareHack and SystemOverride FORE headers share the same endian marker, version and content hash across Xbox/PS3; platform-specific offsets and payload sizes differ.",
+    "implication": "The PS3 source is structurally related and can seed a converter, but platform GPU/geometry payloads must be translated instead of copied or only rewrapped."
+  },
+  "runtime_trace": {
+    "log": "projects/ds_ignition/out/build/win-amd64-x64/Release/logs/ds_ignition_124.log",
+    "input_trace": "analysis/pc_input_trace_30s.txt",
+    "observed_playback_textures": {
+      "count_created": 7,
+      "format": "k_DXT2_3",
+      "size": "2048x2048",
+      "mips": 1,
+      "note": "single-level source textures; no mip chain for anisotropic override to improve"
+    },
+    "render_targets": [
+      "1280x720 k_8_8_8_8",
+      "640x360 k_8_8_8_8",
+      "320x180 k_8_8_8_8",
+      "160x90 k_8_8_8_8"
+    ],
+    "conclusion": "The 4K output path is active, but the minigame source textures remain 2048x2048 single-level DXT2/3 resources; aliasing is partly inherent to the source/streaming asset and partly a sampler/postprocess question."
+  }
 }

@@ -19,3 +19,13 @@ The decoded bundle sizes also show that importing PS3 data does not automaticall
 
 These are offline resource payload sizes, not per-frame allocations. A converted build can keep only the active mini-game bundle resident and preserve the Xbox streaming path. The performance gate remains 4K/60 frame time plus load-time and memory measurements after conversion.
 
+
+## Format and runtime evidence
+
+The three matched PS3/Xbox families share the same `FORE` header family. The endian marker, version and content hash match across platforms, while the internal offset tables and payload sizes differ. Xbox files add a zlib outer wrapper; PS3 files use the 64 KiB chunk stream used by the PS3 project. This is enough to align records by hash, but not enough to reuse the GPU payload bytes.
+
+A 35-second PC trace with GPU texture logging reached the minigame resource path. It created seven `2048x2048` `k_DXT2_3` textures, each with one unpacked mip level, alongside 1280x720/640x360/320x180/160x90 render targets. The 4K output path is therefore active, but the gameplay source textures remain single-level 2048 assets. The existing anisotropic override cannot add a mip chain; a temporary SDK sampler A/B was built and then fully restored without changing the candidate runtime.
+
+The next converter milestone is to map the `FORE` records to the corresponding GPU payload ranges, then transcode PS3 texture/vertex blocks into the Xbox/Xenos formats while keeping the Xbox streaming layout.
+
+The read-only probe is now checked in as `tools/fore_asset_probe.py`; its current report is `analysis/fore_asset_probe_20261115.json`. It confirms matching FORE hashes and records the platform-specific header sizes without modifying source data.

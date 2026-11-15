@@ -1,0 +1,138 @@
+{
+  "date": "2026-11-15",
+  "kind": "read-only FORE header probe",
+  "resources": [
+    {
+      "path": "game\\x360rs_verified\\58410A7B\\Resource\\HardwareCrack\\HardwareCrackSet.zif",
+      "platform": "xbox",
+      "payload_bytes": 782848,
+      "magic": "FORE",
+      "header": {
+        "size_a": 782464,
+        "size_b": 782392,
+        "endian_marker": "44332211",
+        "version": 1,
+        "content_hash": "d01f721e",
+        "size_c": 782368,
+        "metadata_bytes": 32
+      },
+      "power_of_two_word_counts": {
+        "256": 10,
+        "512": 39,
+        "1024": 0,
+        "2048": 0,
+        "4096": 2
+      }
+    },
+    {
+      "path": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG\\artifacts\\DSIgnition-AllOptimizations-r19-20261113\\Assets\\hdd0\\game\\NPUB30269\\USRDIR\\resource\\hardwarecrack\\hardwarecrackset.zif",
+      "platform": "ps3",
+      "payload_bytes": 2798080,
+      "magic": "FORE",
+      "header": {
+        "size_a": 2797696,
+        "size_b": 2797624,
+        "endian_marker": "44332211",
+        "version": 1,
+        "content_hash": "d01f721e",
+        "size_c": 2797600,
+        "metadata_bytes": 32
+      },
+      "power_of_two_word_counts": {
+        "256": 16,
+        "512": 17,
+        "1024": 6,
+        "2048": 0,
+        "4096": 3
+      }
+    },
+    {
+      "path": "game\\x360rs_verified\\58410A7B\\Resource\\SoftwareHack\\SoftwareHackSet.zif",
+      "platform": "xbox",
+      "payload_bytes": 1487360,
+      "magic": "FORE",
+      "header": {
+        "size_a": 1486976,
+        "size_b": 1486903,
+        "endian_marker": "44332211",
+        "version": 1,
+        "content_hash": "2a54c9ea",
+        "size_c": 1486880,
+        "metadata_bytes": 32
+      },
+      "power_of_two_word_counts": {
+        "256": 5,
+        "512": 61,
+        "1024": 1,
+        "2048": 18,
+        "4096": 0
+      }
+    },
+    {
+      "path": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG\\artifacts\\DSIgnition-AllOptimizations-r19-20261113\\Assets\\hdd0\\game\\NPUB30269\\USRDIR\\resource\\softwarehack\\softwarehackset.zif",
+      "platform": "ps3",
+      "payload_bytes": 3957248,
+      "magic": "FORE",
+      "header": {
+        "size_a": 3956864,
+        "size_b": 3956791,
+        "endian_marker": "44332211",
+        "version": 1,
+        "content_hash": "2a54c9ea",
+        "size_c": 3956768,
+        "metadata_bytes": 32
+      },
+      "power_of_two_word_counts": {
+        "256": 9,
+        "512": 63,
+        "1024": 1,
+        "2048": 20,
+        "4096": 2
+      }
+    },
+    {
+      "path": "game\\x360rs_verified\\58410A7B\\Resource\\SystemOverride\\SystemOverrideSet.zif",
+      "platform": "xbox",
+      "payload_bytes": 512512,
+      "magic": "FORE",
+      "header": {
+        "size_a": 512128,
+        "size_b": 512104,
+        "endian_marker": "44332211",
+        "version": 2,
+        "content_hash": "5789d82d",
+        "size_c": 512048,
+        "metadata_bytes": 48
+      },
+      "power_of_two_word_counts": {
+        "256": 13,
+        "512": 13,
+        "1024": 2,
+        "2048": 0,
+        "4096": 0
+      }
+    },
+    {
+      "path": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG\\artifacts\\DSIgnition-AllOptimizations-r19-20261113\\Assets\\hdd0\\game\\NPUB30269\\USRDIR\\resource\\systemoverride\\systemoverrideset.zif",
+      "platform": "ps3",
+      "payload_bytes": 1077760,
+      "magic": "FORE",
+      "header": {
+        "size_a": 1077376,
+        "size_b": 1077352,
+        "endian_marker": "44332211",
+        "version": 2,
+        "content_hash": "5789d82d",
+        "size_c": 1077296,
+        "metadata_bytes": 48
+      },
+      "power_of_two_word_counts": {
+        "256": 15,
+        "512": 9,
+        "1024": 4,
+        "2048": 0,
+        "4096": 2
+      }
+    }
+  ]
+}
