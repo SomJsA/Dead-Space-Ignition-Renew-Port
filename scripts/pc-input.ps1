@@ -1,3 +1,6 @@
+# Experimental only: this posts Win32 messages to the ReXGlue window. It is not
+# the deterministic background-input path and has not been proven to drive the
+# SDL input backend while the window is unfocused.
 param(
   [Parameter(Mandatory=$true)][ValidateSet('Space','Return','X','A','D','W','S','Up','Down','Left','Right','Escape')]
   [string]$Key,
