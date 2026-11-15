@@ -1,10 +1,15 @@
 {
   "date": "2026-11-15",
   "active_test_stage": {
-    "category": 2,
-    "name": "SoftwareHack",
-    "label": "second_game",
-    "save_state": "completed_final_save_loaded; stage_checkpoint_not_created"
+    "category": 3,
+    "name": "PacketAttack",
+    "label": "third_game",
+    "save_state": "live_checkpoint_observed; safe_backup_pending_after_exit",
+    "checkpoint_observed_utc": "2026-11-15T07:04:32Z",
+    "checkpoint_files": [
+      "userdata/manual_play_20261115/B13EBABEBABEBABE/58410A7B/00000001/SaveGame/vt3_save.bin",
+      "userdata/manual_play_20261115/B13EBABEBABEBABE/58410A7B/Headers/00000001/SaveGame.header"
+    ]
   },
   "manual_play": {
     "all_three_games_completed": true,
