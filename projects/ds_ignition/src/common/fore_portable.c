@@ -3,6 +3,7 @@
 #include "fore_portable.h"
 
 #include <limits.h>
+#include <string.h>
 
 uint32_t ds_fore_read_be32(const uint8_t* bytes) {
   if (bytes == NULL) {
@@ -10,6 +11,81 @@ uint32_t ds_fore_read_be32(const uint8_t* bytes) {
   }
   return ((uint32_t)bytes[0] << 24) | ((uint32_t)bytes[1] << 16) |
          ((uint32_t)bytes[2] << 8) | (uint32_t)bytes[3];
+}
+
+int ds_fore_parse_section_table(const uint8_t* payload, size_t payload_size,
+                                ds_fore_section* sections, size_t capacity,
+                                size_t* section_count, uint32_t* version,
+                                uint32_t* content_hash, uint32_t* anchor) {
+  size_t anchor_offset;
+  size_t table_offset;
+  uint32_t parsed_version;
+  uint32_t parsed_anchor;
+  uint32_t previous = 0u;
+  size_t count = 0u;
+
+  if (payload == NULL || section_count == NULL || payload_size < 0x70u ||
+      memcmp(payload, "FORE", 4u) != 0) {
+    return 0;
+  }
+
+  parsed_version = ds_fore_read_be32(payload + 0x10u);
+  if (parsed_version == 1u) {
+    anchor_offset = 0x54u;
+    table_offset = 0x5Cu;
+  } else if (parsed_version == 2u) {
+    anchor_offset = 0x64u;
+    table_offset = 0x68u;
+  } else {
+    return 0;
+  }
+
+  parsed_anchor = ds_fore_read_be32(payload + anchor_offset);
+  if ((size_t)parsed_anchor <= table_offset ||
+      (size_t)parsed_anchor > payload_size) {
+    return 0;
+  }
+
+  for (size_t at = table_offset; at + sizeof(uint32_t) <= parsed_anchor;
+       at += sizeof(uint32_t)) {
+    const uint32_t value = ds_fore_read_be32(payload + at);
+    if (value <= previous || value >= parsed_anchor) {
+      break;
+    }
+    previous = value;
+    ++count;
+  }
+  if (count == 0u) {
+    return 0;
+  }
+
+  if (sections != NULL) {
+    const size_t write_count = capacity < count ? capacity : count;
+    for (size_t i = 0u; i < write_count; ++i) {
+      const uint32_t start = ds_fore_read_be32(
+          payload + table_offset + i * sizeof(uint32_t));
+      const uint32_t end = (i + 1u < count)
+                               ? ds_fore_read_be32(payload + table_offset +
+                                                   (i + 1u) * sizeof(uint32_t))
+                               : parsed_anchor;
+      if (end <= start) {
+        return 0;
+      }
+      sections[i].offset = (size_t)start;
+      sections[i].size = (size_t)(end - start);
+    }
+  }
+  *section_count = count;
+  if (version != NULL) {
+    *version = parsed_version;
+  }
+  if (content_hash != NULL) {
+    *content_hash = ds_fore_read_be32(payload + 0x14u);
+  }
+  if (anchor != NULL) {
+    *anchor = parsed_anchor;
+  }
+  return 1;
 }
 
 size_t ds_fore_scan_records(const uint8_t* payload, size_t payload_size,
@@ -93,5 +169,24 @@ int ds_fore_rebase_pointer(uint32_t source, int64_t delta,
     return 0;
   }
   *rebased = (uint32_t)value;
+  return 1;
+}
+
+int ds_fore_rebase_anchor_relative(uint32_t source_value,
+                                   uint32_t source_anchor,
+                                   uint32_t destination_anchor,
+                                   size_t destination_size,
+                                   uint32_t* rebased) {
+  uint64_t target;
+  if (rebased == NULL || source_value < source_anchor ||
+      destination_size > (size_t)UINT32_MAX) {
+    return 0;
+  }
+  target = (uint64_t)destination_anchor +
+           ((uint64_t)source_value - (uint64_t)source_anchor);
+  if (target >= destination_size || target > UINT32_MAX) {
+    return 0;
+  }
+  *rebased = (uint32_t)target;
   return 1;
 }

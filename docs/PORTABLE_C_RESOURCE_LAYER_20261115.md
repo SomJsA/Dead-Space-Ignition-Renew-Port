@@ -8,10 +8,12 @@ or Android dependency.
 The layer currently provides the safe part of the converter boundary:
 
 - big-endian `FORE` word reads;
+- validated version-1/version-2 section-table parsing;
 - descriptor scanning for the Xenos format word;
 - pairing by `format_word`, `base_bytes`, `mip_bytes`, and ordinal;
 - preservation of the four platform-local pointer words;
-- bounds-checked pointer rebasing for a future payload translator.
+- bounds-checked pointer rebasing, including anchor-relative relocation for a
+  future payload translator.
 
 The Xbox zlib wrapper and PS3 chunk stream remain container-specific front-end
 code. They feed decoded bytes into this C ABI instead of duplicating pairing
@@ -29,7 +31,7 @@ target and the Android arm64 target were rebuilt with the same C sources.
 ## Build verification
 
 - Windows Release `ds_ignition.exe`: SHA-256
-  `D4567BC2249A9CE20CDE293EFAD14F75C42B96E66438E7BE45049F3EC31CB095`.
+  `8780CF5080FF719D3FFAB6DAFF260C843FE97E851B93589F355C06C9BA56389A`.
 - Android arm64: the native target rebuilt successfully; the APK packaging
   step remains separate from this C-layer verification.
 

@@ -14,7 +14,7 @@
 extern "C" {
 #endif
 
-#define DS_FORE_CODEC_ABI_VERSION 1u
+#define DS_FORE_CODEC_ABI_VERSION 2u
 #define DS_FORE_POINTER_WORD_COUNT 4u
 
 typedef struct ds_fore_record {
@@ -31,8 +31,23 @@ typedef struct ds_fore_record_pair {
   ds_fore_record ps3;
 } ds_fore_record_pair;
 
+typedef struct ds_fore_section {
+  size_t offset;
+  size_t size;
+} ds_fore_section;
+
 // Read a big-endian 32-bit value without relying on host endianness.
 uint32_t ds_fore_read_be32(const uint8_t* bytes);
+
+// Validate a decoded FORE header and expose its platform-local section table.
+// The section bytes are never copied here: callers provide storage for the
+// table and decide separately how a proven payload translator handles them.
+// section_count receives the full count even when capacity is smaller, so a
+// caller can query the required storage with sections == NULL.
+int ds_fore_parse_section_table(const uint8_t* payload, size_t payload_size,
+                                ds_fore_section* sections, size_t capacity,
+                                size_t* section_count, uint32_t* version,
+                                uint32_t* content_hash, uint32_t* anchor);
 
 // Scan decoded FORE bytes for records whose first word equals format_word.
 // Records are 15 big-endian words (60 bytes), matching the descriptor probe.
@@ -57,6 +72,15 @@ size_t ds_fore_pair_records(const ds_fore_record* xbox, size_t xbox_count,
 // has proven that the target lies inside the destination payload.
 int ds_fore_rebase_pointer(uint32_t source, int64_t delta,
                            size_t destination_size, uint32_t* rebased);
+
+// Rebase a pointer/offset known to be relative to a source FORE anchor. This
+// is stricter than adding a delta: the source value must lie at or after the
+// source anchor and the result must remain inside the destination payload.
+int ds_fore_rebase_anchor_relative(uint32_t source_value,
+                                   uint32_t source_anchor,
+                                   uint32_t destination_anchor,
+                                   size_t destination_size,
+                                   uint32_t* rebased);
 
 #ifdef __cplusplus
 }  // extern "C"
