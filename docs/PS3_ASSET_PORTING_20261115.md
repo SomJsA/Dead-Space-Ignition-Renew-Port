@@ -39,3 +39,5 @@ A new isolated hybrid test kept the Xbox Software Hack `.zif`, replaced only `.z
 The reverse hybrid confirms the split: PS3 `.zif` rewrapped with the Xbox zlib outer format, while keeping the Xbox `.zig`, reproduces the guest read fault at `0x27ED1516` during boot. Only the Xbox `.zif` + rewrapped PS3 `.zig` path survives startup/resource loading. The converter should therefore keep or regenerate the Xbox-facing index/record layout and operate on the PS3 payload stream separately.
 
 The lossless outer stage is reproducible with `tools/rewrap_ps3_zig.py`. It verifies the PS3 chunk decode, prepends the Xbox payload-size word, zlib-wraps the bytes, and round-trips them before writing. It intentionally leaves `.zif` untouched; the hybrid tests show why that separation matters.
+
+Windows.Graphics.Capture also showed the surviving hybrid path reaching the in-game pause menu with `Resume Game`, `Leaderboards`, `Achievements`, `Help & Options` and `Exit Game` visible. This confirms the mixed resource path renders a real UI frame instead of a black loader; the automated click did not resume into the minigame, so no gameplay-pixel equivalence claim is made yet.

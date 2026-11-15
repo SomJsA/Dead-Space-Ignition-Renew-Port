@@ -74,7 +74,14 @@
       "320x180 k_8_8_8_8",
       "160x90 k_8_8_8_8"
     ],
-    "conclusion": "The 4K output path is active, but the minigame source textures remain 2048x2048 single-level DXT2/3 resources; aliasing is partly inherent to the source/streaming asset and partly a sampler/postprocess question."
+    "conclusion": "The 4K output path is active, but the minigame source textures remain 2048x2048 single-level DXT2/3 resources; aliasing is partly inherent to the source/streaming asset and partly a sampler/postprocess question.",
+    "hybrid_cua_visual_probe": {
+      "variant": "xbox_softwarehack_zif_plus_rewrapped_ps3_zig",
+      "window_capture": "Windows.Graphics.Capture via Computer Use",
+      "observed_state": "title advanced to the in-game pause menu with Resume Game/Leaderboards/Achievements/Help & Options/Exit Game; no black loading screen",
+      "minigame_frame_obtained": false,
+      "note": "UI click did not resume before the probe was stopped; this is visual startup/menu evidence, not gameplay equivalence."
+    }
   },
   "logical_texture_inventory": {
     "HardwareCrack": {
