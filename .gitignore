@@ -14,7 +14,12 @@ analysis/pc_*_probe_*.txt
 analysis/pc_clean_smoke_*.txt
 analysis/pc_direct_pad_*
 analysis/pc_foreground_*
+analysis/pc_hold_both_*
+analysis/pc_manager_detour_*
+analysis/pc_sendinput_*
+analysis/pc_state_detour_*
 analysis/pc_input_trace_very_delayed.txt
+analysis/pc_input_trace_hold_both.txt
 analysis/env_probe.txt
 build/
 out/

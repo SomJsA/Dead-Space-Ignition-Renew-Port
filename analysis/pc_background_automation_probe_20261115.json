@@ -8,6 +8,8 @@
     "controller_connected": true,
     "merged_state_observed": true,
     "xam_state_observed": true,
+    "title_input_manager_state_observed": true,
+    "title_input_manager_path": "sub_824C1E58 -> sub_824C19C8",
     "examples": [
       {"packet": 2, "buttons": "0x1000", "meaning": "A"},
       {"packet": 4, "buttons": "0x1000", "meaning": "A"},
@@ -34,5 +36,5 @@
     "runtime_causality_proven": false,
     "diagnostic_patches_reverted": true
   },
-  "interpretation": "The host trace reaches the ReXGlue input merge layer and XamInputGetState through a normal scripted pad source, so background input injection is working at the runtime boundary without foreground keyboard messages. The title did not accept either A or Start as a menu action in the scripted run, including a longer delayed trace against the verified resource root. A diagnostic XNotify injection confirmed that the generated notification worker can reach the XCustom action ABI, but synthetic device/action values did not produce a menu transition. The normal runtime remains unmodified by that diagnostic. Do not count this as a background-playback pass."
+  "interpretation": "The host trace reaches the ReXGlue input merge layer, XamInputGetState, and the title's own controller manager (sub_824C1E58 -> sub_824C19C8) through a normal scripted pad source, so background input injection is working through the title boundary without foreground keyboard messages. The title still did not accept either A or Start as a menu action in the scripted run, including a longer delayed trace against the verified resource root. A diagnostic XNotify injection confirmed that the generated notification worker can reach the XCustom action ABI, but synthetic device/action values did not produce a menu transition. The remaining failure is inside the title's action/menu dispatch after controller-state normalization. The normal runtime remains unmodified by that diagnostic. Do not count this as a background-playback pass."
 }
