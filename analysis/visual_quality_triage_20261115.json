@@ -4,8 +4,9 @@
     "category": 3,
     "name": "PacketAttack",
     "label": "third_game",
-    "save_state": "live_checkpoint_observed; safe_backup_pending_after_exit",
+    "save_state": "safe_backup_created_after_exit",
     "checkpoint_observed_utc": "2026-11-15T07:04:32Z",
+    "backup": "backups/third_game_checkpoint_20261115_20261115_150634",
     "checkpoint_files": [
       "userdata/manual_play_20261115/B13EBABEBABEBABE/58410A7B/00000001/SaveGame/vt3_save.bin",
       "userdata/manual_play_20261115/B13EBABEBABEBABE/58410A7B/Headers/00000001/SaveGame.header"
