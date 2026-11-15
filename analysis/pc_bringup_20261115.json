@@ -13,5 +13,18 @@
   "pc_exe_sha256": "904640F84AA16B2DFFE47D8C6C8F9A0E912763D8D73637EF2BA8FFBFDB605E56",
   "pc_exe_bytes": 16012800,
   "smoke": "process remained alive for 12 seconds; SDL input and D3D12 initialized",
-  "next_blocker": "game Resource virtual path mapping and missing optional/resource files"
+  "next_blocker": "game Resource virtual path mapping and missing optional/resource files",
+  "live_runtime": {
+    "title_screen": true,
+    "main_menu": true,
+    "ignition_movie": true,
+    "trace_route_tutorial": true,
+    "trace_route_gameplay": true,
+    "keyboard_pad": "--hid.mnk_mode=true",
+    "confirm_key": "Space",
+    "direction_keys": "A/D",
+    "observed_fps": "not measured",
+    "full_playthrough": false,
+    "stable_60fps": false
+  }
 }
