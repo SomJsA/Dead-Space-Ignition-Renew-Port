@@ -1,0 +1,18 @@
+{
+  "family": "SystemOverride",
+  "xbox_payload_bytes": 512512,
+  "ps3_payload_bytes": 1077760,
+  "candidate_payload_sha256": "e4e6d96f1c632e2a8d57950999de080d35449417de8a909624e13f4db14861cb",
+  "wrapped_bytes": 85547,
+  "paired_records": 41,
+  "fields_verified": 246,
+  "source_written": false,
+  "candidate_path": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG-Xbox360\\game\\ab_tests\\systemoverride_section_transplant_20261115\\Resource\\SystemOverride\\SystemOverrideSet.zif",
+  "runtime_probe": {
+    "duration_seconds": 45,
+    "title_process_alive_at_end": true,
+    "access_violation": false,
+    "stderr_bytes": 0,
+    "game_asset_promoted": false
+  }
+}
