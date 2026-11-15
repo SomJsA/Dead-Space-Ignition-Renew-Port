@@ -18,3 +18,6 @@ record layouts.
 `fore_conversion_plan.py` combines the section map and stable descriptor pairs
 into a read-only converter contract. It deliberately reports zero pairs for
 families whose descriptor grammar is not proven yet.
+
+`fore_stable_records.py` pairs the broader `0xFFFF0000` family by stable hash,
+section ordinal, and occurrence. Pointer/offset words remain platform-local.

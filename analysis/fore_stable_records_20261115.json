@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-15",
+  "kind": "read-only stable-hash FFFF record pairing",
+  "families": {
+    "HardwareCrack": {
+      "section_count": 146,
+      "xbox_records": 293,
+      "ps3_records": 151,
+      "paired_by_section_hash_occurrence": 151
+    },
+    "SoftwareHack": {
+      "section_count": 215,
+      "xbox_records": 460,
+      "ps3_records": 116,
+      "paired_by_section_hash_occurrence": 116
+    },
+    "SystemOverride": {
+      "section_count": 69,
+      "xbox_records": 101,
+      "ps3_records": 41,
+      "paired_by_section_hash_occurrence": 41
+    }
+  },
+  "interpretation": "All 151 PS3 Hardware Crack FFFF records, all 116 PS3 Software Hack records, and all 41 PS3 System Override records can be located by stable hash plus section ordinal and occurrence, even though Xbox has additional records and pointer fields differ. This is a stronger seed for the descriptor translator than global byte offsets."
+}
