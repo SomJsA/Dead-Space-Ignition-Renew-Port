@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-15",
+  "family": "HardwareCrack",
+  "safe_profile": "game/ab_tests/texture_candidates_hc_sh_20261115",
+  "board_background_mapping": {
+    "xbox_offset": "0x00bc2000",
+    "ps3_offset": "0x008c5a80",
+    "width": "1024x1024",
+    "decoded_rgb_distance_before": 4.0840373039,
+    "decoded_rgb_distance_after_transcode": 9.7023448944
+  },
+  "broad_candidate": {
+    "tree": "game/ab_tests/hardwarecrack_all_matched_candidate_20261115",
+    "pages_transcoded": 22,
+    "source_written": false,
+    "game_asset_promoted": false,
+    "visual_result": "board background path is valid; node glyph softness remains essentially unchanged"
+  },
+  "conclusion": "4K output and hex geometry are sharp. The residual softness is concentrated in the repeated three-lobed node glyphs and is not explained by the three matched board/background pages; further work should target the active sampler/format or the glyph generator before promoting more broad matches."
+}

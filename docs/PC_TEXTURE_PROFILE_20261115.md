@@ -26,8 +26,16 @@ Hardware/Software matches:
 page is kept available for isolated tests because its current mapping can
 produce a code-like overlay; it is not part of the safer A/B baseline.
 
-The safe tree is the hard-linked Xbox tree with two Hardware Crack pages and
-two Software Hack pages transcoded from PS3. Its Xbox `.zif` indexes remain
-byte-identical to the verified source and its 3840×2160, 3×, 60 FPS smoke
-stayed alive without the code overlay. The full profile remains available for
-isolated System Override experiments and rollback.
+The safe tree is the hard-linked Xbox tree with three Hardware Crack pages and
+two Software Hack pages transcoded from PS3. The third Hardware page is the
+1024×1024 board background (`Xbox 0x00BC2000` paired with `PS3 0x008C5A80`).
+Its Xbox `.zif` indexes remain byte-identical to the verified source and a
+fresh 3840×2160, 3×, 60 FPS smoke stayed alive without the code overlay. The
+full profile remains available for isolated System Override experiments and
+rollback.
+
+The active board now uses the PS3-derived background page, but the repeated
+three-lobed node glyphs remain soft in a same-save visual A/B. A broader
+22-page candidate was kept isolated because it did not materially change that
+glyph path; the next step is sampler/format or glyph-generation work rather
+than promoting more low-confidence page matches.

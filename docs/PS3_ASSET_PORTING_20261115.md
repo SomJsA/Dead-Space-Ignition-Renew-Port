@@ -182,6 +182,14 @@ without an access violation. The cross-section matcher and result are in
 `tools/hardwarecrack_texture_match_probe.py` and
 `analysis/hardwarecrack_texture_match_transcode_20261115.json`.
 
+The active Hardware Crack board background is now mapped as a third page:
+Xbox `0x00BC2000` (1024×1024) pairs with PS3 `0x008C5A80` at decoded RGB
+distance `4.08/255`. The PS3 page was re-encoded into the Xbox Xenos tiled
+layout and added to the safe PC profile; a fresh 3840×2160/3×/60 smoke stayed
+alive with the normal Xbox `.zif` index unchanged. This improves the board
+background path without changing the repeated three-lobed node glyphs, whose
+softness remains under sampler/format investigation.
+
 The same decoder boundary now covers Software Hack. `tools/texture_block_transcode_probe.py`
 has corrected PS3 DXT5 alpha interpolation and shared DXT1/DXT3/DXT5 decode
 entry points; `tools/softwarehack_texture_match_probe.py` walks the 103 Xbox

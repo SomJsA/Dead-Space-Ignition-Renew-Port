@@ -19,7 +19,7 @@
     "HardwareCrack": {
       "zif_source": "1bf27868c95669393fa1ce2ee96f7cc9848e1c93037a0f921b99b962c2cf56cd",
       "zif_candidate": "1bf27868c95669393fa1ce2ee96f7cc9848e1c93037a0f921b99b962c2cf56cd",
-      "zig_candidate": "857e9edfd84ce7bc2a480f5f568ea62bacf8f7bba87081c6f61be8ad5625ef4c"
+      "zig_candidate": "838638433b4d4d1998deb3a3431c2cf3e9ae67f25a01e60575e5940d7e17aa47"
     },
     "SoftwareHack": {
       "zif_source": "2f650964b0fe3af4863c70c9864c492ce91c2ed64960af26333106a0b138adfe",
@@ -34,5 +34,5 @@
   },
   "source_written": false,
   "tablet_used": false,
-  "note": "The provisional System Override page is excluded from the default profile after the visual A/B exposed a code-like overlay; it remains available under all_texture_candidates_full."
+  "note": "Safe profile now includes three Hardware Crack PS3 page transcodes (512x512, 1024x1024, and the 1024x1024 board background at Xbox 0xBC2000 / PS3 0x8C5A80); System Override remains Xbox to avoid the code-like overlay. A fresh 15-second 4K/60 smoke stayed alive."
 }
