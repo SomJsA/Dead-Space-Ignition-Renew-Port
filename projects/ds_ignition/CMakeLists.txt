@@ -36,4 +36,7 @@ endif ()
 
 rexglue_setup_target(ds_ignition)
 target_link_libraries(ds_ignition PRIVATE ds_ignition_common)
+if (ANDROID)
+  target_link_libraries(ds_ignition PRIVATE log)
+endif ()
 

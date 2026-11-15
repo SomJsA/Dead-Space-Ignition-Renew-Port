@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-15",
+  "package": "com.hleig.xbox360",
+  "device": {
+    "model": "2405CRPFDC",
+    "android": "14",
+    "api": 34,
+    "abi": "arm64-v8a",
+    "page_size": 4096
+  },
+  "game_root": "/data/user/0/com.hleig.xbox360/files/x360rs_verified/58410A7B",
+  "apk": {
+    "path": "android-app/app/build/outputs/apk/debug/app-debug.apk",
+    "bytes": 25196079,
+    "sha256": "C0C17A0F4A2C6B1EB61D632D4B93CF2AC44CA08267B8FC69DD054CE7ACA0D780"
+  },
+  "runtime": {
+    "sdl_libraries_loaded": true,
+    "vulkan_instance": true,
+    "vulkan_device": "Adreno (TM) 610",
+    "android_surface": true,
+    "swapchain": true,
+    "guest_memory": "ASharedMemory 4831842304 bytes mapped",
+    "title_launch": true,
+    "audio_track": true,
+    "native_process_alive": true
+  },
+  "render_probe": {
+    "paint_loop_observed": true,
+    "acquire_result": "VK_SUCCESS",
+    "observed_paint_interval_ms": 100,
+    "visible_content": false
+  },
+  "playable": false,
+  "notes": [
+    "The Android SDL3 shell now reaches the title LaunchTitle path on a physical Android 14 device.",
+    "Vulkan uses VK_KHR_android_surface and creates a 1920x1112 swapchain successfully.",
+    "The title process and audio remain alive, but the captured surface is black; input, saves, suspend/resume, and stable 60 FPS are not validated.",
+    "External ReXGlue Android source patches remain outside this source repository and must be vendored or reproduced for a clean build."
+  ]
+}

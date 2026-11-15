@@ -5,6 +5,7 @@ game/**
 # Large/generated analysis outputs
 analysis/raw/**
 analysis/dumps/**
+analysis/android_device_*.png
 build/
 out/
 .cache/
@@ -44,3 +45,5 @@ projects/**/*.log
 
 android-app/app/src/main/jniLibs/
 android-app/.gradle/
+android-game.tar
+tar-test.txt

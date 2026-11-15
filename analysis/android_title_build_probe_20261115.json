@@ -18,7 +18,7 @@
   "notes": [
     "The generated title executable now cross-compiles against the patched Android ReXGlue source.",
     "The host codegen tool must run on Windows; the Android target rexglue binary cannot execute on the host, so REXGLUE_CODEGEN_TOOL points to the packaged Windows tool.",
-    "No Activity/APK, device launch, title render, audio, input, save, or 60 FPS validation has been performed yet.",
-    "The next integration step is an Android SDL3/native Activity wrapper that loads this ELF and packages the ReXGlue shared libraries and game root."
+    "The Android SDL3 Activity now loads this ELF on a physical Android 14 device and reaches LaunchTitle; the device evidence is recorded separately.",
+    "Visible title rendering, input, save, suspend/resume, and 60 FPS validation remain open."
   ]
 }
