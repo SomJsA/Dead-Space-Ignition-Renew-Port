@@ -24,8 +24,14 @@
       "XCustomGetLastActionPress",
       "XCustomGetLastActionPressEx"
     ],
-    "runtime_status": "generic stubs; no calls observed during the scripted title-screen probe",
-    "runtime_causality_proven": false
+    "runtime_status": "generic stubs in the normal runtime; a diagnostic XNotify 0x06000003 injection reached XCustomGetLastActionPress and, for the device-3 variant, XCustomGetLastActionPressEx",
+    "diagnostic_variants": [
+      {"device": 0, "xcustom_ex_called": false, "menu_transition": false},
+      {"device": 2, "xcustom_ex_called": false, "menu_transition": false},
+      {"device": 3, "xcustom_ex_called": true, "menu_transition": false}
+    ],
+    "runtime_causality_proven": false,
+    "diagnostic_patches_reverted": true
   },
-  "interpretation": "The host trace reaches the ReXGlue input merge layer and XamInputGetState, so background input injection is technically working at the runtime boundary. The title did not accept either A or Start as a menu action in the scripted run. The generated title also contains a separate XCustom action path whose exports are generic stubs; this is a follow-up target, not a proven cause. Do not count this as a background-playback pass."
+  "interpretation": "The host trace reaches the ReXGlue input merge layer and XamInputGetState, so background input injection is technically working at the runtime boundary. The title did not accept either A or Start as a menu action in the scripted run. A diagnostic XNotify injection confirmed that the generated notification worker can reach the XCustom action ABI, but synthetic device/action values did not produce a menu transition. The normal runtime remains unmodified by that diagnostic. Do not count this as a background-playback pass."
 }
