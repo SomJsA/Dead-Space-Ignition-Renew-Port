@@ -32,8 +32,8 @@ target and the Android arm64 target were rebuilt with the same C sources.
 
 - Windows Release `ds_ignition.exe`: SHA-256
   `8780CF5080FF719D3FFAB6DAFF260C843FE97E851B93589F355C06C9BA56389A`.
-- Android arm64: the native target rebuilt successfully; the APK packaging
-  step remains separate from this C-layer verification.
+- Android arm64 debug APK: SHA-256
+  `2FE42FB9BCDCCD59F25755C820D79E961EF6F402D50441FEFF6566C1D61CDFEE`.
 
-Both builds compiled `fore_portable.c`; no tablet/device run was used for this
-verification.
+Both builds compiled `fore_portable.c`; the APK was packaged locally with the
+same arm64 native library. No tablet/device run was used for this verification.
