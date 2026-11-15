@@ -20,7 +20,7 @@ rexglue_project(ds_ignition OUTPUT_DIR generated/default)
 # Host sources. src/main.cpp stays on the executable.
 set(DSIGNITION_HOST_SOURCES
   src/common/fore_portable.c
-  src/ds_ignition_hooks.cpp
+  src/ds_ignition_hooks.c
 )
 
 # OBJECT and never STATIC, an archive drops the REX_EXPORT symbols.

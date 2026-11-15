@@ -20,16 +20,18 @@ does not copy PS3 GPU payload bytes into an Xbox index; the A/B experiments
 showed that outer rewrapping alone is insufficient.
 
 The CMake project now enables C11 alongside the existing generated C++ title
-code. A standalone synthetic-record test passed with the MSVC-targeted Clang
-compiler, covering record scanning, cross-platform pairing, and pointer bounds
-checks. The Release PC title was rebuilt successfully afterward.
+code. The host bridge itself is also C11 (`src/ds_ignition_hooks.c`); only the
+generated ReXGlue title entry remains C++. A standalone synthetic-record test
+passed with the MSVC-targeted Clang compiler, covering record scanning,
+cross-platform pairing, and pointer bounds checks. Both the Windows Release
+target and the Android arm64 target were rebuilt with the same C sources.
 
 ## Build verification
 
 - Windows Release `ds_ignition.exe`: SHA-256
-  `11A57A2734444854E323AB492B72CEF33CF39293B4D4B9AC3DB181CEB9DEF99A`.
-- Android arm64 `libmain.so`: SHA-256
-  `23F7D4AB354662886A495A0F0362640D0F2001DFD4D00AF20CC3B4D2154183D3`.
+  `D4567BC2249A9CE20CDE293EFAD14F75C42B96E66438E7BE45049F3EC31CB095`.
+- Android arm64: the native target rebuilt successfully; the APK packaging
+  step remains separate from this C-layer verification.
 
 Both builds compiled `fore_portable.c`; no tablet/device run was used for this
 verification.
