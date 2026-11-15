@@ -34,6 +34,14 @@ The name-level inventory is also nearly identical: Hardware Crack has 71 TGA nam
 
 The first descriptor pairing is now concrete on Hardware Crack. Both platforms contain two `0xC0026086` records with the same base/mip byte counts (`0x200000/0x10000` and `0x400000/0x10000`) and the same ordinal order. The zif-local record offsets and pointer-field layout differ, however: Xbox exposes the matching material-name pointer in raw word 13, while PS3 exposes it in raw word 12. The checked-in `tools/fore_resource_records.py` probe records these fields without treating a platform pointer as a portable `.zig` offset.
 
+The FORE header also exposes a section-offset table. `tools/fore_section_map.py`
+now maps it without touching source assets: Hardware Crack has 146 sections on
+both platforms, Software Hack 215, and System Override 69. The content hash and
+section ordinal counts match, but most section sizes differ (145/146, 213/215,
+and 64/69 respectively). This gives
+the converter a stable ordinal skeleton for translating payloads while ruling
+out raw section copying.
+
 A new isolated hybrid test kept the Xbox Software Hack `.zif`, replaced only `.zig` with a PS3 chunk stream decoded and rewrapped using the Xbox outer size/zlib convention, and ran for 45 seconds with the scripted-input trace. The process stayed alive and the GPU trace created 20 `2048x2048` DXT2/3 textures without an access violation. The framebuffer capture was black because the current window-capture path does not reliably capture this SDL/D3D12 window, so this is a loader/asset-acceptance result rather than visual-equivalence proof.
 
 The reverse hybrid confirms the split: PS3 `.zif` rewrapped with the Xbox zlib outer format, while keeping the Xbox `.zig`, reproduces the guest read fault at `0x27ED1516` during boot. Only the Xbox `.zif` + rewrapped PS3 `.zig` path survives startup/resource loading. The converter should therefore keep or regenerate the Xbox-facing index/record layout and operate on the PS3 payload stream separately.

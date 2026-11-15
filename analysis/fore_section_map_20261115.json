@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-15",
+  "kind": "read-only FORE section ordinal map",
+  "families": {
+    "HardwareCrack": {
+      "version": 1,
+      "content_hash": "d01f721e",
+      "xbox_section_count": 146,
+      "ps3_section_count": 146,
+      "section_count_equal": true,
+      "section_size_mismatch_count": 145
+    },
+    "SoftwareHack": {
+      "version": 1,
+      "content_hash": "2a54c9ea",
+      "xbox_section_count": 215,
+      "ps3_section_count": 215,
+      "section_count_equal": true,
+      "section_size_mismatch_count": 213
+    },
+    "SystemOverride": {
+      "version": 2,
+      "content_hash": "5789d82d",
+      "xbox_section_count": 69,
+      "ps3_section_count": 69,
+      "section_count_equal": true,
+      "section_size_mismatch_count": 64
+    }
+  },
+  "interpretation": "All three families preserve section ordinal structure across Xbox/PS3, while most section sizes differ. The converter can pair section ordinals and then translate the platform payload at each section boundary; it must not copy section bytes or only rewrap the outer container."
+}

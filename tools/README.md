@@ -6,3 +6,7 @@ This directory will hold source-only helper scripts for LIVE/STFS inventory and 
 index and a losslessly rewrapped PS3 `.zig` payload for one or all three
 resource families. It refuses an existing destination and never writes to the
 source trees.
+
+`fore_section_map.py` reports the shared FORE section ordinals and platform
+offset/size deltas for a paired Xbox/PS3 `.zif`. It is a read-only map for the
+next converter stage.
