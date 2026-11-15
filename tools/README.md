@@ -10,3 +10,7 @@ source trees.
 `fore_section_map.py` reports the shared FORE section ordinals and platform
 offset/size deltas for a paired Xbox/PS3 `.zif`. It is a read-only map for the
 next converter stage.
+
+`fore_section_records.py` counts the known descriptor flags inside those shared
+sections, which helps separate stable resource records from platform-specific
+record layouts.

@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-15",
+  "kind": "read-only descriptor counts by shared FORE section ordinal",
+  "families": {
+    "HardwareCrack": {
+      "section_count": 146,
+      "content_hash": "d01f721e",
+      "c0026086": {
+        "xbox_total": 2,
+        "ps3_total": 2,
+        "ordinal_count_equal": true
+      },
+      "ffff0000": {
+        "xbox_total": 293,
+        "ps3_total": 151,
+        "ordinal_count_equal": false
+      }
+    },
+    "SoftwareHack": {
+      "section_count": 215,
+      "content_hash": "2a54c9ea",
+      "c0026086": {
+        "xbox_total": 0,
+        "ps3_total": 0,
+        "ordinal_count_equal": true
+      },
+      "ffff0000": {
+        "xbox_total": 460,
+        "ps3_total": 116,
+        "ordinal_count_equal": false
+      }
+    },
+    "SystemOverride": {
+      "section_count": 69,
+      "content_hash": "5789d82d",
+      "c0026086": {
+        "xbox_total": 0,
+        "ps3_total": 0,
+        "ordinal_count_equal": true
+      },
+      "ffff0000": {
+        "xbox_total": 101,
+        "ps3_total": 41,
+        "ordinal_count_equal": false
+      }
+    }
+  },
+  "interpretation": "Hardware Crack's stable C0026086 records pair by section ordinal, while the ffff0000 family is platform-layout-specific. Software Hack and System Override use the same section skeleton but require a broader descriptor translator than the Hardware Crack seed rule."
+}
