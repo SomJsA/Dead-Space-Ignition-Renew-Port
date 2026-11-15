@@ -1,6 +1,9 @@
 param(
   [string]$GameRoot = '',
   [string]$UserRoot = '',
+  [ValidateSet('original', 'hybrid_ps3', 'all_texture_candidates',
+    'hardwarecrack_ps3', 'softwarehack_ps3', 'systemoverride_ps3')]
+  [string]$AssetProfile = 'original',
   [switch]$UnlockXbla,
   [ValidateSet('4k60', 'balanced')]
   [string]$Profile = '4k60',
@@ -22,7 +25,17 @@ $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
 $project = Join-Path $repo 'projects\ds_ignition'
 $exe = Join-Path $project 'out\build\win-amd64-x64\Release\ds_ignition.exe'
-if (-not $GameRoot) { $GameRoot = Join-Path $repo 'game\x360rs_verified\58410A7B' }
+if (-not $GameRoot) {
+  $profileRoots = @{
+    original = 'game\x360rs_verified\58410A7B'
+    hybrid_ps3 = 'game\ab_tests\hybrid_ps3_payload_20261115'
+    all_texture_candidates = 'game\ab_tests\texture_candidates_all_20261115'
+    hardwarecrack_ps3 = 'game\ab_tests\hardwarecrack_two_texture_candidate_20261115'
+    softwarehack_ps3 = 'game\ab_tests\softwarehack_texture_candidate_20261115'
+    systemoverride_ps3 = 'game\ab_tests\systemoverride_texture_candidate_20261115'
+  }
+  $GameRoot = Join-Path $repo $profileRoots[$AssetProfile]
+}
 if (-not $UserRoot) { $UserRoot = Join-Path $repo 'userdata\pc' }
 if (-not (Test-Path -LiteralPath $exe)) { throw "Build not found: $exe" }
 if (-not (Test-Path -LiteralPath (Join-Path $GameRoot 'default.xex'))) {

@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-15",
+  "profile": "all_texture_candidates",
+  "game_root": "game/ab_tests/texture_candidates_all_20261115",
+  "run_command": "scripts/run-pc.ps1 -AssetProfile all_texture_candidates -Profile 4k60 -FrameLimit 60",
+  "runtime_smoke": {
+    "alive_after_seconds": 15,
+    "access_violation": false,
+    "resolution": "3840x2160",
+    "resolution_scale": "3x",
+    "frame_limit": 60
+  },
+  "families": {
+    "HardwareCrack": {
+      "zif_source": "1bf27868c95669393fa1ce2ee96f7cc9848e1c93037a0f921b99b962c2cf56cd",
+      "zif_candidate": "1bf27868c95669393fa1ce2ee96f7cc9848e1c93037a0f921b99b962c2cf56cd",
+      "zig_candidate": "857e9edfd84ce7bc2a480f5f568ea62bacf8f7bba87081c6f61be8ad5625ef4c"
+    },
+    "SoftwareHack": {
+      "zif_source": "2f650964b0fe3af4863c70c9864c492ce91c2ed64960af26333106a0b138adfe",
+      "zif_candidate": "2f650964b0fe3af4863c70c9864c492ce91c2ed64960af26333106a0b138adfe",
+      "zig_candidate": "d286b6c468d26f823092c13b1eba0a7744d55c170e25a7ea63f544d9e34c349a"
+    },
+    "SystemOverride": {
+      "zif_source": "4ac0c89396200e92e5f123959d66c17a38ce80c4ee10cef45df44ebd7f4f5a69",
+      "zif_candidate": "4ac0c89396200e92e5f123959d66c17a38ce80c4ee10cef45df44ebd7f4f5a69",
+      "zig_candidate": "e17dddeadfff475332d64e76fd7ee9a4d904a232d281a39a11c5d16bc63e6e18"
+    }
+  },
+  "source_written": false,
+  "default_profile": "original",
+  "tablet_used": false
+}
