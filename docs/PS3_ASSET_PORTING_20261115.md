@@ -164,6 +164,16 @@ Xbox re-encoder. The inspection evidence is in
 `analysis/hardwarecrack_texture_block_probe_20261115.json`; no asset was
 written or promoted.
 
+The first real page transcode is now isolated as well. A matched 512×512 pair
+(Xbox `0x89A000`, PS3 `0x645600`) decodes to nearly the same RGB image, then
+re-encodes the PS3 DXT5 page as Xbox tiled DXT2/3. The 262,144-byte page
+round-trips through the Xbox decoder with mean RGB distance 5.58/255 from the
+original Xbox page, and an isolated 3840×2160/3× startup stayed alive for 15
+seconds without an access violation. `tools/texture_block_transcode_probe.py`
+and `analysis/hardwarecrack_texture_transcode_20261115.json` record this first
+real PS3-to-Xbox texture conversion; it remains isolated until the visual A/B
+and all three families are covered.
+
 The first real three-family staging run linked all 333 Xbox package files and
 rewrapped the three PS3 payloads. The staged tree kept the Xbox `.zif` hashes,
 and a PC startup probe stayed alive for 45 seconds without the known guest

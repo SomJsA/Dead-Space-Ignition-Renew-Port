@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-15",
+  "family": "HardwareCrack",
+  "pair": {
+    "xbox_zig_offset": "0x0089a000",
+    "ps3_zig_offset": "0x00645600",
+    "width": 512,
+    "height": 512,
+    "ps3_format": "DXT5 linear",
+    "xbox_format": "Xenos DXT2/3 tiled k8in32"
+  },
+  "transcode": {
+    "converted_page_bytes": 262144,
+    "converted_zig_sha256": "aa595e34005ca09f37a48a641ac85d2a012b45e1652bb17685d72344249f3b99",
+    "decoded_png_sha256": "85c28fb674877d043b4b679b7594f9f606020747da80afcfb3f9c810322f3623",
+    "mean_rgb_distance_vs_original_xbox_decoded": 5.5805859566
+  },
+  "runtime_smoke": {
+    "isolated_game_root": "game/ab_tests/hardwarecrack_texture_candidate_20261115",
+    "alive_after_seconds": 15,
+    "access_violation": false,
+    "resolution": "3840x2160",
+    "resolution_scale": "3x",
+    "frame_limit": 60
+  },
+  "source_written": false,
+  "game_asset_promoted": false,
+  "tablet_used": false,
+  "note": "Candidate is an isolated Xbox tree with one PS3 page transcoded; normal game root remains untouched."
+}
