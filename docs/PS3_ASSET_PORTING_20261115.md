@@ -86,6 +86,14 @@ single bad tail section: the early sections contain platform-local structures
 that still need a payload/geometry translator, so the generic C layer must
 remain the safe scanner/relocator rather than blindly copying PS3 bytes.
 
+A second isolated probe expanded the relocation attempt to 5,669 section-local
+pointer words and 320 ordered string-pool pointers, then reapplied the 77
+proven anchor-relative fields. It still failed at `0x7706AB2C`, so the missing
+grammar is not limited to the obvious string pointers. The result is recorded
+in `analysis/systemoverride_pointer_transplant_20261115.json`; no candidate
+was promoted and the normal Xbox index plus separately rewrapped PS3 payload
+path remains the only accepted hybrid.
+
 The candidate writer is now reproducible as
 `tools/fore_section_transplant_probe.py`. It refuses unresolved fields, writes
 only a new Xbox-wrapped `.zif`, and verifies all paired descriptor fields before

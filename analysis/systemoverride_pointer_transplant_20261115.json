@@ -1,0 +1,15 @@
+{
+  "wrapped_bytes": 86189,
+  "ps3_tail_strings": 1024,
+  "xbox_tail_strings": 1025,
+  "aligned_string_mapping": 1024,
+  "string_pointer_rewrites": 320,
+  "section_pointer_rewrites": 5669,
+  "anchor_relative_patches": 77,
+  "alive_after_5_5s": true,
+  "exit_code": 1,
+  "access_violation": true,
+  "fault_address": "0x000000017706ab2c",
+  "guest_address": "0x7706AB2C",
+  "source_written": false
+}
