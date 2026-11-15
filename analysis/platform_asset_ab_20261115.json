@@ -48,6 +48,24 @@
       "rewrapped_bytes": 1077911,
       "log": "projects/ds_ignition/out/build/win-amd64-x64/Release/logs/ds_ignition_132.log",
       "original_tree_modified": false
+    },
+    {
+      "variant": "xbox_hardwarecrack_zif_plus_rewrapped_ps3_zig",
+      "result": "process_stayed_alive_through_45s_resource_trace; no_access_violation",
+      "ps3_zig_decoded_bytes": 18763776,
+      "rewrapped_bytes": 5234718,
+      "gpu_trace": "20_created_2048x2048_k_DXT2_3_textures",
+      "log": "projects/ds_ignition/out/build/win-amd64-x64/Release/logs/ds_ignition_135.log",
+      "original_tree_modified": false
+    },
+    {
+      "variant": "xbox_systemoverride_zif_plus_rewrapped_ps3_zig",
+      "result": "process_stayed_alive_through_45s_resource_trace; no_access_violation",
+      "ps3_zig_decoded_bytes": 5246976,
+      "rewrapped_bytes": 699458,
+      "gpu_trace": "20_created_2048x2048_k_DXT2_3_textures",
+      "log": "projects/ds_ignition/out/build/win-amd64-x64/Release/logs/ds_ignition_136.log",
+      "original_tree_modified": false
     }
   ],
   "conclusion": "All three resource families differ between PS3 and Xbox 360. PS3 assets are viable conversion inputs, but direct replacement and simple container rewrapping are invalid. A real converter must translate the FORE/geometry records and platform GPU data before testing visual quality.",
@@ -107,5 +125,11 @@
       "only_ps3": []
     },
     "interpretation": "The logical TGA name inventory is the same across platforms for all three families; the Software Hack alpha asset is the only name-level variant. Visual differences therefore come from platform encoding/precision/sampling or postprocess state, not a missing family of named textures."
+  },
+  "hybrid_family_matrix": {
+    "hardwarecrack": "accepted_startup_and_resource_trace",
+    "softwarehack": "accepted_startup_resource_trace_and_cua_pause_menu",
+    "systemoverride": "accepted_startup_and_resource_trace",
+    "visual_equivalence": "not_yet_proven_for_minigame_frames"
   }
 }
