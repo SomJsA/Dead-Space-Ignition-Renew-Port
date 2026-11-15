@@ -44,3 +44,10 @@ Windows.Graphics.Capture also showed the surviving hybrid path reaching the in-g
 
 
 The same hybrid experiment now passes the 45-second startup/resource trace for all three families: Hardware Crack, Software Hack and System Override each accepted a rewrapped PS3 `.zig` while retaining the Xbox `.zif`; each trace created 2048² DXT2/3 textures and stayed alive without the `0x27ED1516` fault. Software Hack additionally reached a captured in-game pause menu. This is a strong loader compatibility milestone, while minigame pixel equivalence remains unproven.
+
+The repeatable staging front end is now `tools/stage_hybrid_resources.py`. It
+hard-links an isolated Xbox game tree, keeps each Xbox `.zif` as the index, and
+rewraps only the selected PS3 `.zig` files. It rejects an existing destination,
+records SHA-256 values in `hybrid_manifest.json`, and removes a partial staging
+tree if any family fails. A synthetic three-family test passed without touching
+either source tree.
