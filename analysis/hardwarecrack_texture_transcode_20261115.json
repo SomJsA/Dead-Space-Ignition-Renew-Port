@@ -7,7 +7,9 @@
     "width": 512,
     "height": 512,
     "ps3_format": "DXT5 linear",
-    "xbox_format": "Xenos DXT2/3 tiled k8in32"
+    "xbox_format": "Xenos DXT2/3 tiled k8in32",
+    "pre_transcode_mean_rgb_distance_vs_xbox": 0.78,
+    "matching_method": "decoded PS3 DXT5 and Xbox Xenos DXT2/3 pages, resized to 32x32 RGB feature grid"
   },
   "transcode": {
     "converted_page_bytes": 262144,
