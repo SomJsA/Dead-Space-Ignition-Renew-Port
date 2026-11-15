@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-15",
+  "variant": "hybrid_ps3_payload_20261115",
+  "platform": "Windows PC",
+  "input_path": "background PostMessage Space via scripts/pc-input.ps1",
+  "observed_states": [
+    "title screen",
+    "main menu with Ignition/Leaderboards/Multiplayer/Achievements/Help & Options/Exit Game",
+    "continue-from-save prompt",
+    "Hardware Crack tutorial board with live green/red paths and controller prompt"
+  ],
+  "resource_path": "Xbox .zif index + rewrapped PS3 .zig for all three families",
+  "process_survived_visual_probe": true,
+  "source_written": false,
+  "tablet_used": false,
+  "pixel_equivalence_claim": false,
+  "note": "Visual probe reached an actual first-minigame frame; screenshots were transient Computer Use captures and were not promoted as release evidence."
+}

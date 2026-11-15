@@ -135,6 +135,13 @@ smoke stayed alive for 15 seconds without an access violation. The evidence is
 in `analysis/hybrid_ps3_payload_4k_smoke_20261115.json`; the normal game root
 still uses the original Xbox payloads.
 
+A foreground PC visual probe then used a copied completed save and background
+`Space` input to reach the title, unlocked main menu, continue prompt, and a
+real Hardware Crack tutorial frame with live board paths. This proves the
+hybrid reaches an actual minigame render path, while the transient screenshots
+are deliberately not treated as pixel-equivalence evidence. The state log is
+in `analysis/hybrid_pc_visual_probe_20261115.json`.
+
 The first real three-family staging run linked all 333 Xbox package files and
 rewrapped the three PS3 payloads. The staged tree kept the Xbox `.zif` hashes,
 and a PC startup probe stayed alive for 45 seconds without the known guest
