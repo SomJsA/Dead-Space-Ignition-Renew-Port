@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-15",
+  "project": "ds_ignition",
+  "build_dir": "projects/ds_ignition/out/build/android-arm64-probe",
+  "abi": "arm64-v8a",
+  "api": 26,
+  "codegen_tool": "C:\\Users\\somjs\\Documents\\ChatGPT\\_tmp_rexglue_pkg_20261115\\win-amd64\\bin\\rexglue.exe",
+  "runtime_source_probe": "C:\\Users\\somjs\\Documents\\ChatGPT\\_tmp_rexglue_sdk_20261115",
+  "title_build": "success",
+  "title_elf": {
+    "bytes": 15754720,
+    "sha256": "70513436C3230A5E6502EC3CFFB1D731F6E54C708D83328BC4D4E4D24E551CE3",
+    "class": "ELF64",
+    "machine": "AArch64",
+    "type": "DYN / PIE"
+  },
+  "playable": false,
+  "notes": [
+    "The generated title executable now cross-compiles against the patched Android ReXGlue source.",
+    "The host codegen tool must run on Windows; the Android target rexglue binary cannot execute on the host, so REXGLUE_CODEGEN_TOOL points to the packaged Windows tool.",
+    "No Activity/APK, device launch, title render, audio, input, save, or 60 FPS validation has been performed yet.",
+    "The next integration step is an Android SDL3/native Activity wrapper that loads this ELF and packages the ReXGlue shared libraries and game root."
+  ]
+}
