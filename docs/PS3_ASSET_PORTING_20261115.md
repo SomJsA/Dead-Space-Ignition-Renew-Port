@@ -81,13 +81,14 @@ returning. The existing System Override A/B tree was generated with this same
 policy; its `.zig` remains a separately rewrapped PS3 payload for loader
 testing.
 
-The first isolated section-transplant experiment now keeps the Xbox section
-layout, copies the corresponding PS3 bytes into a temporary System Override
-`.zif`, applies the 77 proven descriptor relocations, and pairs it with the
-rewrapped PS3 `.zig`. The temporary tree survived a 45-second PC startup/resource
-probe without `0x27ED1516` or stderr output. Evidence is in
-`analysis/systemoverride_section_transplant_20261115.json`; it remains an A/B
-candidate and is not used by the normal game root.
+The first isolated section-transplant experiment keeps the Xbox section layout,
+copies the corresponding PS3 bytes into a temporary System Override `.zif`,
+applies the 77 proven descriptor relocations, and pairs it with the rewrapped
+PS3 `.zig`. A direct window launch then crashed during boot with a guest read at
+`0x7706AB2C`; the earlier shell probe's 45-second wrapper status was a false
+positive. The corrected evidence is in
+`analysis/systemoverride_section_transplant_crash_20261115.json`; the candidate
+is not used by the normal game root.
 
 A new isolated hybrid test kept the Xbox Software Hack `.zif`, replaced only `.zig` with a PS3 chunk stream decoded and rewrapped using the Xbox outer size/zlib convention, and ran for 45 seconds with the scripted-input trace. The process stayed alive and the GPU trace created 20 `2048x2048` DXT2/3 textures without an access violation. The framebuffer capture was black because the current window-capture path does not reliably capture this SDL/D3D12 window, so this is a loader/asset-acceptance result rather than visual-equivalence proof.
 

@@ -9,10 +9,13 @@
   "source_written": false,
   "candidate_path": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG-Xbox360\\game\\ab_tests\\systemoverride_section_transplant_20261115\\Resource\\SystemOverride\\SystemOverrideSet.zif",
   "runtime_probe": {
-    "duration_seconds": 45,
-    "title_process_alive_at_end": true,
-    "access_violation": false,
+    "duration_seconds": 2,
+    "title_process_alive_at_end": false,
+    "access_violation": true,
+    "guest_fault_address": "0x7706AB2C",
+    "host_fault": "ds_ignition.exe+0x004bf353",
     "stderr_bytes": 0,
     "game_asset_promoted": false
-  }
+  },
+  "evidence_correction": "A prior shell probe reported the wrapper as alive at 45 seconds; a direct window launch and capture showed the title crashed during boot. The direct crash result is authoritative."
 }

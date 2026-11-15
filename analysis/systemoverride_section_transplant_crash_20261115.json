@@ -1,0 +1,12 @@
+{
+  "variant": "systemoverride_section_transplant",
+  "observed_via": "direct PC launch plus Windows window capture",
+  "crash_phase": "boot/resource initialization",
+  "guest_fault_address": "0x7706AB2C",
+  "host_fault": "ds_ignition.exe+0x004bf353",
+  "approximate_runtime_seconds": 2,
+  "access_violation": true,
+  "source_tree_modified": false,
+  "game_asset_promoted": false,
+  "interpretation": "Section transplant plus descriptor relocation is not yet a valid System Override ZIF. The failure is now isolated to an early guest read and should be debugged before any visual claim."
+}
