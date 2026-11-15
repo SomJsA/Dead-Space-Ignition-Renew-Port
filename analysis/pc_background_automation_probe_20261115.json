@@ -11,30 +11,61 @@
     "title_input_manager_state_observed": true,
     "title_input_manager_path": "sub_824C1E58 -> sub_824C19C8",
     "examples": [
-      {"packet": 2, "buttons": "0x1000", "meaning": "A"},
-      {"packet": 4, "buttons": "0x1000", "meaning": "A"},
-      {"packet": 2, "buttons": "0x0010", "meaning": "Start"}
-    ]
+      {
+        "packet": 2,
+        "buttons": "0x1000",
+        "meaning": "A"
+      },
+      {
+        "packet": 4,
+        "buttons": "0x1000",
+        "meaning": "A"
+      },
+      {
+        "packet": 2,
+        "buttons": "0x0010",
+        "meaning": "Start"
+      }
+    ],
+    "action_bridge": {
+      "notification_id": "0x06000003",
+      "xcustom_action_index": 2,
+      "edge_source": "XamInputGetState new A/Start edge",
+      "runtime_effect": "XCustomGetLastActionPress returns the scripted A/Start edge"
+    }
   },
   "title_progression": {
     "title_screen_rendered": true,
     "resource_root": "game/x360rs_verified/58410A7B",
-    "scripted_menu_transition": false,
-    "full_playthrough": false
+    "scripted_menu_transition": true,
+    "full_playthrough": false,
+    "checkpoint": "Ignition movie visibly rendered after scripted A/Start input"
   },
   "static_follow_up": {
     "title_action_exports": [
       "XCustomGetLastActionPress",
       "XCustomGetLastActionPressEx"
     ],
-    "runtime_status": "generic stubs in the normal runtime; a diagnostic XNotify 0x06000003 injection reached XCustomGetLastActionPress and, for the device-3 variant, XCustomGetLastActionPressEx",
-    "diagnostic_variants": [
-      {"device": 0, "xcustom_ex_called": false, "menu_transition": false},
-      {"device": 2, "xcustom_ex_called": false, "menu_transition": false},
-      {"device": 3, "xcustom_ex_called": true, "menu_transition": false}
-    ],
-    "runtime_causality_proven": false,
-    "diagnostic_patches_reverted": true
+    "runtime_status": "functional local ReXGlue bridge: XamInputGetState edge -> notification 0x06000003 -> XCustomGetLastActionPress action 2; XCustomGetLastActionPressEx remains an empty compatibility path",
+    "runtime_causality_proven": true,
+    "diagnostic_patches_reverted": true,
+    "historical_diagnostic_variants": [
+      {
+        "device": 0,
+        "xcustom_ex_called": false,
+        "menu_transition": false
+      },
+      {
+        "device": 2,
+        "xcustom_ex_called": false,
+        "menu_transition": false
+      },
+      {
+        "device": 3,
+        "xcustom_ex_called": true,
+        "menu_transition": false
+      }
+    ]
   },
-  "interpretation": "The host trace reaches the ReXGlue input merge layer, XamInputGetState, and the title's own controller manager (sub_824C1E58 -> sub_824C19C8) through a normal scripted pad source, so background input injection is working through the title boundary without foreground keyboard messages. The title still did not accept either A or Start as a menu action in the scripted run, including a longer delayed trace against the verified resource root. A diagnostic XNotify injection confirmed that the generated notification worker can reach the XCustom action ABI, but synthetic device/action values did not produce a menu transition. The remaining failure is inside the title's action/menu dispatch after controller-state normalization. The normal runtime remains unmodified by that diagnostic. Do not count this as a background-playback pass."
+  "interpretation": "The host trace reaches the ReXGlue input merge layer, XamInputGetState, and the title controller manager through a normal scripted pad source. The local runtime now turns a new A/Start edge into the title notification 0x06000003, and XCustomGetLastActionPress returns action 2 on that path. A clean generated title build accepted the event; a visible Release run advanced into the Ignition movie while remaining alive. This proves the PC input bridge reaches a real title action and produces visible progression, but it is not yet a full background-playback or full-playthrough pass."
 }
