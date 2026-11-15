@@ -41,3 +41,5 @@ projects/*/generated/
 projects/*/out/
 projects/**/*.log
 
+
+android-app/app/src/main/jniLibs/

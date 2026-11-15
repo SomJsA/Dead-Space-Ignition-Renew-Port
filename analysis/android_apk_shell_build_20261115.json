@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-15",
+  "project": "android-app",
+  "abi": "arm64-v8a",
+  "apk": {
+    "path": "android-app\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+    "bytes": 33903026,
+    "sha256": "00E32DBF59A7B4C78EB5764D387AD80336D2ADB1BD09DBEAB975E4B10848AC9D"
+  },
+  "build": "Gradle 8.12 / Android Gradle Plugin 8.7.3",
+  "title_shared_object": "libmain.so",
+  "packaging": "success",
+  "playable": false,
+  "notes": [
+    "The SDL3 Android shell packages libmain.so and the ReXGlue runtime shared libraries.",
+    "The APK contains no game data; stage the verified 58410A7B tree into app-private files/game/x360rs_verified/58410A7B before launch.",
+    "No Android device or emulator launch has been performed yet, so rendering, audio, input, saves, suspend/resume, and 60 FPS remain open."
+  ]
+}

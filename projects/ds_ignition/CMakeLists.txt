@@ -24,6 +24,12 @@ rexglue_setup_host_library(ds_ignition_common)
 
 if (WIN32)
   add_executable(ds_ignition WIN32 src/main.cpp)
+elseif (ANDROID)
+  # SDL3's Android activity loads the title entry point from libmain.so.
+  # Keep the ReXGlue project target name stable while giving the APK the
+  # conventional SDL shared-object name.
+  add_library(ds_ignition SHARED src/main.cpp)
+  set_target_properties(ds_ignition PROPERTIES OUTPUT_NAME main)
 else ()
   add_executable(ds_ignition src/main.cpp)
 endif ()
