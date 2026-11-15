@@ -74,6 +74,13 @@ target. The probe is recorded in
 `.zif/.zig` was written or promoted because the payload sections still require
 GPU/geometry translation.
 
+The candidate writer is now reproducible as
+`tools/fore_section_transplant_probe.py`. It refuses unresolved fields, writes
+only a new Xbox-wrapped `.zif`, and verifies all paired descriptor fields before
+returning. The existing System Override A/B tree was generated with this same
+policy; its `.zig` remains a separately rewrapped PS3 payload for loader
+testing.
+
 The first isolated section-transplant experiment now keeps the Xbox section
 layout, copies the corresponding PS3 bytes into a temporary System Override
 `.zif`, applies the 77 proven descriptor relocations, and pairs it with the

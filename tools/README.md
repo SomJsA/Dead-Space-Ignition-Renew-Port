@@ -29,3 +29,8 @@ is unresolved.
 `fore_descriptor_rebuild_probe.py` applies an authorized relocation plan only
 to an in-memory copy and verifies the patched fields against the Xbox target;
 it never promotes the result to a game resource.
+
+`fore_section_transplant_probe.py` writes an isolated Xbox-wrapped `.zif`
+candidate only when all relocation fields are resolved. It keeps the source
+trees read-only and does not claim that the matching `.zig` payload is already
+converted.
