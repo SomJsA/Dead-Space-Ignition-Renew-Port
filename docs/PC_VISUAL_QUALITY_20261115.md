@@ -24,6 +24,11 @@ The manual run completed all three games and produced a usable save. The remaini
 
 The scale affects Xenos render targets and resolve paths; it is separate from the window size. A visible PC probe at 3840x2160 output, 3x internal scale, FXAA, and a 60 FPS cap reported 59-60 guest FPS (16.66-16.67 ms) on the RTX 4090 D. `fxaa_extreme` lowers the edge threshold and widens the search span; it is a host-side edge pass and does not recreate missing title assets such as `RadialBlurParams.dat`. A longer active-gameplay run still needs to confirm the heaviest minigame scenes.
 
+The same title root also survives a 15-second Vulkan smoke at 2x draw scale,
+`fxaa_extreme`, and a 60 FPS cap with a Vulkan device detected and no guest
+access violation. This is a backend/startup comparison only; D3D12 remains the
+default PC path and no visual-equivalence claim is made from the smoke alone.
+
 ## Next implementation target
 
 Trace the title's reads of `RadialBlurParams.dat` and identify the expected record layout before adding a fallback. Do not create an empty file: the STFS cross-check shows the file is genuinely absent from the supplied LIVE container, and a placeholder could silently disable or corrupt an effect.

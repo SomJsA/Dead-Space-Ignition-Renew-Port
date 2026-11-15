@@ -1,0 +1,13 @@
+{
+  "driver": "vulkan",
+  "window": "1920x1080",
+  "draw_scale": "2x",
+  "post_effect": "fxaa_extreme",
+  "frame_limit": 60,
+  "duration_seconds": 15,
+  "title_process_alive_at_end": true,
+  "vulkan_device_detected": true,
+  "access_violation": false,
+  "stderr_bytes": 0,
+  "device_run": false
+}
