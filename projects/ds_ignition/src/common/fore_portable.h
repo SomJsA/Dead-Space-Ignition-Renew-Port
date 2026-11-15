@@ -14,7 +14,7 @@
 extern "C" {
 #endif
 
-#define DS_FORE_CODEC_ABI_VERSION 2u
+#define DS_FORE_CODEC_ABI_VERSION 3u
 #define DS_FORE_POINTER_WORD_COUNT 4u
 
 typedef struct ds_fore_record {
@@ -36,6 +36,27 @@ typedef struct ds_fore_section {
   size_t size;
 } ds_fore_section;
 
+// Texture descriptor placements used by the three resource families.  The
+// Xbox System Override record is laid out differently from the Xbox
+// Hardware/Software records; the PS3 has the same split.  Keeping the
+// placement in the C ABI makes the converter front-end platform-neutral.
+typedef enum ds_fore_texture_layout {
+  DS_FORE_TEXTURE_XBOX_STANDARD = 1,
+  DS_FORE_TEXTURE_XBOX_SYSTEM_OVERRIDE = 2,
+  DS_FORE_TEXTURE_PS3_STANDARD = 3,
+  DS_FORE_TEXTURE_PS3_SYSTEM_OVERRIDE = 4
+} ds_fore_texture_layout;
+
+typedef struct ds_fore_texture_record {
+  size_t record_offset;
+  uint32_t payload_offset;
+  uint32_t format_word;
+  uint32_t descriptor_word;
+  uint32_t width;
+  uint32_t height;
+  uint32_t ordinal;
+} ds_fore_texture_record;
+
 // Read a big-endian 32-bit value without relying on host endianness.
 uint32_t ds_fore_read_be32(const uint8_t* bytes);
 
@@ -56,6 +77,15 @@ int ds_fore_parse_section_table(const uint8_t* payload, size_t payload_size,
 size_t ds_fore_scan_records(const uint8_t* payload, size_t payload_size,
                             uint32_t format_word, ds_fore_record* records,
                             size_t capacity);
+
+// Scan one of the four known texture record placements.  Xbox records expose
+// width/height as zero because the Xenos descriptor stores packed GPU fields;
+// PS3 records expose the packed width/height word directly.  The return value
+// counts all valid records even when capacity is smaller than the result.
+size_t ds_fore_scan_texture_records(const uint8_t* payload, size_t payload_size,
+                                    ds_fore_texture_layout layout,
+                                    ds_fore_texture_record* records,
+                                    size_t capacity);
 
 // A platform-neutral pairing key. Pointer fields are intentionally excluded:
 // they are zif-local and can move between Xbox 360 and PS3.

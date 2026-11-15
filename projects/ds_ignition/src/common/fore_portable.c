@@ -122,6 +122,94 @@ size_t ds_fore_scan_records(const uint8_t* payload, size_t payload_size,
   return found;
 }
 
+size_t ds_fore_scan_texture_records(const uint8_t* payload, size_t payload_size,
+                                    ds_fore_texture_layout layout,
+                                    ds_fore_texture_record* records,
+                                    size_t capacity) {
+  size_t record_bytes;
+  size_t marker_word;
+  size_t offset_word;
+  size_t format_word;
+  size_t descriptor_word;
+  int xbox_layout;
+  size_t found = 0u;
+
+  if (payload == NULL) {
+    return 0u;
+  }
+  switch (layout) {
+    case DS_FORE_TEXTURE_XBOX_STANDARD:
+      record_bytes = 60u;
+      marker_word = 3u;
+      offset_word = 11u;
+      format_word = 5u;
+      descriptor_word = 7u;
+      xbox_layout = 1;
+      break;
+    case DS_FORE_TEXTURE_XBOX_SYSTEM_OVERRIDE:
+      record_bytes = 60u;
+      marker_word = 7u;
+      offset_word = 0u;
+      format_word = 9u;
+      descriptor_word = 11u;
+      xbox_layout = 1;
+      break;
+    case DS_FORE_TEXTURE_PS3_STANDARD:
+      record_bytes = 32u;
+      marker_word = 0u;
+      offset_word = 3u;
+      format_word = 5u;
+      descriptor_word = 7u;
+      xbox_layout = 0;
+      break;
+    case DS_FORE_TEXTURE_PS3_SYSTEM_OVERRIDE:
+      record_bytes = 32u;
+      marker_word = 4u;
+      offset_word = 0u;
+      format_word = 1u;
+      descriptor_word = 3u;
+      xbox_layout = 0;
+      break;
+    default:
+      return 0u;
+  }
+
+  for (size_t at = 0u; at + record_bytes <= payload_size; at += 4u) {
+    const uint32_t marker = ds_fore_read_be32(payload + at + marker_word * 4u);
+    const uint32_t offset = ds_fore_read_be32(payload + at + offset_word * 4u);
+    const uint32_t format = ds_fore_read_be32(payload + at + format_word * 4u);
+    const uint32_t descriptor =
+        ds_fore_read_be32(payload + at + descriptor_word * 4u);
+    uint32_t width = 0u;
+    uint32_t height = 0u;
+
+    if ((xbox_layout && marker != 0xFFFF0000u) ||
+        (!xbox_layout && marker != 0x00010000u) || offset == 0u ||
+        (offset & 3u) != 0u || format == 0u) {
+      continue;
+    }
+    if (!xbox_layout) {
+      width = descriptor >> 16;
+      height = descriptor & 0xFFFFu;
+      if (width < 4u || height < 4u || width > 4096u || height > 4096u ||
+          (width & 3u) != 0u || (height & 3u) != 0u) {
+        continue;
+      }
+    }
+    if (records != NULL && found < capacity) {
+      records[found].record_offset = at;
+      records[found].payload_offset = offset;
+      records[found].format_word = format;
+      records[found].descriptor_word = descriptor;
+      records[found].width = width;
+      records[found].height = height;
+      records[found].ordinal = (uint32_t)found;
+    }
+    ++found;
+  }
+  return found;
+}
+
 int ds_fore_record_key_equal(const ds_fore_record* left,
                              const ds_fore_record* right) {
   if (left == NULL || right == NULL) {
