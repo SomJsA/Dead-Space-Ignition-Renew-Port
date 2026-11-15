@@ -31,10 +31,19 @@
       "variant": "ps3_payload_repacked_with_xbox_zlib_wrapper",
       "result": "guest_access_violation_at_0x27ED1516_during_boot",
       "log": "projects/ds_ignition/out/build/win-amd64-x64/Release/logs/ds_ignition_121.log"
+    },
+    {
+      "variant": "xbox_softwarehack_zif_plus_ps3_zig_rewrapped",
+      "result": "process_stayed_alive_through_45s_resource_trace; no_access_violation",
+      "ps3_zig_decoded_bytes": 14479360,
+      "rewrapped_bytes": 4632482,
+      "gpu_trace": "20_created_2048x2048_k_DXT2_3_textures_in_ds_ignition_130.log",
+      "visual_capture": "black_window_capture; not accepted as visual equivalence proof",
+      "original_tree_modified": false
     }
   ],
   "conclusion": "All three resource families differ between PS3 and Xbox 360. PS3 assets are viable conversion inputs, but direct replacement and simple container rewrapping are invalid. A real converter must translate the FORE/geometry records and platform GPU data before testing visual quality.",
-  "next": "identify FORE record schema and texture/geometry payload formats before converting all three families",
+  "next": "pair the accepted PS3 zig payload with the corresponding Xbox zif descriptor records, then obtain a non-black framebuffer capture before promoting any asset override",
   "format_observations": {
     "xbox_outer": "Xbox .zif/.zig files are zlib-wrapped; after inflate, .zif begins with a 32-bit payload size followed by FORE.",
     "ps3_stream": "PS3 decoded .zif/.zig use the native 64 KiB chunk stream; decoded .zif begins with FORE.",
