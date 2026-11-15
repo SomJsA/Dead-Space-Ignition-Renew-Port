@@ -39,7 +39,9 @@
     "resource_root": "game/x360rs_verified/58410A7B",
     "scripted_menu_transition": true,
     "full_playthrough": false,
-    "checkpoint": "Ignition movie visibly rendered after scripted A/Start input"
+    "checkpoint": "Ignition movie visibly rendered after scripted A/Start input",
+    "background_minimized_alive_20s": true,
+    "background_input_action_observed": true
   },
   "static_follow_up": {
     "title_action_exports": [

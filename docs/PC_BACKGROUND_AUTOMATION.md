@@ -12,6 +12,8 @@ The 2026-11-15 ReXGlue input-module probe went one layer deeper. A locally rebui
 
 The missing action edge is now bridged in the local ReXGlue build. `XamInputGetState` broadcasts the title's existing action notification (`0x06000003`) on a new A/Start edge, and the implemented `XCustomGetLastActionPress` body consumes that edge as action 2. A clean generated title build accepts the event; the Release run stays alive and the window visibly advances into the Ignition movie. The evidence is recorded in `analysis/pc_background_automation_probe_20261115.json`. The SDK patch is currently kept in the external ReXGlue checkout used for the build, so packaging that patch for a fresh SDK checkout remains part of the engineering work.
 
+A 20-second minimized-window run also stayed alive and logged the same merged A state and custom action events. That establishes that the scripted input path itself does not require the game window to be foregrounded; rendering and longer hidden-playback stability still need their own acceptance run.
+
 Static review of the generated title call graph found that the action worker is driven by notification `0x06000003` and then calls `XCustomGetLastActionPress`. The runtime bridge now follows that native path instead of posting a Win32 message. `XCustomGetLastActionPressEx` remains a compatibility stub because this title's action-2 path does not require an extended payload.
 
 ## Preferred implementation
