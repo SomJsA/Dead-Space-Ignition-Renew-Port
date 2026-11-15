@@ -74,6 +74,18 @@ target. The probe is recorded in
 `.zif/.zig` was written or promoted because the payload sections still require
 GPU/geometry translation.
 
+The follow-up section bisect makes the failure mode more precise. With the
+Xbox `.zif` layout and the rewrapped PS3 `.zig` held constant, transplanting
+sections 0–33 fails on the main thread with guest reads at `0x7706AB2C` and
+`0x7706ADA8`; transplanting sections 34–50 fails on a worker thread with a
+separate guest read at `0x0000BB8B`; sections 51–68 alone do not produce an
+access violation during the same startup window. The compact direct-subprocess
+results are in `analysis/systemoverride_transplant_bisect_20261115.json` and
+`analysis/systemoverride_transplant_quarters_20261115.json`. This rules out a
+single bad tail section: the early sections contain platform-local structures
+that still need a payload/geometry translator, so the generic C layer must
+remain the safe scanner/relocator rather than blindly copying PS3 bytes.
+
 The candidate writer is now reproducible as
 `tools/fore_section_transplant_probe.py`. It refuses unresolved fields, writes
 only a new Xbox-wrapped `.zif`, and verifies all paired descriptor fields before

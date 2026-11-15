@@ -1,0 +1,97 @@
+{
+  "family": "SystemOverride",
+  "generated_at": "2026-11-15",
+  "clone": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG-Xbox360\\game\\ab_tests\\systemoverride_bisect_20261115",
+  "source_written": false,
+  "variants": [
+    {
+      "path": "C:\\Users\\somjs\\AppData\\Local\\Temp\\systemoverride_bisect_20261115\\control.zif",
+      "transplanted_sections": 0,
+      "patches": 0,
+      "wrapped_bytes": 85600,
+      "variant": "control",
+      "alive_after_5_5s": true,
+      "exit_code": 1,
+      "access_violation": false,
+      "fault_markers": [
+        "0x0000000100000000",
+        "0x0000000200000000",
+        "0xc000003a",
+        "0xc0000034",
+        "0xc0000034",
+        "0xc0000034",
+        "0xc000003a",
+        "0xc000003a"
+      ],
+      "stdout_bytes": 2036,
+      "stderr_bytes": 0
+    },
+    {
+      "path": "C:\\Users\\somjs\\AppData\\Local\\Temp\\systemoverride_bisect_20261115\\first_half.zif",
+      "transplanted_sections": 34,
+      "patches": 55,
+      "wrapped_bytes": 86504,
+      "variant": "first_half",
+      "alive_after_5_5s": true,
+      "exit_code": 1,
+      "access_violation": true,
+      "fault_markers": [
+        "0x0000000100000000",
+        "0x0000000200000000",
+        "0xc000003a",
+        "0xc0000034",
+        "0xc0000034",
+        "0xc0000034",
+        "0xc000003a",
+        "ACCESS_VIOLATION"
+      ],
+      "stdout_bytes": 7782,
+      "stderr_bytes": 0
+    },
+    {
+      "path": "C:\\Users\\somjs\\AppData\\Local\\Temp\\systemoverride_bisect_20261115\\second_half.zif",
+      "transplanted_sections": 35,
+      "patches": 22,
+      "wrapped_bytes": 85201,
+      "variant": "second_half",
+      "alive_after_5_5s": true,
+      "exit_code": 1,
+      "access_violation": true,
+      "fault_markers": [
+        "0x0000000100000000",
+        "0x0000000200000000",
+        "0xc000003a",
+        "0xc0000034",
+        "0xc0000034",
+        "0xc0000034",
+        "0xc000003a",
+        "ACCESS_VIOLATION"
+      ],
+      "stdout_bytes": 6525,
+      "stderr_bytes": 0
+    },
+    {
+      "path": "C:\\Users\\somjs\\AppData\\Local\\Temp\\systemoverride_bisect_20261115\\full.zif",
+      "transplanted_sections": 69,
+      "patches": 77,
+      "wrapped_bytes": 85547,
+      "variant": "full",
+      "alive_after_5_5s": true,
+      "exit_code": 1,
+      "access_violation": true,
+      "fault_markers": [
+        "0x0000000100000000",
+        "0x0000000200000000",
+        "0xc000003a",
+        "0xc0000034",
+        "0xc0000034",
+        "0xc0000034",
+        "0xc000003a",
+        "ACCESS_VIOLATION"
+      ],
+      "stdout_bytes": 7780,
+      "stderr_bytes": 0
+    }
+  ],
+  "interpretation": "direct subprocess polling; alive_after_5_5s is authoritative for startup survival"
+}

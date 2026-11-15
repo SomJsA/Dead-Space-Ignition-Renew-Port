@@ -1,0 +1,80 @@
+{
+  "family": "SystemOverride",
+  "generated_at": "2026-11-15",
+  "source_written": false,
+  "variants": [
+    {
+      "path": "C:\\Users\\somjs\\AppData\\Local\\Temp\\systemoverride_bisect_quarters_20261115\\q0_0_16.zif",
+      "range": [
+        0,
+        16
+      ],
+      "transplanted_sections": 17,
+      "patches": 28,
+      "variant": "q0_0_16",
+      "alive_after_3_2s": true,
+      "exit_code": 1,
+      "access_violation": true,
+      "fault_address": "0x000000017706ab2c",
+      "guest_address": "0x7706AB2C",
+      "excerpt": "crash report, rexglue 0.11.0-dev.g351bc94d ====\n2026-11-15 17:18:51.410 C system     t65764 exception: ACCESS_VIOLATION (0xc0000005) at 0x00007ff74844f353 (ds_ignition.exe+0x004bf353)\n2026-11-15 17:18:51.410 C system     t65764 fault address: 0x000000017706ab2c (read)\n2026-11-15 17:18:51.410 C system     t65764 unhandled title read of 0x7706AB2C, guest address 0x7706AB2C, guest thread 00000005 Main XThread (00000000)\n2026-11-15 17:18:51.410 C system     t65764 registers:\n2026-11-15 17:18:51.410 ",
+      "stdout_bytes": 7782,
+      "stderr_bytes": 0
+    },
+    {
+      "path": "C:\\Users\\somjs\\AppData\\Local\\Temp\\systemoverride_bisect_quarters_20261115\\q1_17_33.zif",
+      "range": [
+        17,
+        33
+      ],
+      "transplanted_sections": 17,
+      "patches": 27,
+      "variant": "q1_17_33",
+      "alive_after_3_2s": true,
+      "exit_code": 1,
+      "access_violation": true,
+      "fault_address": "0x000000017706ada8",
+      "guest_address": "0x7706ADA8",
+      "excerpt": "crash report, rexglue 0.11.0-dev.g351bc94d ====\n2026-11-15 17:18:54.910 C system     t75536 exception: ACCESS_VIOLATION (0xc0000005) at 0x00007ff748200029 (ds_ignition.exe+0x00270029)\n2026-11-15 17:18:54.910 C system     t75536 fault address: 0x000000017706ada8 (read)\n2026-11-15 17:18:54.910 C system     t75536 unhandled title read of 0x7706ADA8, guest address 0x7706ADA8, guest thread 00000005 Main XThread (00000000)\n2026-11-15 17:18:54.910 C system     t75536 registers:\n2026-11-15 17:18:54.910 ",
+      "stdout_bytes": 7372,
+      "stderr_bytes": 0
+    },
+    {
+      "path": "C:\\Users\\somjs\\AppData\\Local\\Temp\\systemoverride_bisect_quarters_20261115\\q2_34_50.zif",
+      "range": [
+        34,
+        50
+      ],
+      "transplanted_sections": 17,
+      "patches": 22,
+      "variant": "q2_34_50",
+      "alive_after_3_2s": true,
+      "exit_code": 1,
+      "access_violation": true,
+      "fault_address": "0x000000010000bb8b",
+      "guest_address": "0x0000BB8B",
+      "excerpt": "crash report, rexglue 0.11.0-dev.g351bc94d ====\n2026-11-15 17:18:58.304 C system     t76904 exception: ACCESS_VIOLATION (0xc0000005) at 0x00007ff74866086b (ds_ignition.exe+0x006d086b)\n2026-11-15 17:18:58.304 C system     t76904 fault address: 0x000000010000bb8b (read)\n2026-11-15 17:18:58.304 C system     t76904 unhandled title read of 0x0000BB8B, guest address 0x0000BB8B, guest thread 0000000B XThread12C68 (F8000064)\n2026-11-15 17:18:58.304 C system     t76904 registers:\n2026-11-15 17:18:58.304 ",
+      "stdout_bytes": 7604,
+      "stderr_bytes": 0
+    },
+    {
+      "path": "C:\\Users\\somjs\\AppData\\Local\\Temp\\systemoverride_bisect_quarters_20261115\\q3_51_68.zif",
+      "range": [
+        51,
+        68
+      ],
+      "transplanted_sections": 18,
+      "patches": 0,
+      "variant": "q3_51_68",
+      "alive_after_3_2s": true,
+      "exit_code": 1,
+      "access_violation": false,
+      "fault_address": null,
+      "guest_address": null,
+      "excerpt": "",
+      "stdout_bytes": 1914,
+      "stderr_bytes": 0
+    }
+  ],
+  "interpretation": "contiguous quarter transplant; crash report is parsed from direct subprocess output"
+}
