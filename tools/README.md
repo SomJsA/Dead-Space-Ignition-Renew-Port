@@ -21,3 +21,7 @@ families whose descriptor grammar is not proven yet.
 
 `fore_stable_records.py` pairs the broader `0xFFFF0000` family by stable hash,
 section ordinal, and occurrence. Pointer/offset words remain platform-local.
+
+`fore_pointer_relocation.py` classifies each paired raw word as equal,
+anchor-relative, or unresolved and refuses to authorize a write when any field
+is unresolved.

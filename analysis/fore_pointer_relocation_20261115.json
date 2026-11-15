@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-15",
+  "kind": "read-only FFFF pointer relocation summary",
+  "rule": "xbox_anchor + (ps3_value - ps3_anchor)",
+  "families": {
+    "HardwareCrack": {
+      "paired_records": 151,
+      "raw_word_2": {"anchor_relative": 151},
+      "raw_word_3": {"equal": 151},
+      "raw_word_4": {"equal": 151},
+      "raw_word_5": {"equal": 151},
+      "raw_word_6": {"equal": 151},
+      "raw_word_7": {"anchor_relative": 110, "equal": 40, "unresolved": 1},
+      "unresolved_field_count": 1,
+      "write_allowed": false
+    },
+    "SoftwareHack": {
+      "paired_records": 116,
+      "raw_word_2": {"anchor_relative": 116},
+      "raw_word_3": {"equal": 116},
+      "raw_word_4": {"equal": 116},
+      "raw_word_5": {"equal": 116},
+      "raw_word_6": {"equal": 116},
+      "raw_word_7": {"anchor_relative": 100, "equal": 15, "unresolved": 1},
+      "unresolved_field_count": 1,
+      "write_allowed": false
+    },
+    "SystemOverride": {
+      "paired_records": 41,
+      "raw_word_2": {"anchor_relative": 41},
+      "raw_word_3": {"equal": 41},
+      "raw_word_4": {"equal": 41},
+      "raw_word_5": {"equal": 41},
+      "raw_word_6": {"equal": 41},
+      "raw_word_7": {"anchor_relative": 36, "equal": 5},
+      "unresolved_field_count": 0,
+      "write_allowed": true
+    }
+  },
+  "interpretation": "The rule is strong enough to guide a writer, but unresolved raw word 7 cases keep Hardware Crack and Software Hack in read-only mode. No asset is written by this tool."
+}
