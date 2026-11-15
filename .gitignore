@@ -12,6 +12,9 @@ analysis/pc_script_live_*.txt
 analysis/pc_input_trace_start*.txt
 analysis/pc_*_probe_*.txt
 analysis/pc_clean_smoke_*.txt
+analysis/pc_direct_pad_*
+analysis/pc_foreground_*
+analysis/pc_input_trace_very_delayed.txt
 analysis/env_probe.txt
 build/
 out/

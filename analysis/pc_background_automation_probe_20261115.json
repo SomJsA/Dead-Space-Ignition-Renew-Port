@@ -3,7 +3,7 @@
   "runtime": "ReXGlue 0.11.0-dev.g351bc94d Release",
   "fixture": "analysis/pc_input_trace_delayed.txt",
   "input_layer": {
-    "backend": "experimental ABI-matched scripted rexhid.dll",
+    "backend": "ABI-matched scripted rexhid.dll registered as a normal pad source",
     "environment": "HLEIG_INPUT_TRACE",
     "controller_connected": true,
     "merged_state_observed": true,
@@ -16,6 +16,7 @@
   },
   "title_progression": {
     "title_screen_rendered": true,
+    "resource_root": "game/x360rs_verified/58410A7B",
     "scripted_menu_transition": false,
     "full_playthrough": false
   },
@@ -33,5 +34,5 @@
     "runtime_causality_proven": false,
     "diagnostic_patches_reverted": true
   },
-  "interpretation": "The host trace reaches the ReXGlue input merge layer and XamInputGetState, so background input injection is technically working at the runtime boundary. The title did not accept either A or Start as a menu action in the scripted run. A diagnostic XNotify injection confirmed that the generated notification worker can reach the XCustom action ABI, but synthetic device/action values did not produce a menu transition. The normal runtime remains unmodified by that diagnostic. Do not count this as a background-playback pass."
+  "interpretation": "The host trace reaches the ReXGlue input merge layer and XamInputGetState through a normal scripted pad source, so background input injection is working at the runtime boundary without foreground keyboard messages. The title did not accept either A or Start as a menu action in the scripted run, including a longer delayed trace against the verified resource root. A diagnostic XNotify injection confirmed that the generated notification worker can reach the XCustom action ABI, but synthetic device/action values did not produce a menu transition. The normal runtime remains unmodified by that diagnostic. Do not count this as a background-playback pass."
 }
