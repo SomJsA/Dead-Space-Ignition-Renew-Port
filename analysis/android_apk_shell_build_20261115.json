@@ -13,7 +13,7 @@
   "playable": false,
   "notes": [
     "The SDL3 Android shell packages the current C11-enabled libmain.so and the ReXGlue runtime shared libraries.",
-    "The APK contains no game data; stage the verified 58410A7B tree into app-private files/x360rs_verified/58410A7B before launch.",
+    "The APK contains no game data; stage the verified 58410A7B tree into app-specific external files or private files under x360rs_verified/58410A7B before launch.",
     "A physical Android 14 device launch is now recorded in android_device_probe_20261115.json; visible rendering, input, saves, suspend/resume, and 60 FPS remain open."
   ]
 }
