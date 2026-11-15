@@ -1,5 +1,6 @@
 package com.hleig.xbox360;
 
+import java.io.File;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.WindowManager;
@@ -35,8 +36,24 @@ public final class DeadSpaceIgnitionActivity extends SDLActivity {
 
     @Override
     protected String[] getArguments() {
-        String root = getFilesDir().getAbsolutePath() + "/x360rs_verified/58410A7B";
+        File privateRoot = new File(getFilesDir(), "x360rs_verified/58410A7B");
+        File externalBase = getExternalFilesDir(null);
+        File externalRoot = externalBase == null
+                ? null
+                : new File(externalBase, "x360rs_verified/58410A7B");
+        File selected = externalRoot != null && hasTitleExecutable(externalRoot)
+                ? externalRoot
+                : privateRoot;
+        if (!hasTitleExecutable(selected)) {
+            Log.w("HLEIG", "No default.xex found in external or private game root; "
+                    + "stage x360rs_verified/58410A7B before launch");
+        }
+        String root = selected.getAbsolutePath();
         Log.i("HLEIG", "SDL game root = " + root);
         return new String[] {"--title.game_root=" + root};
+    }
+
+    private static boolean hasTitleExecutable(File root) {
+        return root.isDirectory() && new File(root, "default.xex").isFile();
     }
 }

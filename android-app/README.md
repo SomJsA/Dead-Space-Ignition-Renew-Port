@@ -8,6 +8,15 @@ The APK does not include the Xbox game data. Stage the verified `58410A7B` tree 
 <app files>/game/x360rs_verified/58410A7B
 ```
 
+The launcher first checks the app-specific external files directory:
+
+```text
+Android/data/com.hleig.xbox360/files/x360rs_verified/58410A7B
+```
+
+and falls back to the private files directory. The tree is accepted when it
+contains `default.xex`; the launcher does not copy or modify the game data.
+
 The current source-probe build is staged with:
 
 ```powershell

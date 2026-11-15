@@ -10,7 +10,10 @@ The PC path is now code-generated and built. Android remains a separate runtime-
 - An SDL3 Android shell now packages the title as `libmain.so` with the ReXGlue shared libraries; the debug APK build passed. The APK evidence is recorded in [`analysis/android_apk_shell_build_20261115.json`](../analysis/android_apk_shell_build_20261115.json).
 - The shell was rebuilt after the portable C resource layer landed. The current
   arm64 debug APK is 23,193,397 bytes with SHA-256
-  `10D3B2B14D2C91D70E52803527B12834D51C549A4AF5CFB6550388693D2455AE`.
+  `69051362763A353D3044C5319193B468B298754E6BEE9B87AAD5BD2EA45C32F7`.
+- The launcher now checks the app-specific external files directory for
+  `x360rs_verified/58410A7B` before falling back to private app files, so the
+  1.7GB game tree can remain outside the APK.
 - A physical Android 14 / arm64 device now loads the shell, creates the Adreno Vulkan device and Android surface, maps the 4.8 GB guest memory, reaches `LaunchTitle`, and keeps an audio track alive. The device probe is recorded in [`analysis/android_device_probe_20261115.json`](../analysis/android_device_probe_20261115.json).
 - The probe uses external Android roots for libiconv, libucontext, Vulkan-Headers, and VulkanMemoryAllocator. Those changes are not yet vendored into this project, so this is a runtime bring-up milestone rather than an Android deliverable.
 - The downloaded SDK package is Windows `win-amd64`; it cannot be copied into an Android APK.
