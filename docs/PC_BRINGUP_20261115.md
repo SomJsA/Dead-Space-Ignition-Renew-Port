@@ -38,6 +38,10 @@ launch at 3840x2160 stayed alive with no stderr output. The temporary user
 root was removed afterward; the result is recorded in
 `analysis/pc_4k_restore_smoke_20261115.json`.
 
+`run-pc.ps1` now checks for `default.xex` before launching, so a wrong
+`--title.game_root` fails with the actual missing-root path instead of a later
+window close or loader dialog.
+
 ## Reproducibility
 
 The generated CMake preset uses `REXGLUE_SDK_PREFIX` and an explicit `x86_64-pc-windows-msvc` Clang target. Set that environment variable to the unpacked ReXGlue `win-amd64` SDK directory before configuring.

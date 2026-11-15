@@ -25,6 +25,9 @@ $exe = Join-Path $project 'out\build\win-amd64-x64\Release\ds_ignition.exe'
 if (-not $GameRoot) { $GameRoot = Join-Path $repo 'game\x360rs_verified\58410A7B' }
 if (-not $UserRoot) { $UserRoot = Join-Path $repo 'userdata\pc' }
 if (-not (Test-Path -LiteralPath $exe)) { throw "Build not found: $exe" }
+if (-not (Test-Path -LiteralPath (Join-Path $GameRoot 'default.xex'))) {
+  throw "Game root missing default.xex: $GameRoot"
+}
 $is4k60 = $Profile -eq '4k60'
 if ($QualityScale -eq 0) { $QualityScale = if ($is4k60) { 3 } else { 2 } }
 if ($WindowWidth -eq 0) { $WindowWidth = if ($is4k60) { 3840 } else { 1920 } }
