@@ -25,3 +25,7 @@ section ordinal, and occurrence. Pointer/offset words remain platform-local.
 `fore_pointer_relocation.py` classifies each paired raw word as equal,
 anchor-relative, or unresolved and refuses to authorize a write when any field
 is unresolved.
+
+`fore_descriptor_rebuild_probe.py` applies an authorized relocation plan only
+to an in-memory copy and verifies the patched fields against the Xbox target;
+it never promotes the result to a game resource.

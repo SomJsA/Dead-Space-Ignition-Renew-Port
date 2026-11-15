@@ -1,0 +1,9 @@
+{
+  "family": "SystemOverride",
+  "paired_records": 41,
+  "anchor_relative_patches": 77,
+  "fields_verified": 246,
+  "source_written": false,
+  "game_asset_promoted": false,
+  "interpretation": "Descriptor-only relocation round-trip passed on an in-memory PS3 payload copy. 77 anchor-relative fields were patched and 246 fields verified. Section layout and GPU payload bytes remain untranslated, so this is a rule validation artifact rather than a playable replacement asset."
+}

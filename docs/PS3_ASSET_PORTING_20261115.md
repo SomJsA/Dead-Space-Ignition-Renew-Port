@@ -67,6 +67,13 @@ remains in Hardware Crack and Software Hack, so the tool keeps those families
 read-only; System Override has no unresolved fields. The write gate and full
 counts are recorded in `analysis/fore_pointer_relocation_20261115.json`.
 
+System Override now passes a descriptor-only round-trip probe: 77 anchor-relative
+fields were patched in an in-memory PS3 copy and 246 fields matched the Xbox
+target. The probe is recorded in
+`analysis/systemoverride_descriptor_rebuild_probe_20261115.json`; no converted
+`.zif/.zig` was written or promoted because the payload sections still require
+GPU/geometry translation.
+
 A new isolated hybrid test kept the Xbox Software Hack `.zif`, replaced only `.zig` with a PS3 chunk stream decoded and rewrapped using the Xbox outer size/zlib convention, and ran for 45 seconds with the scripted-input trace. The process stayed alive and the GPU trace created 20 `2048x2048` DXT2/3 textures without an access violation. The framebuffer capture was black because the current window-capture path does not reliably capture this SDL/D3D12 window, so this is a loader/asset-acceptance result rather than visual-equivalence proof.
 
 The reverse hybrid confirms the split: PS3 `.zif` rewrapped with the Xbox zlib outer format, while keeping the Xbox `.zig`, reproduces the guest read fault at `0x27ED1516` during boot. Only the Xbox `.zif` + rewrapped PS3 `.zig` path survives startup/resource loading. The converter should therefore keep or regenerate the Xbox-facing index/record layout and operate on the PS3 payload stream separately.
