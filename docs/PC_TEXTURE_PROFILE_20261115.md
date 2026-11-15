@@ -34,8 +34,10 @@ fresh 3840×2160, 3×, 60 FPS smoke stayed alive without the code overlay. The
 full profile remains available for isolated System Override experiments and
 rollback.
 
-The active board now uses the PS3-derived background page, but the repeated
-three-lobed node glyphs remain soft in a same-save visual A/B. A broader
-22-page candidate was kept isolated because it did not materially change that
-glyph path; the next step is sampler/format or glyph-generation work rather
-than promoting more low-confidence page matches.
+The active board uses the PS3-derived background page. The remaining softness
+was isolated to linear min/mag sampling of single-mip textures rather than the
+mapped board pages. `scripts/run-pc.ps1` now passes
+`--gpu.single_mip_filter_override=0` by default, which tightens the repeated
+three-lobed node glyphs without changing mipped textures or the board geometry.
+Pass `-SingleMipFilterOverride -1` to reproduce the title's original sampler.
+The same-save A/B is recorded in `analysis/pc_single_mip_filter_ab_20261115.json`.

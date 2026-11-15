@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-15",
+  "goal": "reduce Hardware Crack three-lobed node glyph softness",
+  "profile": "game/ab_tests/texture_candidates_hc_sh_20261115",
+  "user_root": "userdata/manual_play_20261115",
+  "output": "3840x2160",
+  "internal_scale": 3,
+  "anisotropic_override": 5,
+  "post_effect": "none",
+  "frame_limit": 60,
+  "runs": [
+    {
+      "name": "title_sampler",
+      "single_mip_filter_override": -1,
+      "board_reached": true,
+      "observation": "Repeated cyan and green three-lobed node glyphs remain soft with a broad sampled halo."
+    },
+    {
+      "name": "point_single_mip",
+      "single_mip_filter_override": 0,
+      "board_reached": true,
+      "observation": "Node glyph edges tighten visibly; board geometry, background, side controls and effects remain stable."
+    }
+  ],
+  "conclusion": "The residual Hardware Crack blur is materially caused by linear min/mag sampling of single-mip textures. Point filtering is a reversible PC sharpness fix; the default launcher now enables it while retaining -1 for the original behavior.",
+  "build": "projects/ds_ignition/out/build/win-amd64-x64-sharpen4/Release/ds_ignition.exe"
+}

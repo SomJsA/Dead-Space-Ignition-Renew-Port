@@ -22,7 +22,7 @@ The manual run completed all three games and produced a usable save. The remaini
 .\scripts\run-pc.ps1 -SwapPostEffect fxaa  # lighter fallback
 ```
 
-The scale affects Xenos render targets and resolve paths; it is separate from the window size. A visible PC probe at 3840x2160 output, 3x internal scale, FXAA, and a 60 FPS cap reported 59-60 guest FPS (16.66-16.67 ms) on the RTX 4090 D. `fxaa_extreme` lowers the edge threshold and widens the search span; it is a host-side edge pass and does not recreate missing title assets such as `RadialBlurParams.dat`. A longer active-gameplay run still needs to confirm the heaviest minigame scenes.
+The scale affects Xenos render targets and resolve paths; it is separate from the window size. A visible PC probe at 3840x2160 output, 3x internal scale, FXAA, and a 60 FPS cap reported 59-60 guest FPS (16.66-16.67 ms) on the RTX 4090 D. `fxaa_extreme` lowers the edge threshold and widens the search span; it is a host-side edge pass and does not recreate missing title assets such as `RadialBlurParams.dat`. The PC launcher also enables point min/mag filtering for single-mip textures by default; this fixes the Hardware Crack node-glyph blur while leaving mipped assets on their original path. Use `-SingleMipFilterOverride -1` for the original sampler. A longer active-gameplay run still needs to confirm the heaviest minigame scenes.
 
 The same title root also survives a 15-second Vulkan smoke at 2x draw scale,
 `fxaa_extreme`, and a 60 FPS cap with a Vulkan device detected and no guest

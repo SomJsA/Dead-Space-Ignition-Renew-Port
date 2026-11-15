@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-15",
+  "executable": "projects/ds_ignition/out/build/win-amd64-x64/Release/ds_ignition.exe",
+  "executable_sha256_prefix": "2B7AA195415685BD12C3",
+  "asset_profile": "all_texture_candidates",
+  "user_root": "userdata/manual_play_20261115",
+  "output": "3840x2160",
+  "internal_scale": 3,
+  "anisotropic_override": 5,
+  "single_mip_filter_override": 0,
+  "post_effect": "none",
+  "frame_limit": 60,
+  "process_alive_after_launch": true,
+  "hardware_crack_manual_board_trace": true,
+  "finding": "The default PC launch reaches the real Hardware Crack board with the sharp single-mip sampler and remains stable; the repeated node glyphs are visibly clearer than the title-sampler A/B.",
+  "rollback": "Use -SingleMipFilterOverride -1"
+}

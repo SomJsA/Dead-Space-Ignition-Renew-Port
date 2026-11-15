@@ -17,6 +17,8 @@ param(
   [switch]$Fullscreen,
   [ValidateRange(-1, 5)]
   [int]$AnisotropicOverride = 5,
+  [ValidateRange(-1, 1)]
+  [int]$SingleMipFilterOverride = 0,
   [ValidateSet('none', 'fxaa', 'fxaa_extreme')]
   [string]$SwapPostEffect = 'fxaa_extreme',
   [ValidateRange(0, 1000)]
@@ -60,6 +62,7 @@ $arguments = @(
   "--gpu.resolution_scale_x=$QualityScale",
   "--gpu.resolution_scale_y=$QualityScale",
   "--gpu.anisotropic_override=$AnisotropicOverride",
+  "--gpu.single_mip_filter_override=$SingleMipFilterOverride",
   "--gpu.xenos.swap_post_effect=$SwapPostEffect"
 )
 if ($FrameLimit -gt 0) { $arguments += "--gpu.frame_limit=$FrameLimit" }
