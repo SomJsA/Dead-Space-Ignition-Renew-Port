@@ -1,0 +1,10 @@
+{
+  "profile": "4k60",
+  "window": "3840x2160",
+  "duration_seconds": 15,
+  "title_process_alive_at_end": true,
+  "stderr_bytes": 0,
+  "user_root": "temporary_and_removed",
+  "source_resources": "restored_xbox_hashes",
+  "device_run": false
+}

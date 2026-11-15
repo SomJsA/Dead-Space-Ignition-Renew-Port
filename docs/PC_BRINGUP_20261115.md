@@ -33,6 +33,11 @@ The Release executable stayed alive for a 12-second smoke run with the extracted
 
 The run is not yet a playable build. ReXGlue reported missing virtual paths such as `game:\Resource\Audio\reverb_xaudio2.cfg`, `game:\Resource\RadialBlurParams.dat`, `game:\Resource\packfile.xpac`, `game:\Resource\fe.xpac`, and `game:\Resource\Audio\music\music.xml`. The next implementation task is to reconcile the extracted STFS tree with the title's expected `game:`/`Update:` mounts and determine which missing files are optional, embedded, or omitted by the fallback extractor.
 
+After the portable C/resource staging work, a fresh 15-second `4k60` cold
+launch at 3840x2160 stayed alive with no stderr output. The temporary user
+root was removed afterward; the result is recorded in
+`analysis/pc_4k_restore_smoke_20261115.json`.
+
 ## Reproducibility
 
 The generated CMake preset uses `REXGLUE_SDK_PREFIX` and an explicit `x86_64-pc-windows-msvc` Clang target. Set that environment variable to the unpacked ReXGlue `win-amd64` SDK directory before configuring.
