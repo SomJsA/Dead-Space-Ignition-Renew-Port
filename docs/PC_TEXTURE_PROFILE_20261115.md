@@ -2,21 +2,32 @@
 
 `scripts/run-pc.ps1` now exposes the isolated resource candidates without
 changing the verified Xbox source tree. The normal launch remains the original
-tree; the combined profile selects the three converted page sets:
+tree; the default combined profile selects the two safe converted page sets:
 
 ```powershell
 .\scripts\run-pc.ps1 -AssetProfile all_texture_candidates -Profile 4k60 -FrameLimit 60
 ```
 
 Available profiles are `original`, `hybrid_ps3`, `all_texture_candidates`,
+`all_texture_candidates_full`, `texture_candidates_hc_sh`,
 `hardwarecrack_ps3`, `softwarehack_ps3`, and `systemoverride_ps3`. A profile
 is used only when `-GameRoot` is omitted, so an explicit root always wins.
 
-`all_texture_candidates` is the hard-linked Xbox tree with two Hardware Crack
-pages, two Software Hack pages, and one System Override sparse effect page
-transcoded from PS3. Its Xbox `.zif` indexes remain byte-identical to the
-verified source. Each candidate passed a 3840×2160, 3×, 60 FPS, 15-second PC
-smoke without an access violation; the System Override page also rendered in
-the live PC window behind the auto-save modal. The minigame-pixel comparison
-is still an evaluation step, so the source profile stays available for A/B
-testing and rollback.
+`all_texture_candidates` and `texture_candidates_hc_sh` point to the same safe
+tree. It keeps the Xbox
+System Override payload and applies only the two pages that passed strong
+Hardware/Software matches:
+
+```powershell
+.\scripts\run-pc.ps1 -AssetProfile texture_candidates_hc_sh -Profile 4k60 -SwapPostEffect none -FrameLimit 60
+```
+
+`all_texture_candidates_full` contains a provisional System Override sparse page. That
+page is kept available for isolated tests because its current mapping can
+produce a code-like overlay; it is not part of the safer A/B baseline.
+
+The safe tree is the hard-linked Xbox tree with two Hardware Crack pages and
+two Software Hack pages transcoded from PS3. Its Xbox `.zif` indexes remain
+byte-identical to the verified source and its 3840×2160, 3×, 60 FPS smoke
+stayed alive without the code overlay. The full profile remains available for
+isolated System Override experiments and rollback.

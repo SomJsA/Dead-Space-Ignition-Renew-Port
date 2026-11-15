@@ -2,6 +2,7 @@ param(
   [string]$GameRoot = '',
   [string]$UserRoot = '',
   [ValidateSet('original', 'hybrid_ps3', 'all_texture_candidates',
+    'all_texture_candidates_full', 'texture_candidates_hc_sh',
     'hardwarecrack_ps3', 'softwarehack_ps3', 'systemoverride_ps3')]
   [string]$AssetProfile = 'original',
   [switch]$UnlockXbla,
@@ -29,7 +30,9 @@ if (-not $GameRoot) {
   $profileRoots = @{
     original = 'game\x360rs_verified\58410A7B'
     hybrid_ps3 = 'game\ab_tests\hybrid_ps3_payload_20261115'
-    all_texture_candidates = 'game\ab_tests\texture_candidates_all_20261115'
+    all_texture_candidates = 'game\ab_tests\texture_candidates_hc_sh_20261115'
+    all_texture_candidates_full = 'game\ab_tests\texture_candidates_all_20261115'
+    texture_candidates_hc_sh = 'game\ab_tests\texture_candidates_hc_sh_20261115'
     hardwarecrack_ps3 = 'game\ab_tests\hardwarecrack_two_texture_candidate_20261115'
     softwarehack_ps3 = 'game\ab_tests\softwarehack_texture_candidate_20261115'
     systemoverride_ps3 = 'game\ab_tests\systemoverride_texture_candidate_20261115'
