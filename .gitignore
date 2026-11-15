@@ -71,3 +71,7 @@ android-app/app/src/main/jniLibs/
 android-app/.gradle/
 android-game.tar
 tar-test.txt
+userdata/
+backups/
+analysis/manual_play_session_*.out.txt
+analysis/manual_play_session_*.err.txt
