@@ -18,6 +18,11 @@ analysis/pc_hold_both_*
 analysis/pc_manager_detour_*
 analysis/pc_sendinput_*
 analysis/pc_state_detour_*
+analysis/pc_action_candidate_*
+analysis/pc_action_dispatch_*
+analysis/pc_clean_finalprobe_*
+analysis/pc_keystroke_map_*
+analysis/pc_passive_30s_*
 analysis/pc_input_trace_very_delayed.txt
 analysis/pc_input_trace_hold_both.txt
 analysis/pc_input_trace_30s.txt
