@@ -1,0 +1,32 @@
+{
+  "tool": "tools/stage_hybrid_resources.py",
+  "source_trees_untouched": true,
+  "linked_or_copied_xbox_files": 333,
+  "families": {
+    "hardwarecrack": {
+      "decoded_bytes": 18763776,
+      "wrapped_bytes": 5234718,
+      "xbox_zif_sha256": "1bf27868c95669393fa1ce2ee96f7cc9848e1c93037a0f921b99b962c2cf56cd",
+      "staged_zig_sha256": "65c8eb98f39b241007688662a03e9594460a38317733b00650d6f352f0f269e4"
+    },
+    "softwarehack": {
+      "decoded_bytes": 14479360,
+      "wrapped_bytes": 4632482,
+      "xbox_zif_sha256": "2f650964b0fe3af4863c70c9864c492ce91c2ed64960af26333106a0b138adfe",
+      "staged_zig_sha256": "e5a7c791f1f257a5bc57332201c7907e624172997c3d24bfae96a925618e3cb7"
+    },
+    "systemoverride": {
+      "decoded_bytes": 5246976,
+      "wrapped_bytes": 699458,
+      "xbox_zif_sha256": "4ac0c89396200e92e5f123959d66c17a38ce80c4ee10cef45df44ebd7f4f5a69",
+      "staged_zig_sha256": "9ee9a4a2af699b8b29a5b37f7492e49deb3480409a58e9188283391c6f77934f"
+    }
+  },
+  "pc_boot_probe": {
+    "duration_seconds": 45,
+    "title_process_alive": true,
+    "access_violation": false,
+    "input_trace_used": false,
+    "note": "resource staging/startup probe only; no gameplay claim"
+  }
+}

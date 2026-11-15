@@ -51,3 +51,10 @@ rewraps only the selected PS3 `.zig` files. It rejects an existing destination,
 records SHA-256 values in `hybrid_manifest.json`, and removes a partial staging
 tree if any family fails. A synthetic three-family test passed without touching
 either source tree.
+
+The first real three-family staging run linked all 333 Xbox package files and
+rewrapped the three PS3 payloads. The staged tree kept the Xbox `.zif` hashes,
+and a PC startup probe stayed alive for 45 seconds without the known guest
+access violation. The compact evidence is in
+`analysis/hybrid_all_resource_stage_20261115.json`; it is a resource/startup
+check and does not claim gameplay or pixel equivalence.
