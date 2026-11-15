@@ -14,7 +14,7 @@ param(
   [ValidateRange(-1, 5)]
   [int]$AnisotropicOverride = 5,
   [ValidateSet('none', 'fxaa', 'fxaa_extreme')]
-  [string]$SwapPostEffect = 'fxaa',
+  [string]$SwapPostEffect = 'fxaa_extreme',
   [ValidateRange(0, 1000)]
   [double]$FrameLimit = 0
 )

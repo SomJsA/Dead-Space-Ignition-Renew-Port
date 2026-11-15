@@ -12,16 +12,17 @@ The manual run completed all three games and produced a usable save. The remaini
 
 ## Current PC preset
 
-`scripts/run-pc.ps1` now has a `4k60` profile: 3840x2160 output, 3x internal draw scaling, anisotropic override 5, and the runtime's FXAA swap post-effect. The preset is configurable:
+`scripts/run-pc.ps1` now has a `4k60` profile: 3840x2160 output, 3x internal draw scaling, anisotropic override 5, and the runtime's `fxaa_extreme` swap post-effect. The preset is configurable:
 
 ```powershell
 .\scripts\run-pc.ps1                         # 4k60 profile target
 .\scripts\run-pc.ps1 -Fullscreen -FrameLimit 60
 .\scripts\run-pc.ps1 -Profile balanced       # 1920x1080, 2x internal scale
 .\scripts\run-pc.ps1 -QualityScale 1 -SwapPostEffect none
+.\scripts\run-pc.ps1 -SwapPostEffect fxaa  # lighter fallback
 ```
 
-The scale affects Xenos render targets and resolve paths; it is separate from the window size. A visible PC probe at 3840x2160 output, 3x internal scale, FXAA, and a 60 FPS cap reported 59-60 guest FPS (16.66-16.67 ms) on the RTX 4090 D. This proves the title/intro path reaches the target; a longer playthrough still needs to confirm the heaviest minigame scenes. FXAA is a host-side edge pass and does not recreate missing title assets such as `RadialBlurParams.dat`.
+The scale affects Xenos render targets and resolve paths; it is separate from the window size. A visible PC probe at 3840x2160 output, 3x internal scale, FXAA, and a 60 FPS cap reported 59-60 guest FPS (16.66-16.67 ms) on the RTX 4090 D. `fxaa_extreme` lowers the edge threshold and widens the search span; it is a host-side edge pass and does not recreate missing title assets such as `RadialBlurParams.dat`. A longer active-gameplay run still needs to confirm the heaviest minigame scenes.
 
 ## Next implementation target
 

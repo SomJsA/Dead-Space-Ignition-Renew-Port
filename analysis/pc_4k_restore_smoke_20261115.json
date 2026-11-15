@@ -1,5 +1,6 @@
 {
   "profile": "4k60",
+  "post_effect": "fxaa_extreme",
   "window": "3840x2160",
   "duration_seconds": 15,
   "title_process_alive_at_end": true,
