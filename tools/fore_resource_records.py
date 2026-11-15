@@ -31,10 +31,22 @@ def records(payload: bytes, flag: int) -> list[dict]:
             continue
         values = [struct.unpack_from(">I", payload, at + i)[0] for i in range(0, 60, 4)]
         pointer_candidates = []
+        pointer_targets = []
         for index in (11, 12, 13, 14):
             pointer = values[index]
             if pointer < 0x100 or pointer >= len(payload):
                 continue
+            if pointer % 4 == 0 and pointer + 64 <= len(payload):
+                pointer_targets.append(
+                    {
+                        "word_index": index,
+                        "pointer": f"0x{pointer:08x}",
+                        "words": [
+                            f"0x{struct.unpack_from('>I', payload, pointer + i)[0]:08x}"
+                            for i in range(0, 64, 4)
+                        ],
+                    }
+                )
             end = payload.find(b"\0", pointer, min(len(payload), pointer + 256))
             if end == -1:
                 continue
@@ -55,6 +67,7 @@ def records(payload: bytes, flag: int) -> list[dict]:
                 "mip_bytes": values[2],
                 "raw_words_11_to_14": [f"0x{values[i]:08x}" for i in range(11, 15)],
                 "pointer_candidates": pointer_candidates,
+                "aligned_pointer_targets": pointer_targets,
             }
         )
     return result
