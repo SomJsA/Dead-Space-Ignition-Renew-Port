@@ -58,5 +58,30 @@
       "160x90 k_8_8_8_8"
     ],
     "conclusion": "The 4K output path is active, but the minigame source textures remain 2048x2048 single-level DXT2/3 resources; aliasing is partly inherent to the source/streaming asset and partly a sampler/postprocess question."
+  },
+  "logical_texture_inventory": {
+    "HardwareCrack": {
+      "xbox_tga_count": 71,
+      "ps3_tga_count": 71,
+      "only_xbox": [],
+      "only_ps3": []
+    },
+    "SoftwareHack": {
+      "xbox_tga_count": 103,
+      "ps3_tga_count": 103,
+      "only_xbox": [
+        "ALPHAHIDE.TGA"
+      ],
+      "only_ps3": [
+        "sDALPHAHIDE.TGA"
+      ]
+    },
+    "SystemOverride": {
+      "xbox_tga_count": 41,
+      "ps3_tga_count": 41,
+      "only_xbox": [],
+      "only_ps3": []
+    },
+    "interpretation": "The logical TGA name inventory is the same across platforms for all three families; the Software Hack alpha asset is the only name-level variant. Visual differences therefore come from platform encoding/precision/sampling or postprocess state, not a missing family of named textures."
   }
 }

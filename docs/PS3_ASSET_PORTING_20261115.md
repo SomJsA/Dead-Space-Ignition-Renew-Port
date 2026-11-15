@@ -29,3 +29,5 @@ A 35-second PC trace with GPU texture logging reached the minigame resource path
 The next converter milestone is to map the `FORE` records to the corresponding GPU payload ranges, then transcode PS3 texture/vertex blocks into the Xbox/Xenos formats while keeping the Xbox streaming layout.
 
 The read-only probe is now checked in as `tools/fore_asset_probe.py`; its current report is `analysis/fore_asset_probe_20261115.json`. It confirms matching FORE hashes and records the platform-specific header sizes without modifying source data.
+
+The name-level inventory is also nearly identical: Hardware Crack has 71 TGA names on both platforms, Software Hack has 103 on both (only `ALPHAHIDE.TGA` vs `sDALPHAHIDE.TGA` differs), and System Override has 41 on both. This rules out a simple missing-texture-family explanation. The converter still needs to translate the platform-specific payload encoding and preserve the same logical texture set.
