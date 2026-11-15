@@ -90,6 +90,13 @@ def _mirror_tree(source: Path, destination: Path) -> int:
     return count
 
 
+def _detach_before_write(path: Path) -> None:
+    """Replace a possible hard-link with a private inode before writing."""
+    temporary = path.with_name(path.name + ".stage-copy")
+    shutil.copy2(path, temporary)
+    os.replace(temporary, path)
+
+
 def stage(xbox_root: Path, ps3_root: Path, destination: Path,
           families: tuple[str, ...]) -> dict:
     xbox_root = xbox_root.resolve()
@@ -125,6 +132,10 @@ def stage(xbox_root: Path, ps3_root: Path, destination: Path,
             # untouched and replace only its payload partner.
             if _sha256(staged_zif) != _sha256(xbox_zif):
                 raise RuntimeError(f"Xbox ZIF changed while staging {family}")
+            # The mirror normally uses hard-links. Detach the payload before
+            # rewrap() writes it, otherwise the write would mutate the Xbox
+            # source inode through the link.
+            _detach_before_write(staged_zig)
             result = rewrap_module.rewrap(ps3_zig, staged_zig)
             manifest["families"][family] = {
                 "xbox_zif": str(xbox_zif),

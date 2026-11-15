@@ -58,3 +58,8 @@ and a PC startup probe stayed alive for 45 seconds without the known guest
 access violation. The compact evidence is in
 `analysis/hybrid_all_resource_stage_20261115.json`; it is a resource/startup
 check and does not claim gameplay or pixel equivalence.
+
+The staging writer now detaches each hard-linked `.zig` before replacing it.
+The source Xbox payloads were restored from the untouched `game/unpacked` tree
+and their SHA-256 values were checked for all three families. A real 333-file
+staging run then confirmed that all three source `.zig` hashes stayed unchanged.
