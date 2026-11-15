@@ -10,6 +10,8 @@ The first Win32 `PostMessage(WM_KEYDOWN/WM_KEYUP)` prototype is kept in `scripts
 
 The 2026-11-15 ReXGlue input-module probe went one layer deeper. A locally rebuilt `rexhid.dll` loaded a trace from `HLEIG_INPUT_TRACE`; the runtime reported a connected scripted pad, and the merged `IInputSystem::GetState()` readings showed the expected button values and packet changes while the title window was running. The title still did not accept the scripted state as a menu action. This is an input-layer pass and a title-progression failure, so it is evidence for the next integration step rather than a working background-playback gate. The probe is recorded in `analysis/pc_background_automation_probe_20261115.json`.
 
+Static review of the generated title call graph found a second action path in the menu/notification code: `XCustomGetLastActionPress` and `XCustomGetLastActionPressEx` are called in addition to `XamInputGetState`. ReXGlue currently registers those exports as generic stubs. This is a concrete follow-up target for the queue bridge, but it is not yet a runtime diagnosis: the probe did not prove that these calls are the only reason the scripted title did not progress.
+
 ## Preferred implementation
 
 Implement a host-side gamepad queue inside the ReXGlue runtime or in a small title-test fork. The SDK already exposes the Xbox debug automation names and export IDs:

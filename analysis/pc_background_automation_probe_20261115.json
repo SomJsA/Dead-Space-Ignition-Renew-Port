@@ -17,5 +17,13 @@
     "scripted_menu_transition": false,
     "full_playthrough": false
   },
-  "interpretation": "The host trace reaches the ReXGlue input merge layer, but the title did not accept it as a menu action. Do not count this as a background-playback pass."
+  "static_follow_up": {
+    "title_action_exports": [
+      "XCustomGetLastActionPress",
+      "XCustomGetLastActionPressEx"
+    ],
+    "runtime_status": "generic stubs",
+    "runtime_causality_proven": false
+  },
+  "interpretation": "The host trace reaches the ReXGlue input merge layer, but the title did not accept it as a menu action. The generated title also contains a separate XCustom action path whose exports are generic stubs; this is a follow-up target, not a proven cause. Do not count this as a background-playback pass."
 }
