@@ -20,6 +20,9 @@ analysis/pc_sendinput_*
 analysis/pc_state_detour_*
 analysis/pc_input_trace_very_delayed.txt
 analysis/pc_input_trace_hold_both.txt
+analysis/pc_input_trace_30s.txt
+analysis/pc_trace_30s_*
+analysis/pc_sendinput_25s_*
 analysis/env_probe.txt
 build/
 out/
