@@ -4,15 +4,16 @@ The PC path is now code-generated and built. Android remains a separate runtime-
 
 ## Current evidence
 
-- ReXGlue source contains some `REX_PLATFORM_ANDROID` branches in memory and threading code.
-- The current top-level SDK build rejects Android explicitly and selects only Windows, Linux, or macOS platform packages.
+- A source-level ReXGlue Android probe now configures successfully for `android-arm64` with the NDK 29.0.14206865 toolchain, API 26, SDL3 Android backends, and Vulkan.
+- The probe builds `rexbase`, `rexkernel`, `rexgpu-xenos-vulkan`, `rexxam`, `rexhid`, `rexui`, and `rexapu-sdl3`. The exact artifact list and hashes are recorded in [`analysis/android_runtime_probe_20261115.json`](../analysis/android_runtime_probe_20261115.json).
+- The probe uses external Android roots for libiconv, libucontext, Vulkan-Headers, and VulkanMemoryAllocator. Those changes are not yet vendored into this project, so this is a runtime bring-up milestone rather than an Android deliverable.
 - The downloaded SDK package is Windows `win-amd64`; it cannot be copied into an Android APK.
 
 ## Required Android work
 
 1. Build the lifted guest code for `aarch64-linux-android` with the Android NDK.
-2. Port or replace the ReXGlue host/runtime modules that currently assume desktop platform lifecycle, filesystem, crash handling, SDL3 windowing, and desktop Vulkan/D3D12 selection.
-3. Use Android SDL3 or a native Activity bridge for lifecycle, touch/controller input, audio focus, and surface recreation.
+2. Port or replace the remaining ReXGlue host/runtime modules that assume desktop process lifecycle and packaging.
+3. Add an Android application/activity wrapper around the native title entry point, with SDL3 lifecycle, touch/controller input, audio focus, and surface recreation.
 4. Use the Xenos Vulkan backend; D3D12 is PC-only.
 5. Package the native libraries and keep game data external/local-only.
 6. Validate the same title screen, three minigames, movies, audio, saves, and suspend/resume behavior.

@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-15",
+  "source_probe": "C:\\Users\\somjs\\Documents\\ChatGPT\\_tmp_rexglue_sdk_20261115",
+  "abi": "arm64-v8a",
+  "api": 26,
+  "cmake": "3.31.6",
+  "ndk": "29.0.14206865",
+  "configure": "success",
+  "built_targets": [
+    "rexbase",
+    "rexkernel",
+    "rexgpu-xenos-vulkan",
+    "rexxam",
+    "rexhid",
+    "rexui",
+    "rexapu-sdl3"
+  ],
+  "artifacts": [
+    {
+      "name": "librexapu-sdl3.so",
+      "bytes": 1141912,
+      "sha256": "3DE6E2148EF05114D2E327CADF2F1D61DEDA00E5468D21A0EA9F0A0C54984B6A"
+    },
+    {
+      "name": "librexbase.so",
+      "bytes": 40146904,
+      "sha256": "53BA9256C67F87D135302B59D48FDB99A4C3EF75E275493860907315C53A1D41"
+    },
+    {
+      "name": "librexgpu-xenos-vulkan.so",
+      "bytes": 51489832,
+      "sha256": "99AAC6473476EA84EB98EE0DBF6A7E7069DE0F6570557088AB0A67907A85A0FE"
+    },
+    {
+      "name": "librexgpu.so",
+      "bytes": 1857248,
+      "sha256": "9AB972AC3D6168975B8BD12A4B45EF005CDDCF61C1FB680353D1165E86841BAA"
+    },
+    {
+      "name": "librexhid.so",
+      "bytes": 3230856,
+      "sha256": "A00955566AADD57DE5183F309FC5C97F4D114310182AC94B9D8CA9958CF3C405"
+    },
+    {
+      "name": "librexkernel.so",
+      "bytes": 29078416,
+      "sha256": "E0B6FF8A957C029698EDD089D790E2B0FFDC21700948089D226F3CA493D34C4F"
+    },
+    {
+      "name": "librexppc.so",
+      "bytes": 2447160,
+      "sha256": "E5423FF2C9141883D25E3CD0872A184EF0855C43F3B83CD52A039E66FC83B72F"
+    },
+    {
+      "name": "librexui.so",
+      "bytes": 7842728,
+      "sha256": "531C50DD14D4D9C0ACD50D1382A7B46C30478EE43B001B9537B43253EA960BF8"
+    },
+    {
+      "name": "librexxam.so",
+      "bytes": 15732248,
+      "sha256": "D18C21017BF5ACC6939A85499CE57FBE076C7DDA5A1EB7DA6AAB64B6B7036E75"
+    },
+    {
+      "name": "libSDL3.so",
+      "bytes": 10561112,
+      "sha256": "39BB82E8450D26A59F84F76FA53E451BAF6982A2DBEE27408215035420456302"
+    }
+  ],
+  "playable": false,
+  "notes": [
+    "This is an external ReXGlue source probe; no Android APK or title library has been packaged yet.",
+    "The source probe used Android-specific libiconv and libucontext roots plus Vulkan-Headers/VulkanMemoryAllocator.",
+    "Next gate is adding an Android application/activity wrapper, packaging the generated title and game data, then running on a declared device."
+  ]
+}
