@@ -32,5 +32,11 @@
   "source_written": false,
   "game_asset_promoted": false,
   "tablet_used": false,
-  "note": "One same-section sparse effect page was converted in isolation. The full matcher found no <=8/255 RGB matches; this page is a cautious optional candidate, not a promoted override."
+  "note": "One same-section sparse effect page was converted in isolation. The full matcher found no <=8/255 RGB matches; this page is a cautious optional candidate, not a promoted override.",
+  "pc_visual_probe": {
+    "window_capture": "Computer Use Windows.Graphics.Capture",
+    "observed_state": "candidate rendered a live 3840x2160 PC frame with the Success auto-save modal and the converted sparse effect background visible behind it",
+    "minigame_frame_obtained": false,
+    "input_note": "The modal remained open during the probe; one capture call timed out while sending input, so this is resource-path evidence rather than gameplay equivalence."
+  }
 }
