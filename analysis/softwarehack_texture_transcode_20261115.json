@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-15",
+  "family": "SoftwareHack",
+  "matcher": "tools/softwarehack_texture_match_probe.py",
+  "pages": [
+    {
+      "xbox_offset": "0x00dcc000",
+      "ps3_offset": "0x006c2400",
+      "width": 512,
+      "height": 512,
+      "pre_mean_rgb_distance": 0.9983710646629333,
+      "post_mean_rgb_distance": 0.8643323183059692,
+      "converted_bytes": 262144
+    },
+    {
+      "xbox_offset": "0x00f2c000",
+      "ps3_offset": "0x006c2400",
+      "width": 512,
+      "height": 512,
+      "pre_mean_rgb_distance": 1.9395989179611206,
+      "post_mean_rgb_distance": 0.8643323183059692,
+      "converted_bytes": 262144
+    }
+  ],
+  "runtime_smoke": {
+    "isolated_game_root": "game/ab_tests/softwarehack_texture_candidate_20261115",
+    "alive_after_seconds": 15,
+    "access_violation": false,
+    "resolution": "3840x2160",
+    "resolution_scale": "3x",
+    "frame_limit": 60
+  },
+  "source_hashes": {
+    "xbox_zif": "2f650964b0fe3af4863c70c9864c492ce91c2ed64960af26333106a0b138adfe",
+    "xbox_zig": "8830c85e364ed86eb32c99390beb2b866949b3f1fe87f2da2be72a213d767802",
+    "candidate_zif": "2f650964b0fe3af4863c70c9864c492ce91c2ed64960af26333106a0b138adfe",
+    "candidate_zig": "d286b6c468d26f823092c13b1eba0a7744d55c170e25a7ea63f544d9e34c349a"
+  },
+  "source_written": false,
+  "game_asset_promoted": false,
+  "tablet_used": false,
+  "note": "Only two matched 512x512 pages were transcoded into an isolated Xbox-facing candidate; blank/placeholder matches were excluded."
+}

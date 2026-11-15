@@ -182,6 +182,19 @@ without an access violation. The cross-section matcher and result are in
 `tools/hardwarecrack_texture_match_probe.py` and
 `analysis/hardwarecrack_texture_match_transcode_20261115.json`.
 
+The same decoder boundary now covers Software Hack. `tools/texture_block_transcode_probe.py`
+has corrected PS3 DXT5 alpha interpolation and shared DXT1/DXT3/DXT5 decode
+entry points; `tools/softwarehack_texture_match_probe.py` walks the 103 Xbox
+records and their PS3 counterparts using the same compact RGB fingerprint.
+Two non-placeholder 512×512 pages (Xbox `0xDCC000` and `0xF2C000`, both
+paired with PS3 `0x6C2400`) were transcoded into the isolated
+`game/ab_tests/softwarehack_texture_candidate_20261115` tree. The converted
+pages reduce the decoded RGB distance to `0.86/255` and the candidate stayed
+alive for 15 seconds at 3840×2160, 3× scale and a 60 FPS cap without an access
+violation. The Xbox `.zif` hash is identical between source and candidate;
+the normal game root remains untouched. Blank and placeholder matches were
+explicitly excluded from the candidate.
+
 The first real three-family staging run linked all 333 Xbox package files and
 rewrapped the three PS3 payloads. The staged tree kept the Xbox `.zif` hashes,
 and a PC startup probe stayed alive for 45 seconds without the known guest
