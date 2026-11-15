@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-15",
+  "scope": "HardwareCrack, SoftwareHack, PacketAttack/SystemOverride resource investigation",
+  "ps3_source": "C:/Users/somjs/Documents/ChatGPT/HLEIG/artifacts/DSIgnition-AllOptimizations-r19-20261113/Assets/hdd0/game/NPUB30269/USRDIR/resource",
+  "decoded_resource_sizes": {
+    "softwarehack": {
+      "xbox_zif": 1487364,
+      "xbox_zig": 24518660,
+      "ps3_zif": 3957248,
+      "ps3_zig": 14479360
+    },
+    "hardwarecrack": {
+      "xbox_zif": 782852,
+      "xbox_zig": 24535044,
+      "ps3_zif": 2798080,
+      "ps3_zig": 18763776
+    },
+    "systemoverride": {
+      "xbox_zif": 512516,
+      "xbox_zig": 7913476,
+      "ps3_zif": 1077760,
+      "ps3_zig": 5246976
+    }
+  },
+  "ab_tests": [
+    {
+      "variant": "direct_ps3_softwarehack_files",
+      "result": "black_loading_screen; process remained alive but did not reach title"
+    },
+    {
+      "variant": "ps3_payload_repacked_with_xbox_zlib_wrapper",
+      "result": "guest_access_violation_at_0x27ED1516_during_boot",
+      "log": "projects/ds_ignition/out/build/win-amd64-x64/Release/logs/ds_ignition_121.log"
+    }
+  ],
+  "conclusion": "All three resource families differ between PS3 and Xbox 360. PS3 assets are viable conversion inputs, but direct replacement and simple container rewrapping are invalid. A real converter must translate the FORE/geometry records and platform GPU data before testing visual quality.",
+  "next": "identify FORE record schema and texture/geometry payload formats before converting all three families"
+}
