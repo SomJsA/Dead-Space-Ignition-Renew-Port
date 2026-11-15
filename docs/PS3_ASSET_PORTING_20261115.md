@@ -174,6 +174,14 @@ and `analysis/hardwarecrack_texture_transcode_20261115.json` record this first
 real PS3-to-Xbox texture conversion; it remains isolated until the visual A/B
 and all three families are covered.
 
+The matcher now finds a second low-distance page despite a larger section
+ordinal shift: Xbox `0xD22000` and PS3 `0xA1B000` are 1024×1024 with decoded
+RGB distance `0.66/255`. Both pages were transcoded into one isolated Xbox
+`.zig`; the combined candidate stayed alive through a 15-second 4K/60 smoke
+without an access violation. The cross-section matcher and result are in
+`tools/hardwarecrack_texture_match_probe.py` and
+`analysis/hardwarecrack_texture_match_transcode_20261115.json`.
+
 The first real three-family staging run linked all 333 Xbox package files and
 rewrapped the three PS3 payloads. The staged tree kept the Xbox `.zif` hashes,
 and a PC startup probe stayed alive for 45 seconds without the known guest
