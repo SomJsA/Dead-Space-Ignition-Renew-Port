@@ -8,6 +8,8 @@ The verified PC path currently uses ReXGlue's keyboard-as-gamepad mode (`--hid.m
 
 The first Win32 `PostMessage(WM_KEYDOWN/WM_KEYUP)` prototype is kept in `scripts/pc-input.ps1` for experiments. It reports successful message delivery, but it did not advance the title prompt in the observed test. SDL's input path therefore must not be treated as window-message input until a repeatable test proves it.
 
+The 2026-11-15 ReXGlue input-module probe went one layer deeper. A locally rebuilt `rexhid.dll` loaded a trace from `HLEIG_INPUT_TRACE`; the runtime reported a connected scripted pad, and the merged `IInputSystem::GetState()` readings showed the expected button values and packet changes while the title window was running. The title still did not accept the scripted state as a menu action. This is an input-layer pass and a title-progression failure, so it is evidence for the next integration step rather than a working background-playback gate. The probe is recorded in `analysis/pc_background_automation_probe_20261115.json`.
+
 ## Preferred implementation
 
 Implement a host-side gamepad queue inside the ReXGlue runtime or in a small title-test fork. The SDK already exposes the Xbox debug automation names and export IDs:
@@ -19,17 +21,16 @@ Implement a host-side gamepad queue inside the ReXGlue runtime or in a small tit
 
 In the current SDK source these entries are registered, but their bodies are generic XBDM stubs. They are the cleanest place to connect a deterministic host queue to the title's XInput/XAM read path. Until those bodies are implemented, a title hook or a ReXGlue HID backend can provide the same behavior without relying on focus.
 
-The queue should use fixed emulation ticks rather than wall-clock sleeps. A JSONL trace is sufficient for the first version:
+The queue should use fixed emulation ticks rather than wall-clock sleeps. The current probe uses a deliberately simple text fixture while the interface is being wired:
 
-```json
-{"tick":0,"buttons":["start"]}
-{"tick":30,"buttons":[]}
-{"tick":60,"buttons":["a"]}
-{"tick":90,"buttons":[]}
-{"tick":120,"left_x":-1.0,"left_y":0.0}
+```text
+# repeat buttons left_trigger right_trigger left_x left_y right_x right_y
+300 0
+12 0x1000
+120 0
 ```
 
-The driver should consume one sample per emulated tick, hold the last sample when a trace omits a tick, and emit checkpoints (scene, title state, save write, and exit code). This makes a run repeatable and lets the same trace drive PC and, later, Android.
+The eventual public format should be JSONL. The driver should consume one sample per emulated tick, hold the last sample when a trace omits a tick, and emit checkpoints (scene, title state, save write, and exit code). This makes a run repeatable and lets the same trace drive PC and, later, Android.
 
 ## Acceptance test for true background mode
 

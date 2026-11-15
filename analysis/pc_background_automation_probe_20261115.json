@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-15",
+  "runtime": "ReXGlue 0.11.0-dev.g351bc94d Release",
+  "fixture": "analysis/pc_input_trace_delayed.txt",
+  "input_layer": {
+    "backend": "experimental scripted rexhid.dll",
+    "environment": "HLEIG_INPUT_TRACE",
+    "controller_connected": true,
+    "merged_state_observed": true,
+    "examples": [
+      {"packet": 2, "buttons": "0x0010"},
+      {"packet": 4, "buttons": "0x0010"}
+    ]
+  },
+  "title_progression": {
+    "title_screen_rendered": true,
+    "scripted_menu_transition": false,
+    "full_playthrough": false
+  },
+  "interpretation": "The host trace reaches the ReXGlue input merge layer, but the title did not accept it as a menu action. Do not count this as a background-playback pass."
+}

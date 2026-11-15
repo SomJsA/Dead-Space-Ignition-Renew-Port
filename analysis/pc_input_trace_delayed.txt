@@ -1,0 +1,10 @@
+# repeat buttons left_trigger right_trigger left_x left_y right_x right_y
+300 0
+12 0x1000
+120 0
+12 0x1000
+240 0
+12 0x1000
+120 0
+12 0x1000
+300 0
