@@ -142,6 +142,16 @@ hybrid reaches an actual minigame render path, while the transient screenshots
 are deliberately not treated as pixel-equivalence evidence. The state log is
 in `analysis/hybrid_pc_visual_probe_20261115.json`.
 
+A same-save A/B against the untouched Xbox resource tree adds an important
+quality boundary: the hybrid removes a red text-like title/background overlay
+seen with the Xbox payload, but the active Hardware Crack board keeps the same
+layout and visibly single-mip/aliased presentation. PS3 payload replacement
+therefore fixes some background/effect data without being a complete texture
+resolution upgrade. The comparison is recorded in
+`analysis/ps3_hybrid_vs_xbox_visual_compare_20261115.json`; the next converter
+step is individual texture-block mapping and sampling work, not another whole
+FORE `.zif` transplant.
+
 The first real three-family staging run linked all 333 Xbox package files and
 rewrapped the three PS3 payloads. The staged tree kept the Xbox `.zif` hashes,
 and a PC startup probe stayed alive for 45 seconds without the known guest

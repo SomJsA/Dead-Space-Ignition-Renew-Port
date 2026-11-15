@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-15",
+  "comparison": "same completed save, 1280x720 window, 2x draw scale, FXAA extreme",
+  "original_xbox": [
+    "title screen with red diagnostic/text-like overlay visible in background",
+    "Hardware Crack board reached after Continue and two-step movie skip"
+  ],
+  "ps3_hybrid": [
+    "cleaner title/background layer without the same red text overlay",
+    "same Hardware Crack board reached with identical layout and live paths"
+  ],
+  "finding": "PS3 .zig hybrid changes some background/effect payloads, but the active Hardware Crack board remains the same low-level single-mip presentation; no claim of full texture-resolution upgrade",
+  "next": "map individual texture blocks and render sampling instead of transplanting whole FORE .zif sections",
+  "source_written": false,
+  "tablet_used": false
+}
