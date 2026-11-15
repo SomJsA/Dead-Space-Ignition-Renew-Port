@@ -9,3 +9,13 @@ Two reversible tests were run against a hard-linked Xbox game root:
 
 The PS3 files are therefore useful source material, but they need a real converter for the `FORE` records and platform GPU payloads. Replacing the files or only changing compression is unsafe. The original Xbox game root was not modified.
 
+The decoded bundle sizes also show that importing PS3 data does not automatically imply a performance regression:
+
+| Bundle | Xbox decoded bytes | PS3 decoded bytes |
+| --- | ---: | ---: |
+| Software Hack | 26,006,024 | 18,436,608 |
+| Hardware Crack | 25,317,896 | 21,561,856 |
+| System Override | 8,425,992 | 6,324,736 |
+
+These are offline resource payload sizes, not per-frame allocations. A converted build can keep only the active mini-game bundle resident and preserve the Xbox streaming path. The performance gate remains 4K/60 frame time plus load-time and memory measurements after conversion.
+
