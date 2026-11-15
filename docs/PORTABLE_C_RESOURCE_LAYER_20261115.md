@@ -10,6 +10,8 @@ The layer currently provides the safe part of the converter boundary:
 - big-endian `FORE` word reads;
 - validated version-1/version-2 section-table parsing;
 - descriptor scanning for the Xenos format word;
+- one shared texture-record scanner for the Xbox standard, Xbox System
+  Override, PS3 standard, and PS3 System Override placements;
 - pairing by `format_word`, `base_bytes`, `mip_bytes`, and ordinal;
 - preservation of the four platform-local pointer words;
 - bounds-checked pointer rebasing, including anchor-relative relocation for a
@@ -23,10 +25,12 @@ showed that outer rewrapping alone is insufficient.
 
 The CMake project now enables C11 alongside the existing generated C++ title
 code. The host bridge itself is also C11 (`src/ds_ignition_hooks.c`); only the
-generated ReXGlue title entry remains C++. A standalone synthetic-record test
-passed with the MSVC-targeted Clang compiler, covering record scanning,
-cross-platform pairing, and pointer bounds checks. Both the Windows Release
-target and the Android arm64 target were rebuilt with the same C sources.
+generated ReXGlue title entry remains C++. The C ABI is now version 3 and
+captures the four texture descriptor layouts discovered across the three
+resource families. A standalone MSVC-targeted Clang compile passed after the
+layout scanner was added, covering the same source used by Windows and Android.
+Both the Windows Release target and the Android arm64 target use the same C
+sources.
 
 ## Build verification
 
