@@ -195,6 +195,17 @@ violation. The Xbox `.zif` hash is identical between source and candidate;
 the normal game root remains untouched. Blank and placeholder matches were
 explicitly excluded from the candidate.
 
+System Override has a different Xbox descriptor placement (the `.zig` page
+offset is word 0 and the marker is word 7), so it now has its own thin parser
+in `tools/systemoverride_texture_match_probe.py` while sharing the DXT/Xenos
+codec. The full 28-page probe found no high-confidence (`<=8/255`) match. One
+same-section sparse 512×64 DXT5 effect page was nevertheless converted in an
+isolated tree; rectangular Xenos tiling needs 30,720 bytes of alignment
+padding, which the encoder now preserves. Its decoded RGB distance drops from
+`11.45/255` to `3.57/255`, and a 4K/60 15-second smoke stayed alive without an
+access violation. This remains an optional candidate until a real System
+Override gameplay frame confirms that the effect is visible and correct.
+
 The first real three-family staging run linked all 333 Xbox package files and
 rewrapped the three PS3 payloads. The staged tree kept the Xbox `.zif` hashes,
 and a PC startup probe stayed alive for 45 seconds without the known guest

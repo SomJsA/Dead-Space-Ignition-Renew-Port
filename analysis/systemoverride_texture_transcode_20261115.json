@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-15",
+  "family": "SystemOverride",
+  "matcher": "tools/systemoverride_texture_match_probe.py",
+  "page": {
+    "xbox_section": 49,
+    "ps3_section": 49,
+    "xbox_offset": "0x001a5000",
+    "ps3_offset": "0x000bb80c",
+    "width": 512,
+    "height": 64,
+    "ps3_format": "DXT5",
+    "pre_mean_rgb_distance": 11.45068359375,
+    "post_mean_rgb_distance": 3.570030450820923,
+    "converted_bytes": 63488,
+    "tiled_padding_bytes": 30720
+  },
+  "runtime_smoke": {
+    "isolated_game_root": "game/ab_tests/systemoverride_texture_candidate_20261115",
+    "alive_after_seconds": 15,
+    "access_violation": false,
+    "resolution": "3840x2160",
+    "resolution_scale": "3x",
+    "frame_limit": 60
+  },
+  "source_hashes": {
+    "xbox_zif": "4ac0c89396200e92e5f123959d66c17a38ce80c4ee10cef45df44ebd7f4f5a69",
+    "xbox_zig": "41076749bad0fb5c8e46c5d394e63964a291b94e620396076cf32590eb5347fe",
+    "candidate_zif": "4ac0c89396200e92e5f123959d66c17a38ce80c4ee10cef45df44ebd7f4f5a69",
+    "candidate_zig": "e17dddeadfff475332d64e76fd7ee9a4d904a232d281a39a11c5d16bc63e6e18"
+  },
+  "source_written": false,
+  "game_asset_promoted": false,
+  "tablet_used": false,
+  "note": "One same-section sparse effect page was converted in isolation. The full matcher found no <=8/255 RGB matches; this page is a cautious optional candidate, not a promoted override."
+}

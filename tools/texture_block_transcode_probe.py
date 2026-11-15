@@ -128,7 +128,7 @@ def decode_ps3_dxt5(payload: bytes, offset: int, width: int, height: int) -> byt
                     ((7 - i) * alpha0 + i * alpha1) // 7 for i in range(1, 7)]
             else:
                 alphas = [alpha0, alpha1] + [
-                    (4 * alpha0 + i * alpha1) // 5 for i in range(1, 5)] + [0, 255]
+                    ((5 - i) * alpha0 + i * alpha1) // 5 for i in range(1, 5)] + [0, 255]
             colors = _decode_ps3_color_block(block[8:], four_color=True)
             for py in range(4):
                 for px in range(4):
@@ -173,7 +173,10 @@ def encode_xbox_bc2_tiled(rgba: bytes, width: int, height: int) -> bytes:
             destination_block = _xenos_column(bx, by, 4, base) >> 4
             destination = destination_block * 16
             if destination + 16 > len(output):
-                raise ValueError("Xenos tiled destination exceeds page")
+                # Xenos tiles may include alignment padding for rectangular
+                # pages (for example 512x64).  Preserve that padding instead
+                # of assuming the linear BC2 byte count is the tiled span.
+                output.extend(b"\0" * (destination + 16 - len(output)))
             output[destination:destination + 16] = b"".join(
                 linear[i:i + 4][::-1] for i in range(0, 16, 4))
     return bytes(output)
