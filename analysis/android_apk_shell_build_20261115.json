@@ -4,15 +4,15 @@
   "abi": "arm64-v8a",
   "apk": {
     "path": "android-app\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
-    "bytes": 33903026,
-    "sha256": "00E32DBF59A7B4C78EB5764D387AD80336D2ADB1BD09DBEAB975E4B10848AC9D"
+    "bytes": 23193397,
+    "sha256": "10D3B2B14D2C91D70E52803527B12834D51C549A4AF5CFB6550388693D2455AE"
   },
   "build": "Gradle 8.12 / Android Gradle Plugin 8.7.3",
   "title_shared_object": "libmain.so",
   "packaging": "success",
   "playable": false,
   "notes": [
-    "The SDL3 Android shell packages libmain.so and the ReXGlue runtime shared libraries.",
+    "The SDL3 Android shell packages the current C11-enabled libmain.so and the ReXGlue runtime shared libraries.",
     "The APK contains no game data; stage the verified 58410A7B tree into app-private files/x360rs_verified/58410A7B before launch.",
     "A physical Android 14 device launch is now recorded in android_device_probe_20261115.json; visible rendering, input, saves, suspend/resume, and 60 FPS remain open."
   ]
