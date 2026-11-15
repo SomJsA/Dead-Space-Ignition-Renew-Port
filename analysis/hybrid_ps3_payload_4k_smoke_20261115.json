@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-15",
+  "variant": "xbox-index-plus-ps3-zig-all-three-families",
+  "game_root": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG-Xbox360\\game\\ab_tests\\hybrid_ps3_payload_20261115",
+  "manifest": {
+    "xbox_root": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG-Xbox360\\game\\x360rs_verified\\58410A7B",
+    "ps3_root": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG\\artifacts\\DSIgnition-AllOptimizations-r19-20261113\\Assets\\hdd0\\game\\NPUB30269\\USRDIR\\resource",
+    "destination": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG-Xbox360\\game\\ab_tests\\hybrid_ps3_payload_20261115",
+    "linked_or_copied_xbox_files": 333,
+    "families": {
+      "hardwarecrack": {
+        "xbox_zif": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG-Xbox360\\game\\x360rs_verified\\58410A7B\\Resource\\HardwareCrack\\HardwareCrackSet.zif",
+        "ps3_zig": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG\\artifacts\\DSIgnition-AllOptimizations-r19-20261113\\Assets\\hdd0\\game\\NPUB30269\\USRDIR\\resource\\hardwarecrack\\hardwarecrackset.zig",
+        "staged_zif": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG-Xbox360\\game\\ab_tests\\hybrid_ps3_payload_20261115\\Resource\\HardwareCrack\\HardwareCrackSet.zif",
+        "staged_zig": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG-Xbox360\\game\\ab_tests\\hybrid_ps3_payload_20261115\\Resource\\HardwareCrack\\HardwareCrackSet.zig",
+        "xbox_zif_sha256": "1bf27868c95669393fa1ce2ee96f7cc9848e1c93037a0f921b99b962c2cf56cd",
+        "ps3_zig_sha256": "56d234ebf8f97daeac31181c807ce7290fe13fe8dcd55171cf49fd05e64fc944",
+        "staged_zig_sha256": "65c8eb98f39b241007688662a03e9594460a38317733b00650d6f352f0f269e4",
+        "rewrap": {
+          "source": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG\\artifacts\\DSIgnition-AllOptimizations-r19-20261113\\Assets\\hdd0\\game\\NPUB30269\\USRDIR\\resource\\hardwarecrack\\hardwarecrackset.zig",
+          "destination": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG-Xbox360\\game\\ab_tests\\hybrid_ps3_payload_20261115\\Resource\\HardwareCrack\\HardwareCrackSet.zig",
+          "decoded_bytes": 18763776,
+          "wrapped_bytes": 5234718,
+          "decoded_bytes_preserved": true,
+          "zif_conversion_performed": false
+        }
+      },
+      "softwarehack": {
+        "xbox_zif": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG-Xbox360\\game\\x360rs_verified\\58410A7B\\Resource\\SoftwareHack\\SoftwareHackSet.zif",
+        "ps3_zig": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG\\artifacts\\DSIgnition-AllOptimizations-r19-20261113\\Assets\\hdd0\\game\\NPUB30269\\USRDIR\\resource\\softwarehack\\softwarehackset.zig",
+        "staged_zif": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG-Xbox360\\game\\ab_tests\\hybrid_ps3_payload_20261115\\Resource\\SoftwareHack\\SoftwareHackSet.zif",
+        "staged_zig": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG-Xbox360\\game\\ab_tests\\hybrid_ps3_payload_20261115\\Resource\\SoftwareHack\\SoftwareHackSet.zig",
+        "xbox_zif_sha256": "2f650964b0fe3af4863c70c9864c492ce91c2ed64960af26333106a0b138adfe",
+        "ps3_zig_sha256": "c33fabc88bc433e5e36c3cddc2f7c41c8727c919bb519c017c3e01055b47c14b",
+        "staged_zig_sha256": "e5a7c791f1f257a5bc57332201c7907e624172997c3d24bfae96a925618e3cb7",
+        "rewrap": {
+          "source": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG\\artifacts\\DSIgnition-AllOptimizations-r19-20261113\\Assets\\hdd0\\game\\NPUB30269\\USRDIR\\resource\\softwarehack\\softwarehackset.zig",
+          "destination": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG-Xbox360\\game\\ab_tests\\hybrid_ps3_payload_20261115\\Resource\\SoftwareHack\\SoftwareHackSet.zig",
+          "decoded_bytes": 14479360,
+          "wrapped_bytes": 4632482,
+          "decoded_bytes_preserved": true,
+          "zif_conversion_performed": false
+        }
+      },
+      "systemoverride": {
+        "xbox_zif": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG-Xbox360\\game\\x360rs_verified\\58410A7B\\Resource\\SystemOverride\\SystemOverrideSet.zif",
+        "ps3_zig": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG\\artifacts\\DSIgnition-AllOptimizations-r19-20261113\\Assets\\hdd0\\game\\NPUB30269\\USRDIR\\resource\\systemoverride\\systemoverrideset.zig",
+        "staged_zif": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG-Xbox360\\game\\ab_tests\\hybrid_ps3_payload_20261115\\Resource\\SystemOverride\\SystemOverrideSet.zif",
+        "staged_zig": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG-Xbox360\\game\\ab_tests\\hybrid_ps3_payload_20261115\\Resource\\SystemOverride\\SystemOverrideSet.zig",
+        "xbox_zif_sha256": "4ac0c89396200e92e5f123959d66c17a38ce80c4ee10cef45df44ebd7f4f5a69",
+        "ps3_zig_sha256": "85c1e7c47d515253dd2de7f62d026ea2c87fd7300d7b26f024b974066ef3eceb",
+        "staged_zig_sha256": "9ee9a4a2af699b8b29a5b37f7492e49deb3480409a58e9188283391c6f77934f",
+        "rewrap": {
+          "source": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG\\artifacts\\DSIgnition-AllOptimizations-r19-20261113\\Assets\\hdd0\\game\\NPUB30269\\USRDIR\\resource\\systemoverride\\systemoverrideset.zig",
+          "destination": "C:\\Users\\somjs\\Documents\\ChatGPT\\HLEIG-Xbox360\\game\\ab_tests\\hybrid_ps3_payload_20261115\\Resource\\SystemOverride\\SystemOverrideSet.zig",
+          "decoded_bytes": 5246976,
+          "wrapped_bytes": 699458,
+          "decoded_bytes_preserved": true,
+          "zif_conversion_performed": false
+        }
+      }
+    },
+    "originals_modified": false
+  },
+  "pc_4k_smoke": {
+    "alive_after_seconds": 15,
+    "access_violation": false,
+    "executable_sha256": "8780cf5080ff719d3ffab6daff260c843fe97e851b93589f355c06c9ba56389a",
+    "resolution": "3840x2160",
+    "resolution_scale": "3x",
+    "post_effect": "fxaa_extreme",
+    "frame_limit": 60
+  },
+  "android_apk_sha256": "2fe42fb9bcdccd59f25755c820d79e961ef6f402d50441feff6566c1d61cdfee",
+  "original_source_written": false,
+  "tablet_used": false
+}

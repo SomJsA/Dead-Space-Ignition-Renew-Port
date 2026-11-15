@@ -128,6 +128,13 @@ records SHA-256 values in `hybrid_manifest.json`, and removes a partial staging
 tree if any family fails. A synthetic three-family test passed without touching
 either source tree.
 
+The current isolated all-family tree is kept at
+`game/ab_tests/hybrid_ps3_payload_20261115` for PC visual checks. It uses the
+Xbox index with all three PS3 payload streams, and a fresh 3840×2160/3× PC
+smoke stayed alive for 15 seconds without an access violation. The evidence is
+in `analysis/hybrid_ps3_payload_4k_smoke_20261115.json`; the normal game root
+still uses the original Xbox payloads.
+
 The first real three-family staging run linked all 333 Xbox package files and
 rewrapped the three PS3 payloads. The staged tree kept the Xbox `.zif` hashes,
 and a PC startup probe stayed alive for 45 seconds without the known guest
