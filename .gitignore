@@ -6,6 +6,11 @@ game/**
 analysis/raw/**
 analysis/dumps/**
 analysis/android_device_*.png
+analysis/pc_diag_*.txt
+analysis/pc_manual_*.txt
+analysis/pc_script_live_*.txt
+analysis/pc_input_trace_start*.txt
+analysis/env_probe.txt
 build/
 out/
 .cache/

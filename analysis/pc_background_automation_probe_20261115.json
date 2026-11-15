@@ -3,13 +3,15 @@
   "runtime": "ReXGlue 0.11.0-dev.g351bc94d Release",
   "fixture": "analysis/pc_input_trace_delayed.txt",
   "input_layer": {
-    "backend": "experimental scripted rexhid.dll",
+    "backend": "experimental ABI-matched scripted rexhid.dll",
     "environment": "HLEIG_INPUT_TRACE",
     "controller_connected": true,
     "merged_state_observed": true,
+    "xam_state_observed": true,
     "examples": [
-      {"packet": 2, "buttons": "0x0010"},
-      {"packet": 4, "buttons": "0x0010"}
+      {"packet": 2, "buttons": "0x1000", "meaning": "A"},
+      {"packet": 4, "buttons": "0x1000", "meaning": "A"},
+      {"packet": 2, "buttons": "0x0010", "meaning": "Start"}
     ]
   },
   "title_progression": {
@@ -22,8 +24,8 @@
       "XCustomGetLastActionPress",
       "XCustomGetLastActionPressEx"
     ],
-    "runtime_status": "generic stubs",
+    "runtime_status": "generic stubs; no calls observed during the scripted title-screen probe",
     "runtime_causality_proven": false
   },
-  "interpretation": "The host trace reaches the ReXGlue input merge layer, but the title did not accept it as a menu action. The generated title also contains a separate XCustom action path whose exports are generic stubs; this is a follow-up target, not a proven cause. Do not count this as a background-playback pass."
+  "interpretation": "The host trace reaches the ReXGlue input merge layer and XamInputGetState, so background input injection is technically working at the runtime boundary. The title did not accept either A or Start as a menu action in the scripted run. The generated title also contains a separate XCustom action path whose exports are generic stubs; this is a follow-up target, not a proven cause. Do not count this as a background-playback pass."
 }
