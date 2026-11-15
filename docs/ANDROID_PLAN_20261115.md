@@ -9,8 +9,10 @@ The PC path is now code-generated and built. Android remains a separate runtime-
 - The generated `ds_ignition` title itself now cross-compiles as an AArch64 ELF/PIE against that runtime. The title build evidence is recorded in [`analysis/android_title_build_probe_20261115.json`](../analysis/android_title_build_probe_20261115.json).
 - An SDL3 Android shell now packages the title as `libmain.so` with the ReXGlue shared libraries; the debug APK build passed. The APK evidence is recorded in [`analysis/android_apk_shell_build_20261115.json`](../analysis/android_apk_shell_build_20261115.json).
 - The shell was rebuilt after the portable C resource layer landed. The current
-  arm64 debug APK is 23,193,397 bytes with SHA-256
-  `69051362763A353D3044C5319193B468B298754E6BEE9B87AAD5BD2EA45C32F7`.
+  arm64 debug APK is 23,193,784 bytes with SHA-256
+  `843C74EBC4A3F900978887908D2B73CE10AC2A03A95159F827D690CEF79AC3F1`
+  after a clean revalidation with Android SDK Platform 35, Build Tools 35.0.0,
+  and NDK 29.0.14206865 installed outside the repository.
 - The launcher now checks the app-specific external files directory for
   `x360rs_verified/58410A7B` before falling back to private app files, so the
   1.7GB game tree can remain outside the APK.

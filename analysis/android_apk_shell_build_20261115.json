@@ -4,12 +4,12 @@
   "abi": "arm64-v8a",
   "apk": {
     "path": "android-app\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
-    "bytes": 23193397,
-    "sha256": "69051362763A353D3044C5319193B468B298754E6BEE9B87AAD5BD2EA45C32F7"
+    "bytes": 23193784,
+    "sha256": "843C74EBC4A3F900978887908D2B73CE10AC2A03A95159F827D690CEF79AC3F1"
   },
-  "build": "Gradle 8.12 / Android Gradle Plugin 8.7.3",
+  "build": "Gradle 8.12 / Android Gradle Plugin 8.7.3 / Android SDK Platform 35 / Build Tools 35.0.0 / NDK 29.0.14206865",
   "title_shared_object": "libmain.so",
-  "packaging": "success",
+  "packaging": "success (revalidated 2026-11-15)",
   "playable": false,
   "notes": [
     "The SDL3 Android shell packages the current C11-enabled libmain.so and the ReXGlue runtime shared libraries.",
