@@ -1,0 +1,101 @@
+diff --git a/include/rex/gpu/graphics_system.h b/include/rex/gpu/graphics_system.h
+index 3fb2a45..782785e 100644
+--- a/include/rex/gpu/graphics_system.h
++++ b/include/rex/gpu/graphics_system.h
+@@ -44,6 +44,9 @@ class REX_GPU_API GraphicsSettings final : public SettingOwner {
+   REX_SETTING(i32, anisotropic_override, 3,
+               "Anisotropic filtering, -1 for the title's choice, 0 for off, 1 to 5 for 1x to 16x",
+               Range{-1, 5});
++  REX_SETTING(i32, single_mip_filter_override, -1,
++              "Single-mip texture filter, -1 for the title's choice, 0 for point, 1 for linear",
++              Range{-1, 1});
+ };
+ 
+ /**
+diff --git a/src/gpu/xenos/d3d12/texture_cache.cpp b/src/gpu/xenos/d3d12/texture_cache.cpp
+index c0da0cc..abb59ad 100644
+--- a/src/gpu/xenos/d3d12/texture_cache.cpp
++++ b/src/gpu/xenos/d3d12/texture_cache.cpp
+@@ -913,6 +913,14 @@ D3D12TextureCache::SamplerParameters D3D12TextureCache::GetSamplerParameters(
+   xenos::TextureFilter mip_filter = binding.mip_filter == xenos::TextureFilter::kUseFetchConst
+                                         ? fetch.mip_filter
+                                         : binding.mip_filter;
++  i32 single_mip_filter_override = command_processor_.GetGraphicsDriver().GetSingleMipFilterOverride();
++  if (!has_mips && single_mip_filter_override >= 0) {
++    const xenos::TextureFilter filter = single_mip_filter_override == 0
++                                            ? xenos::TextureFilter::kPoint
++                                            : xenos::TextureFilter::kLinear;
++    mag_filter = filter;
++    min_filter = filter;
++  }
+   bool min_mag_linear = (mag_filter == xenos::TextureFilter::kLinear) &&
+                         (min_filter == xenos::TextureFilter::kLinear);
+   bool mip_filter_bilinear_or_trilinear =
+diff --git a/src/gpu/xenos/vulkan/texture_cache.cpp b/src/gpu/xenos/vulkan/texture_cache.cpp
+index c1c61d1..f139aa6 100644
+--- a/src/gpu/xenos/vulkan/texture_cache.cpp
++++ b/src/gpu/xenos/vulkan/texture_cache.cpp
+@@ -645,6 +645,18 @@ VulkanTextureCache::SamplerParameters VulkanTextureCache::GetSamplerParameters(
+   xenos::TextureFilter mip_filter = binding.mip_filter == xenos::TextureFilter::kUseFetchConst
+                                         ? fetch.mip_filter
+                                         : binding.mip_filter;
++  u32 mip_min_level, mip_max_level;
++  xenos::GetSubresourcesFromFetchConstant(fetch, nullptr, nullptr, nullptr, nullptr, nullptr,
++                                          &mip_min_level, &mip_max_level);
++  bool has_mips = mip_max_level > mip_min_level;
++  i32 single_mip_filter_override = command_processor_.GetGraphicsDriver().GetSingleMipFilterOverride();
++  if (!has_mips && single_mip_filter_override >= 0) {
++    const xenos::TextureFilter filter = single_mip_filter_override == 0
++                                            ? xenos::TextureFilter::kPoint
++                                            : xenos::TextureFilter::kLinear;
++    mag_filter = filter;
++    min_filter = filter;
++  }
+   parameters.mip_linear = mip_filter == xenos::TextureFilter::kLinear;
+   xenos::AnisoFilter aniso_filter = binding.aniso_filter == xenos::AnisoFilter::kUseFetchConst
+                                         ? fetch.aniso_filter
+@@ -678,11 +690,7 @@ VulkanTextureCache::SamplerParameters VulkanTextureCache::GetSamplerParameters(
+   bool mip_filter_bilinear_or_trilinear =
+       mip_filter == xenos::TextureFilter::kPoint || mip_filter == xenos::TextureFilter::kLinear;
+   parameters.mip_base_map = mip_filter == xenos::TextureFilter::kBaseMap;
+-  u32 mip_min_level, mip_max_level;
+-  xenos::GetSubresourcesFromFetchConstant(fetch, nullptr, nullptr, nullptr, nullptr, nullptr,
+-                                          &mip_min_level, &mip_max_level);
+   parameters.mip_min_level = mip_min_level;
+-  bool has_mips = mip_max_level > mip_min_level;
+   i32 anisotropic_override = command_processor_.GetGraphicsDriver().GetAnisotropicOverride();
+   if (anisotropic_override > -1 && anisotropic_override < 6 && has_mips &&
+       !parameters.mip_base_map && min_mag_linear && mip_filter_bilinear_or_trilinear) {
+diff --git a/src/gpu/xenos/xenos_graphics_driver_base.cpp b/src/gpu/xenos/xenos_graphics_driver_base.cpp
+index 6fe403e..a0da3a9 100644
+--- a/src/gpu/xenos/xenos_graphics_driver_base.cpp
++++ b/src/gpu/xenos/xenos_graphics_driver_base.cpp
+@@ -131,6 +131,10 @@ i32 XenosGraphicsDriverBase::GetAnisotropicOverride() const {
+   return graphics_settings_ != nullptr ? graphics_settings_->anisotropic_override.Get() : 3;
+ }
+ 
++i32 XenosGraphicsDriverBase::GetSingleMipFilterOverride() const {
++  return graphics_settings_ != nullptr ? graphics_settings_->single_mip_filter_override.Get() : -1;
++}
++
+ Result<void> XenosGraphicsDriverBase::AttachTitle(const TitleInfo& info, IPhysicalMemory& memory,
+                                                   IPhysicalWriteWatch& watch,
+                                                   IGuestInterrupts& interrupts) {
+diff --git a/src/gpu/xenos/xenos_graphics_driver_base.h b/src/gpu/xenos/xenos_graphics_driver_base.h
+index 4892b3e..3719eb7 100644
+--- a/src/gpu/xenos/xenos_graphics_driver_base.h
++++ b/src/gpu/xenos/xenos_graphics_driver_base.h
+@@ -133,6 +133,13 @@ class REX_GPU_XENOS_API XenosGraphicsDriverBase : public IXenosGraphicsDriver,
+    */
+   i32 GetAnisotropicOverride() const;
+ 
++  /**
++   * Reads gpu.single_mip_filter_override.
++   *
++   * @return -1 for the title's choice, 0 for point, or 1 for linear.
++   */
++  i32 GetSingleMipFilterOverride() const;
++
+   virtual void ClearCaches();
+   virtual void InvalidateGPUMemory();
+ 
