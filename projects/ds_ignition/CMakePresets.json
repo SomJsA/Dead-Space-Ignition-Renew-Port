@@ -19,6 +19,7 @@
         "CMAKE_DEFAULT_BUILD_TYPE": "Debug",
         "CMAKE_DEFAULT_CONFIGS": "all",
         "CMAKE_PREFIX_PATH": "$env{REXGLUE_SDK_PREFIX}",
+        "CMAKE_C_FLAGS": "-target x86_64-pc-windows-msvc",
         "CMAKE_CXX_FLAGS": "-target x86_64-pc-windows-msvc"
       },
       "condition": {
