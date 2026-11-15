@@ -75,3 +75,5 @@ userdata/
 backups/
 analysis/manual_play_session_*.out.txt
 analysis/manual_play_session_*.err.txt
+analysis/unlock_probe_*.out.txt
+analysis/unlock_probe_*.err.txt

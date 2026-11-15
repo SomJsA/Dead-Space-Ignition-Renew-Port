@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-15",
+  "title_id": "58410A7B",
+  "first_game_completed": true,
+  "manual_process_id": 36600,
+  "manual_session_stopped": true,
+  "unlock_offer_observed": true,
+  "unlock_offer": {
+    "ui_type": 1,
+    "offer_id": "0x58410A7B00000001",
+    "license_mask": 1,
+    "local_marker": "userdata/manual_play_20261115/marketplace/58410A7B.license"
+  },
+  "final_backup": "backups/manual_play_completed_unlocked_20261115_20261115_133852",
+  "backup_files": 1,
+  "backup_bytes": 100,
+  "backup_note": "The only file is the local XBLA unlock marker; the game did not emit a conventional save file during this session.",
+  "session_logs": [
+    "analysis/manual_play_session_20261115.out.txt",
+    "analysis/manual_play_session_20261115.err.txt"
+  ],
+  "tablet_used": false
+}
