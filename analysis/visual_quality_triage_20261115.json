@@ -11,6 +11,26 @@
       "userdata/manual_play_20261115/B13EBABEBABEBABE/58410A7B/Headers/00000001/SaveGame.header"
     ]
   },
+  "checkpoint_mapping": [
+    {
+      "save_label": "0",
+      "category": 1,
+      "name": "HardwareCrack",
+      "source": "user_report"
+    },
+    {
+      "save_label": "manual_play_before_transition",
+      "category": 2,
+      "name": "SoftwareHack",
+      "source": "live_monitor_baseline_before_third_game_transition"
+    },
+    {
+      "save_label": "manual_play_after_transition",
+      "category": 3,
+      "name": "PacketAttack",
+      "source": "live_monitor_checkpoint_observed"
+    }
+  ],
   "manual_play": {
     "all_three_games_completed": true,
     "save_backup": "backups/three_games_completed_20261115_20261115_135935"
