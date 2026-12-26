@@ -4,12 +4,12 @@
   "programs": {
     "android": {
       "bytes": 26719793,
-      "file": "somjs-dead-space-ignition-port-xbox-android-arm64-B5.apk",
+      "file": "somjs-dead-space-ignition-port-android-arm64-B5.apk",
       "sha256": "eb553644008b0890df68038e4a27692b7043c3cc7f0b8613782ef7601badddf9"
     },
     "windows": {
       "bytes": 61372875,
-      "file": "somjs-dead-space-ignition-port-xbox-windows-x64-B5.zip",
+      "file": "somjs-dead-space-ignition-port-windows-x64-B5.zip",
       "sha256": "25d797d2b875e05d05bc193022418d1474ea99c5ac6dc4228a2f31b16c4933e8"
     }
   },
