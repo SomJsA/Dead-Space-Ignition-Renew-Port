@@ -1,0 +1,74 @@
+--- a/windows/Xbox/PreviewLauncher.cs
++++ b/windows/Xbox/PreviewLauncher.cs
+@@ -35,6 +35,7 @@
+     private readonly Button joinLan = new Button { Dock = DockStyle.Fill };
+     private RoomLobby roomLobby;
+ #endif
++    private readonly CheckBox controllerVibration = new CheckBox { AutoSize = true, Anchor = AnchorStyles.Left };
+     private readonly Label title = new Label { AutoSize = true, UseCompatibleTextRendering = true };
+     private readonly Label interfaceLabel = new Label { AutoSize = true };
+     private readonly Label captionLabel = new Label { AutoSize = true };
+@@ -97,11 +98,13 @@
+         interfaceLanguage.SelectedIndex = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "zh" ? 0 : 1;
+         ReadSettings();
+         assistant.Checked = HasCampaign && File.Exists(AssistantPath);
++        controllerVibration.Checked = !File.Exists(VibrationOffPath);
+         ApplyLanguage();
+         interfaceLanguage.SelectedIndexChanged += delegate { ApplyLanguage(); SaveSettings(); };
+         captionLanguage.SelectedIndexChanged += delegate { SaveSettings(); };
+         captions.CheckedChanged += delegate { captionLanguage.Enabled = captions.Checked; SaveSettings(); };
+         assistant.CheckedChanged += delegate { SaveAssistant(); };
++        controllerVibration.CheckedChanged += delegate { SaveControllerVibration(); };
+         captionLanguage.Enabled = captions.Checked;
+         importData.Click += async delegate { await ImportGameData(); };
+         selectData.Click += delegate { SelectExistingData(); };
+@@ -124,6 +127,23 @@
+     private string EditionDirectory { get { return FrancoData.EditionDirectory(godotRoom); } }
+     private string SettingsPath { get { return Path.Combine(EditionDirectory, "launcher-settings.txt"); } }
+     private string AssistantPath { get { return Path.Combine(EditionDirectory, "assistant.enabled"); } }
++    private string VibrationOffPath { get { return Path.Combine(EditionDirectory, "controller-vibration.off"); } }
++
++    private void SaveControllerVibration()
++    {
++        try
++        {
++            Directory.CreateDirectory(EditionDirectory);
++            if (controllerVibration.Checked) File.Delete(VibrationOffPath);
++            else File.WriteAllText(VibrationOffPath, "1");
++        }
++        catch (Exception error)
++        {
++            if (!(error is IOException) && !(error is UnauthorizedAccessException)) throw;
++            status.Text = Chinese ? "无法保存手柄振动设置" : "Could not save controller vibration";
++        }
++    }
++
+     private string DataPath
+     {
+         get { return FrancoData.Resolve(root, true).Root; }
+@@ -307,6 +327,7 @@
+ 
+     private void ConfigureEngineData(ProcessStartInfo info)
+     {
++        info.EnvironmentVariables["HLEIG_CONTROLLER_VIBRATION"] = controllerVibration.Checked ? "1" : "0";
+         if (!godotRoom) return;
+         string directory = Path.Combine(EditionDirectory, "Engine");
+         Directory.CreateDirectory(directory);
+@@ -351,6 +372,7 @@
+     {
+         stories.Enabled = play.Enabled = enabled && HasCampaign;
+         localPlay.Enabled = enabled;
++        controllerVibration.Enabled = enabled;
+         importData.Enabled = selectData.Enabled = importSave.Enabled = enabled;
+ #if HLEIG_REMOTE_LEADERBOARD
+         multiplayer.Enabled = hostLan.Enabled = joinLan.Enabled = enabled;
+@@ -469,7 +491,8 @@
+                 " --ui.window_height=720 --ui.aspect_ratio=16:9 --gpu.frame_limit=60 --gpu.resolution_scale_x=1" +
+                 " --gpu.resolution_scale_y=1 --gpu.xenos.swap_post_effect=none")
+                 { UseShellExecute = false, WorkingDirectory = cache, RedirectStandardOutput = true };
+-            info.Arguments += " " + Quote("--app.cache_root=" + cache);
++            info.Arguments += " " + Quote("--app.cache_root=" + cache)
++                + " --hid.drivers=xinput,sdl3 --hid.vibration=" + (controllerVibration.Checked ? "true" : "false");
+             if (local)
+             {
+                 info.Arguments = info.Arguments.Replace("--hid.mnk_mode=true", "--hid.mnk_mode=false");

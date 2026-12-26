@@ -1,0 +1,16 @@
+<resources>
+    <string name="migration_title">迁移战役和观看记录</string>
+    <string name="migration_export">导出战役和观看记录</string>
+    <string name="migration_import">导入战役和观看记录</string>
+    <string name="migration_confirm">请选择同一版本的备份。已有存档会保留。只导入战役进度和观看记录。</string>
+    <string name="migration_busy">请退出游戏并等待当前操作结束。</string>
+    <string name="migration_pending">迁移尚未完成。请检查剩余空间并重新打开启动器。</string>
+    <string name="migration_invalid">存档、观看记录或压缩包校验失败，请检查备份。</string>
+    <string name="migration_wrong">此备份属于另一版本，请选择同版本的备份。</string>
+    <string name="migration_conflict">本版已有不同的存档或观看记录，原数据已保留。</string>
+    <string name="migration_failed">迁移失败，请检查文件和剩余空间。</string>
+    <string name="migration_exported">战役和观看记录已导出。</string>
+    <string name="migration_imported">战役和观看记录已导入。</string>
+    <string name="migration_duplicate">这份存档已存在。</string>
+    <string name="migration_legacy">已导入旧版 Godot 存档。旧 ZIP 中没有观看记录。</string>
+</resources>

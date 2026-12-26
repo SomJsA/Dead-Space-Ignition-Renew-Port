@@ -1,0 +1,16 @@
+<resources>
+    <string name="migration_title">Transfer campaign and history</string>
+    <string name="migration_export">Export campaign and history</string>
+    <string name="migration_import">Import campaign and history</string>
+    <string name="migration_confirm">Use a backup from the same edition. Existing saves are kept. This imports only campaign progress and viewing records.</string>
+    <string name="migration_busy">Close the game and wait for the current operation to finish.</string>
+    <string name="migration_pending">A transfer is incomplete. Check available space and reopen the launcher.</string>
+    <string name="migration_invalid">Invalid save, history or archive. Check your backup.</string>
+    <string name="migration_wrong">This backup belongs to another edition. Select a matching backup.</string>
+    <string name="migration_conflict">This edition already has a different save or history. Your data has been kept.</string>
+    <string name="migration_failed">Could not complete the transfer. Check the file and storage space.</string>
+    <string name="migration_exported">Campaign and viewing records exported.</string>
+    <string name="migration_imported">Campaign and viewing records imported.</string>
+    <string name="migration_duplicate">This save is already present.</string>
+    <string name="migration_legacy">Legacy Godot save imported. The old ZIP has no viewing records.</string>
+</resources>

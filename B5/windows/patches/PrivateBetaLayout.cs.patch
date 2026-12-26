@@ -1,0 +1,22 @@
+--- a/windows/Xbox/PrivateBetaLayout.cs
++++ b/windows/Xbox/PrivateBetaLayout.cs
+@@ -153,6 +153,8 @@
+             combo.ForeColor = TextLight;
+         }
+         settings.Controls.Add(interfaceLabel, 0, 0); settings.Controls.Add(interfaceLanguage, 1, 0);
++        controllerVibration.ForeColor = TextLight;
++        settings.Controls.Add(controllerVibration, 2, 0);
+         settings.Controls.Add(guide, 3, 0);
+         body.Controls.Add(settings, 0, 6);
+         captions.Anchor = AnchorStyles.Left;
+@@ -287,7 +289,9 @@
+         netHeading.Text = Chinese ? "局域网  /  硬件破解 1" : "LAN  /  Hardware Crack 1";
+         stories.Text = Chinese ? "剧情树" : "Story tree";
+         serverHeading.Text = Chinese ? "公网服务（可选）" : "Online services (optional)";
+-        detailsTip.SetToolTip(assistant, Chinese ? "游戏中按 F7 展开或收起助手。" : "Press F7 in the game to show or hide the assistant.");
++        controllerVibration.Text = Chinese ? "手柄振动" : "Controller rumble";
++        detailsTip.SetToolTip(assistant, Chinese ? "按 F7 或同时按下两根摇杆展开或收起助手。"
++            : "Press F7 or click both sticks to show or hide the assistant.");
+         interfaceLanguage.AccessibleName = Chinese ? "界面语言" : "Interface language";
+         captionLanguage.AccessibleName = Chinese ? "剧情字幕语言" : "Story subtitle language";
+         importSave.Text = Chinese ? "导入存档" : "Import save";

@@ -1,0 +1,42 @@
+--- a/windows/room_trace_session.cpp
++++ b/windows/room_trace_session.cpp
+@@ -1,4 +1,5 @@
+ #include "room_trace_session.h"
++#include "XboxHistory.h"
+ #include "hosted_input.h"
+ 
+ #include <rex/app/app.h>
+@@ -150,7 +151,7 @@
+ 
+ bool TakeCampaignPuzzleSkip(const rex::kernel::GuestMemory& memory, Address scene) {
+   if ((!std::getenv("HLEIG_CAMPAIGN_ASSISTANT") && !campaign_ending_requested &&
+-       !std::getenv("HLEIG_CHECKPOINT_EVENT")) ||
++       !std::getenv("HLEIG_CHECKPOINT_EVENT") && !xbox_history::Enabled()) ||
+       ActiveCampaignScene(memory) != scene || !IsSinglePlayerCampaign()) return false;
+   const auto now = SkipClock::now();
+   std::lock_guard lock(campaign_skip_mutex);
+@@ -158,7 +159,10 @@
+       now - live_puzzle.observed < std::chrono::milliseconds(80)) return false;
+   const auto course = ReadCampaignGameplayPath(memory);
+   const bool eligible = course && IsCampaignCourse(*course);
+-  if (eligible) story_b4::BoardReady(*course);
++  if (eligible) {
++    story_b4::BoardReady(*course);
++    if (xbox_history::Enabled()) xbox_history::Live().Board(*course);
++  }
+   bool matched = false;
+   if (campaign_skip_pending) {
+     const char* discard_reason = nullptr;
+@@ -1051,6 +1055,12 @@
+     }
+     else if (!ctx.r3.u32) {
+       if (auto* memory = REX_GUEST_MEMORY()) {
++        if (xbox_history::Enabled()) {
++          const auto prompt = xbox_history::AtChoice(
++              [&](unsigned addr){ return ReadWord(*memory, addr); },
++              [&](unsigned addr){ return memory->ReadString(addr, 128); });
++          xbox_history::Live().Choice(prompt);
++        }
+         bool notify = false;
+         const auto state = story_b4::Request().Poll(*memory, notify);
+         if (state && memory->CopyTo(ctx.r4.u32, std::as_bytes(std::span(*state)))) {

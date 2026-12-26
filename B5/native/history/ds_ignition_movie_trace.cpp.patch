@@ -1,0 +1,42 @@
+--- a/windows/ds_ignition_movie_trace.cpp
++++ b/windows/ds_ignition_movie_trace.cpp
+@@ -38,6 +38,7 @@
+ #include <sys/system_properties.h>
+ #endif
+ 
++#include "XboxHistory.h"
+ namespace ds_ignition::room::story_b4 {
+ bool RetireMovie(std::string_view, bool);
+ }
+@@ -1399,6 +1400,7 @@
+   const bool local_room = room_origin && std::getenv("HLEIG_ROOM_MODE") &&
+                           std::string_view(room_origin).starts_with("http://127.0.0.1:");
+   const auto filename = MovieBaseName(name);
++  if (xbox_history::Enabled()) xbox_history::Live().Start(filename, false);
+   const bool boot_movie = splash ||
+       (flags == 0 && (filename == "Blood.bik" || filename == "blood.bik"));
+   const bool finish_boot_movie = ((direct_jump || local_room) && boot_movie) ||
+@@ -1459,6 +1461,8 @@
+   }
+ #if REX_PLATFORM_WIN32 || REX_PLATFORM_ANDROID || defined(HLEIG_PORTABLE_HOSTED_TITLE)
+   if (result) {
++    if (!finish_boot_movie && !MovieFastForwardEnabled() && xbox_history::Enabled())
++      xbox_history::Live().Start(filename, true);
+     StartPcSubtitleClock(name);
+   }
+ #endif
+@@ -1521,6 +1525,14 @@
+   const u32 handle = ctx.r3.u32;
+ #if REX_PLATFORM_WIN32 || REX_PLATFORM_ANDROID || defined(HLEIG_PORTABLE_HOSTED_TITLE)
+   UpdatePcSubtitleClock(base, handle);
++  if (xbox_history::Enabled() && !host_movie_active.load() && handle &&
++      handle <= UINT32_MAX - 12 && !MovieFastForwardEnabled()) {
++    u32 object=0, active=0, count=0, frame=0;
++    if (TryReadGuestU32(base, kMovieObjectSlot, object) && object == handle &&
++        TryReadGuestU8(base, kMovieActiveFlag, active) && active==1 &&
++        TryReadGuestU32(base, handle+8, count) && TryReadGuestU32(base, handle+12, frame))
++      xbox_history::Live().Frame(handle, count, frame);
++  }
+ #endif
+   if (host_movie_active.load()) {
+     int state = finish_story_boot_movie.exchange(false) ? 2 : HostMoviePollState();

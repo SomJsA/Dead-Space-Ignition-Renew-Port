@@ -1,0 +1,83 @@
+--- a/windows/Xbox/Start-Campaign-Navigation.ps1
++++ b/windows/Xbox/Start-Campaign-Navigation.ps1
+@@ -488,7 +488,7 @@
+     $treeButton.BackColor = [Drawing.Color]::FromArgb(37, 83, 87)
+     $treeButton.ForeColor = [Drawing.Color]::FromArgb(202, 253, 244)
+     $treeButton.FlatAppearance.MouseOverBackColor = [Drawing.Color]::FromArgb(50, 104, 110)
+-    $state = @{ Mode = 0; Game = [IntPtr]::Zero; Story = $null; Canvas = $null; KeyDown = $false;
++    $state = @{ Mode = 0; Game = [IntPtr]::Zero; Story = $null; Canvas = $null; KeyDown = $false; PadDown = $false;
+         Selection = @{ Value = $null }; Confirm = $null;
+         Context = [Windows.Forms.ApplicationContext]::new(); Jump = $null; Status = $null;
+         CloseDeadline = [DateTime]::MinValue; LastClose = [DateTime]::MinValue;
+@@ -689,7 +689,17 @@
+             }
+         }
+         $pressed = [HleigAssistantPanel]::TakeToggle($state.Game)
+-        if ($pressed -and !$state.KeyDown) { & $toggleAssistant }
++        $padPressed = $false
++        if ($Client -eq 'Godot' -and $Session.ControlDirectory) {
++            $padRequest = Join-Path $Session.ControlDirectory 'assistant-pad.request'
++            if ([IO.File]::Exists($padRequest)) {
++                try { [IO.File]::Delete($padRequest); $padPressed = $true } catch [IO.IOException] { }
++            }
++        } elseif ($Client -eq 'Xbox') {
++            $padPressed = [HleigAssistantPanel]::AssistantChordHeld($state.Game)
++        }
++        if (($pressed -and !$state.KeyDown) -or ($padPressed -and !$state.PadDown)) { & $toggleAssistant }
++        $state.PadDown = $padPressed
+         $state.KeyDown = $pressed
+     })
+     try {
+@@ -979,6 +989,10 @@
+     try {
+         $env:HLEIG_CAMPAIGN_PLAY_ENDING = if ($Node -eq '42') { '1' } else { $null }
+         $env:HLEIG_CAMPAIGN_ASSISTANT = $null
++        if ($env:HLEIG_CONTROLLER_VIBRATION -notin @('0','1')) {
++            $settingsRoot = [FrancoData]::EditionDirectory(($Client -eq 'Godot'))
++            $env:HLEIG_CONTROLLER_VIBRATION = if ([IO.File]::Exists((Join-Path $settingsRoot 'controller-vibration.off'))) { '0' } else { '1' }
++        }
+         if (!$Node) { $env:HLEIG_XBOX_HISTORY = Join-Path $profile '.hleig-story-history' }
+         $env:HLEIG_CHECKPOINT_EVENT = $null
+         $env:HLEIG_CHECKPOINT_PRELUDE = $null
+@@ -997,6 +1011,10 @@
+         $env:HLEIG_WINDOWS_STORY_CONTROL = $control
+         $userRoot = if ($control) { Join-Path $control 'profile' } else { $profile }
+         $gameCommand = Get-GameCommand $userRoot $cache $Target $Transition
++        if ($Client -eq 'Xbox') {
++            $vibration = if ($env:HLEIG_CONTROLLER_VIBRATION -eq '0') { 'false' } else { 'true' }
++            $gameCommand.Arguments += @('--hid.drivers=xinput,sdl3', "--hid.vibration=$vibration")
++        }
+         if ($EnableAssistant) {
+             $prefix = "Local\HLEIG-$([guid]::NewGuid().ToString('N'))"
+             $ready = [Threading.EventWaitHandle]::new($false, 'ManualReset', "$prefix-ready")
+@@ -1415,6 +1433,30 @@
+         bool attached = caller != target && AttachThreadInput(caller, target, true);
+         try { SetFocus(game); }
+         finally { if (attached) AttachThreadInput(caller, target, false); }
++    }
++
++    [StructLayout(LayoutKind.Sequential)]
++    private struct PadState {
++        public uint Packet;
++        public ushort Buttons;
++        public byte LeftTrigger, RightTrigger;
++        public short LX, LY, RX, RY;
++    }
++
++    [DllImport("xinput1_4.dll", EntryPoint = "XInputGetState")]
++    private static extern uint ReadPad(uint index, out PadState state);
++    public static bool ControllerChord(ushort buttons) {
++        return (buttons & 0x0060) == 0x0060;
++    }
++
++    public static bool AssistantChordHeld(IntPtr game) {
++        if (game == IntPtr.Zero || GetForegroundWindow() != game) return false;
++        try {
++            PadState state;
++            return ReadPad(0, out state) == 0 && ControllerChord(state.Buttons);
++        }
++        catch (DllNotFoundException) { return false; }
++        catch (EntryPointNotFoundException) { return false; }
+     }
+ 
+     public static bool IsToggleHeld(IntPtr game) {

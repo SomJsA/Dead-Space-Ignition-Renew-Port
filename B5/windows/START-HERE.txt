@@ -1,0 +1,57 @@
+﻿Dead Space Ignition Port · Windows x64 · B4
+邀请测试　/　Private playtest
+
+中文
+
+完整解压到新目录，运行 HLEIG-Online.exe。启动器里的快速指南可离线查看。
+首次运行可导入自己的 Franco.marker。已解压过则选择含 Franco.marker 的数据目录。
+两个 Windows 版本可共用同一份数据。复制游戏程序时请保留同目录的所有文件。
+
+单机
+手柄振动默认开启，可在启动器单独关闭。
+从“开始战役”建档。打开“启用助手”后，按 F7 或同时按下两根摇杆展开和收起助手。剧情树可按章节浏览，
+拖动画布、用滚轮缩放，选卡片后需确认。跳转会建立独立检查点。
+两版各自记录观看进度。先看完影片、见到选项或进入小游戏，再跳转。Xbox 版跳转会重启游戏进程。
+若等待画面结束后仍在原版菜单，请用手柄继续。遇到存档异常先退出并备份，不要覆盖旧档。
+
+局域网
+两人选择能直接互通的局域网或虚拟局域网网卡。房主选“创建局域网房间”，
+默认 TCP 27878。私下分享整段邀请。另一端选“加入局域网房间”，粘贴地址、端口及房间码。
+房主接受申请，双方准备后由房主开始硬件破解第 1 关。
+搜不到房间可以用完整邀请直连。如果 Windows 入站受限，请尝试交换房主。
+房间只供受信任的同网玩家。不要把房间端口映射到公网。局域网不需要账号。
+公网默认关闭。选择“账号与排行榜”并填写服主提供的 HTTPS 地址（含 /hleig）。
+在账号中心生成一次性配对码，回启动器选择“玩家账号”并连接。详见 ACCOUNT.md。
+
+备份与回退
+用“打开存档目录”备份本版资料。B4 默认目录为“文档\HLEIG\PrivateTest\Godot”
+或“文档\HLEIG\PrivateTest\Xbox”。建议保留旧程序和存档，回退时直接打开旧程序。
+反馈时请提供前端、B4、关卡、操作与截图。请隐藏邀请码、凭据及个人目录名。
+
+English
+
+Extract the entire archive to a new folder. Run HLEIG-Online.exe. Quick guide works offline.
+Import your own Franco.marker or locate its already extracted folder. Both Windows editions
+can share the game data. Keep the program files together.
+
+Campaign
+Controller rumble is on by default. Disable it in the launcher.
+Choose Play campaign to create a save. Enable the assistant, then press F7 or click both sticks to toggle it.
+The story tree supports chapter selection, dragging and wheel zoom. Confirm a card to start
+a separate checkpoint. Each edition tracks its own history. Watch the film, reach the choice
+or enter the minigame to unlock it. Xbox restarts the game process for a jump. If the loading screen
+clears at a game menu, continue manually with the controller. Back up before changing saves.
+
+LAN
+Select adapters that can reach each other on your LAN or virtual LAN. Choose Host LAN room
+and a free port (TCP 27878 by default). Share the full invitation privately. The guest chooses
+Join LAN room and pastes the address, port and code. The host accepts the request. Both players
+ready up, then the host starts Hardware Crack 1. Try a direct invitation if discovery fails.
+Switch hosts if inbound connections to Windows are unavailable. Play only with trusted peers.
+Keep the room port off the public Internet. LAN needs no account. Online access is off by default. Choose Account and leaderboards. See ACCOUNT.md.
+
+Backup and rollback
+Use Open save folder to back up this edition. B4 stores data in Documents\HLEIG\PrivateTest\Godot
+or Documents\HLEIG\PrivateTest\Xbox. Keep the older program and saves to roll back.
+When reporting a problem, include edition, B4, level, steps and a screenshot. Hide your invitation,
+credentials and personal folder names.
