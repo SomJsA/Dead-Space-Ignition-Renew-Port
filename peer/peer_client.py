@@ -43,7 +43,10 @@ class Coordinator:
     def __init__(self, ticket):
         origin = urlsplit(ticket["origin"])
         if (origin.scheme != "https" and (origin.scheme != "http" or origin.hostname != "127.0.0.1") or
-                origin.username or origin.password or origin.path not in {"", "/"} or
+                origin.username is not None or origin.password is not None or
+                origin.path not in {"", "/", "/hleig", "/hleig/"} or
+                any(char in ticket["origin"] for char in "?#\\\\") or
+                origin.port == 0 or
                 origin.query or origin.fragment or not origin.hostname):
             raise ValueError("Peer signaling requires HTTPS or IPv4 loopback")
         self.ticket = ticket

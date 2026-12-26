@@ -1,0 +1,24 @@
+// Inject only into the isolated host-side rendering project.
+allprojects { p ->
+    if (p.name == p.findProperty('uiModule')) {
+        p.pluginManager.withPlugin("com.android.application") {
+            def base = p.file(p.findProperty('uiRoot'))
+            p.android.testOptions.unitTests.includeAndroidResources = true
+            p.android.sourceSets.test.java.srcDir(new File(base,'tests'))
+            p.dependencies.add('testImplementation', 'org.robolectric:robolectric:4.14.1')
+            p.tasks.withType(Test).configureEach {
+                maxHeapSize = '2600m'
+                systemProperty 'robolectric.dependency.repo.url',p.file(p.findProperty('uiMaven')).toURI().toString()
+                systemProperty 'ui.out',new File(base,p.findProperty("uiRun") ?: 'screens').absolutePath
+                systemProperty 'maven.repo.local',p.findProperty('uiMaven') ? p.file(p.findProperty('uiMaven')).absolutePath : new File(base,'m2').absolutePath
+                systemProperty 'java.awt.headless','true'
+                testLogging { events 'passed','failed','skipped'; exceptionFormat 'full'; showStandardStreams true }
+            }
+            p.tasks.register('uiDeps') {
+                doLast {
+                    println("Resolved UI fixtures: "+p.configurations.releaseUnitTestRuntimeClasspath.files.size())
+                }
+            }
+        }
+    }
+}

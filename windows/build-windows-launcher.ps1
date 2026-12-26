@@ -1,4 +1,4 @@
-param(
+﻿param(
     [Parameter(Mandatory = $true)] [string] $Output,
     [switch] $Online
 )
@@ -10,8 +10,9 @@ $target = [IO.Path]::GetFullPath($Output)
 $options = @('/nologo', '/target:winexe', '/optimize+', '/codepage:65001',
     '/reference:System.Windows.Forms.dll', '/reference:System.Drawing.dll',
     '/reference:System.Web.Extensions.dll', '/reference:System.Security.dll', "/out:$target")
-if ($Online) { $options += '/define:HLEIG_REMOTE_LEADERBOARD' }
-$sources = @('PreviewLauncher.cs', 'FrancoData.cs', 'LeaderboardLauncher.cs', 'RoomLobbyClient.cs', 'RoomPeerProcess.cs',
+$options += '/define:HLEIG_REMOTE_LEADERBOARD'
+$options += "/win32icon:$PSScriptRoot/port-app-icon.ico"
+$sources = @('PrivateBetaLayout.cs', 'PreviewLauncher.cs', 'FrancoData.cs', 'LeaderboardLauncher.cs', 'RoomLobbyClient.cs', 'RoomPeerProcess.cs',
     'RoomLobby.cs', 'LanRoomOptions.cs', 'LanDiscovery.cs') |
     ForEach-Object { Join-Path $PSScriptRoot $_ }
 & $compiler @options @sources

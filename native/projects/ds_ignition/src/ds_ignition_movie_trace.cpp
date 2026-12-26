@@ -38,6 +38,9 @@
 #include <sys/system_properties.h>
 #endif
 
+namespace ds_ignition::room::story_b4 {
+bool RetireMovie(std::string_view, bool);
+}
 namespace {
 
 using Clock = std::chrono::steady_clock;
@@ -1398,7 +1401,8 @@ REX_HOOK_RAW(sub_824AE9B8) {
   const auto filename = MovieBaseName(name);
   const bool boot_movie = splash ||
       (flags == 0 && (filename == "Blood.bik" || filename == "blood.bik"));
-  const bool finish_boot_movie = (direct_jump || local_room) && boot_movie;
+  const bool finish_boot_movie = ((direct_jump || local_room) && boot_movie) ||
+      ds_ignition::room::story_b4::RetireMovie(filename, boot_movie);
   const auto scope = ScopedMovieScriptRoute(name, static_cast<u32>(ctx.lr), current_script_machine,
                                            pending_3c_manual_vm, pending_act13_manual_vm);
   pending_3c_manual_vm = 0;

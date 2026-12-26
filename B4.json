@@ -1,0 +1,42 @@
+{
+  "edition": "Xbox",
+  "build": 4,
+  "scope": "Source changes and program inventories",
+  "packages": {
+    "Windows": {
+      "file": "HLEIG-Xbox-Windows-x64-B4.zip",
+      "bytes": 60770504,
+      "sha256": "04c94d04a1c67dc8fe09f044aef275fcdc8c63bddaf4b0bf38ae909dcb2f66c0",
+      "entries": 235
+    },
+    "Android": {
+      "file": "HLEIG-Xbox-Android-arm64-B4.apk",
+      "bytes": 26682929,
+      "sha256": "bdad099fab6d21511b9ce8147f393c69e66d8c0c6198ebdfdd6f828619d2936c",
+      "entries": 68
+    }
+  },
+  "native": {
+    "roomFrameLink": "32aaf572d4c3c7f59697b8797fba25f8e6d64a251b7dad4ac64aa59b612756e0",
+    "originalUnits": {
+      "room_trace_session.cpp": "ddd7a72719b6f60873c9bdd3b5a652eabf5ff94f5c664a162fe631e52fa05915",
+      "ds_ignition_movie_trace.cpp": "95a73c81fe79551d901f7453de24b4dd752fb8b6645b07b62d552b2a7ed58738"
+    },
+    "originalTextureCache": "3c51175ba930e8891e5755abbc66891a9cf69e8abd99002f7b1a6fb5af62e5fa"
+  },
+  "android": {
+    "applicationId": "org.somjs.hleig.xbox360.beta",
+    "versionName": "0.4.0-beta.4",
+    "versionCode": 66,
+    "module": "app",
+    "gradleProperties": [
+      "-Pandroid.useAndroidX=true",
+      "-PhleigVersionCode=66",
+      "-PhleigRemoteLeaderboard",
+      "-PhleigNativeDir=<hleigNativeDir>"
+    ],
+    "saveProcess": "org.somjs.hleig.xbox360.beta:campaign",
+    "librexxamSha256": "824d25f1bf7abb62d53f42267850e148a1c97b7122bd9fba96ac09764ee88333",
+    "signerCertificateSha256": "f1661a94dbb2298ba8bacd5a87494b332ec5fca849a62f5b38db6a8c8b8f7109"
+  }
+}

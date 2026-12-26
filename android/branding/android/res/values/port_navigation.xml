@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="port_signature" translatable="false">\@SomJs</string>
+    <string name="port_destination">"Checkpoint %1$s"</string>
+    <string name="port_assistant_enabled">"Enable Assistant"</string>
+    <string name="port_assistant_title">"Campaign Assistant"</string>
+    <string name="port_skip_hold">"Hold to Skip Minigame"</string>
+    <string name="port_open_tree">"Open Story Tree"</string>
+    <string name="port_timed_out">"Jump timed out. Open the Story Tree to try again."</string>
+    <string name="port_skip_hint">"Hold to skip the current minigame."</string>
+    <string name="port_open_assistant">"Open Assistant"</string>
+    <string name="port_hide_assistant">"Hide Assistant"</string>
+    <string name="port_loading">"Loading Story"</string>
+    <string name="port_closing">"The game is still closing. Reopen the Story Tree in a moment."</string>
+    <string name="port_jump_prepare">"Preparing checkpoint"</string>
+    <string name="port_jump_switch">"Switching game session"</string>
+    <string name="port_jump_open">"Opening checkpoint"</string>
+    <string name="port_jump_wait">"Waiting for the first frame"</string>
+    <string name="port_jump_ready">"Checkpoint ready"</string>
+    <string name="port_jump_timeout">"%1$s  ·  Timeout in %2$ds"</string>
+    <string name="port_jump_to">"Jump to %1$s?"</string>
+    <string name="port_chapter_short">"Ch. %1$d"</string>
+    <string name="port_route">"Route %1$s"</string>
+    <string name="port_tree_error">"Could not open the Story Tree."</string>
+    <string name="port_overview">"Overview"</string>
+    <string name="port_chapter_one">"Chapter 1"</string>
+    <string name="port_chapter_two">"Chapter 2"</string>
+    <string name="port_chapter_three">"Chapter 3"</string>
+    <string name="port_chapter_four">"Chapter 4"</string>
+    <string name="port_zoom_out">"Zoom Out"</string>
+    <string name="port_zoom_in">"Zoom In"</string>
+    <string name="port_close">"Close"</string>
+    <string name="port_cancel">"Cancel"</string>
+    <string name="port_confirm_jump">"Confirm Jump"</string>
+    <string name="port_tree_canvas">"Story canvas"</string>
+    <string name="port_tree_hint">"Story Tree     /     Pick a chapter or route  ·  Pinch to zoom"</string>
+    <string name="port_detail_hint">"Drag to explore  ·  Tap a card to preview the destination"</string>
+    <string name="port_choose_route">"Choose a route"</string>
+    <string name="port_minigame">"Minigame"</string>
+    <string name="port_trace">"Trace Route"</string>
+    <string name="port_virus">"System Override"</string>
+    <string name="port_hardware">"Hardware Crack"</string>
+    <string name="port_film">"Cutscene"</string>
+    <string name="port_choice">"Story choice"</string>
+    <string name="port_checkpoint">"Checkpoint"</string>
+    <string name="port_seen_required">"Play this part in the campaign to unlock it."</string>
+    <string name="port_story_locked">"Locked"</string>
+    <string name="port_jump_failed">"Could not open the checkpoint. Open the Story Tree to try again."</string>
+</resources>

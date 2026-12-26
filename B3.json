@@ -1,9 +1,0 @@
-{
-  "edition": "Xbox",
-  "inherits": "HLEIG-Xbox-Windows-x64-LAN-Test-Build-2.zip",
-  "program_base_sha256": "783868a805180e827da791b45cffd0a86d13b5b45fefdf8872c912ca35696ecd",
-  "source_base_sha256": "f6e6a74f840e014ccbe04a9c392200daf2615d6ff73fbd6e1b9ec2be0b2ad938",
-  "launcher_sha256": "58ff36b2cf8a9742045804f4cf8f348be9150b352e9539648ff62e5712759d26",
-  "files": 231,
-  "program_sha256": "593538b55b21f6106420963a3746c720658b28d7b450a44f151477e431cb9cc4"
-}

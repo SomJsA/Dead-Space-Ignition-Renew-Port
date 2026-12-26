@@ -1,0 +1,47 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+    repositories {
+        mavenCentral()
+        google()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.7.3'
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+}
+
+allprojects {
+    repositories {
+        mavenCentral()
+        google()
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
+
+def campaignNavigation = tasks.register('stageCampaignNavigation', Sync) {
+    into layout.buildDirectory.dir('campaign-navigation-assets/campaign-navigation')
+    from '../scripts/campaign-tree.json'
+    from '../scripts/campaign-canvas.json'
+    from '../scripts/story-seed'
+    def previews = providers.gradleProperty('hleigCampaignPreviews')
+    if (previews.isPresent()) {
+        from(previews.get()) { into 'previews'; include '*.jpg' }
+    }
+    def icons = providers.gradleProperty('hleigCampaignIcons')
+    if (icons.isPresent()) {
+        from(icons.get()) { into 'icons'; include 'chase.png', 'virus.png', 'hardware.png' }
+    }
+}
+
+subprojects {
+    plugins.withId('com.android.application') {
+        android.sourceSets.main.assets.srcDir(rootProject.layout.buildDirectory.dir('campaign-navigation-assets'))
+        tasks.named('preBuild').configure { dependsOn campaignNavigation }
+    }
+}

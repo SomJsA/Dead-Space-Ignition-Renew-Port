@@ -1,0 +1,1000 @@
+{
+  "width": 7068,
+  "height": 1460,
+  "chapters": [
+    {
+      "id": "1",
+      "x": 38,
+      "y": 647,
+      "w": 2110,
+      "h": 210,
+      "nodes": [
+        {
+          "id": "11",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic1_1",
+              "number": 1
+            },
+            {
+              "kind": "chase",
+              "label": "Hack_1_1",
+              "number": 1
+            }
+          ],
+          "next": [
+            "12"
+          ],
+          "w": 326,
+          "x": 50,
+          "y": 694,
+          "h": 150
+        },
+        {
+          "id": "12",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic1_2",
+              "number": 2
+            },
+            {
+              "kind": "virus",
+              "label": "Hack_1_2",
+              "number": 2
+            }
+          ],
+          "next": [
+            "13"
+          ],
+          "w": 326,
+          "x": 402,
+          "y": 694,
+          "h": 150
+        },
+        {
+          "id": "13",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic1_3",
+              "number": 3
+            },
+            {
+              "kind": "hardware",
+              "label": "Hack_1_3",
+              "number": 3
+            }
+          ],
+          "next": [
+            "14a"
+          ],
+          "w": 326,
+          "x": 754,
+          "y": 694,
+          "h": 150
+        },
+        {
+          "id": "14a",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic1_4",
+              "number": 4
+            },
+            {
+              "kind": "hardware",
+              "label": "Hack_1_5",
+              "number": 4
+            }
+          ],
+          "next": [
+            "14b"
+          ],
+          "w": 326,
+          "x": 1106,
+          "y": 694,
+          "h": 150
+        },
+        {
+          "id": "14b",
+          "cards": [
+            {
+              "kind": "chase",
+              "label": "Hack_1_4",
+              "number": 5
+            }
+          ],
+          "next": [
+            "15"
+          ],
+          "w": 168,
+          "x": 1458,
+          "y": 694,
+          "h": 150
+        },
+        {
+          "id": "15",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic1_5",
+              "number": 5
+            },
+            {
+              "kind": "choice",
+              "label": "choice-15",
+              "number": 0
+            },
+            {
+              "kind": "film",
+              "label": "Comic1_6b",
+              "number": 6
+            }
+          ],
+          "next": [
+            "2A1",
+            "2B1"
+          ],
+          "w": 484,
+          "x": 1652,
+          "y": 694,
+          "h": 150
+        }
+      ],
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "w": 1244,
+        "h": 417,
+        "nodes": [
+          {
+            "id": "11",
+            "x": 30,
+            "y": 63,
+            "w": 326,
+            "h": 150
+          },
+          {
+            "id": "12",
+            "x": 380,
+            "y": 63,
+            "w": 326,
+            "h": 150
+          },
+          {
+            "id": "13",
+            "x": 730,
+            "y": 63,
+            "w": 326,
+            "h": 150
+          },
+          {
+            "id": "14a",
+            "x": 30,
+            "y": 241,
+            "w": 326,
+            "h": 150
+          },
+          {
+            "id": "14b",
+            "x": 380,
+            "y": 241,
+            "w": 168,
+            "h": 150
+          },
+          {
+            "id": "15",
+            "x": 730,
+            "y": 241,
+            "w": 484,
+            "h": 150
+          }
+        ]
+      }
+    },
+    {
+      "id": "2A",
+      "x": 2240,
+      "y": 277,
+      "w": 1916,
+      "h": 210,
+      "nodes": [
+        {
+          "id": "2A1",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic2A_1",
+              "number": 7
+            },
+            {
+              "kind": "hardware",
+              "label": "Hack_2A_1",
+              "number": 6
+            }
+          ],
+          "next": [
+            "2A2"
+          ],
+          "w": 326,
+          "x": 2252,
+          "y": 324,
+          "h": 150
+        },
+        {
+          "id": "2A2",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic2A_2",
+              "number": 8
+            },
+            {
+              "kind": "chase",
+              "label": "Hack_2A_2",
+              "number": 7
+            }
+          ],
+          "next": [
+            "2A3"
+          ],
+          "w": 326,
+          "x": 2604,
+          "y": 324,
+          "h": 150
+        },
+        {
+          "id": "2A3",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic2A_3",
+              "number": 9
+            },
+            {
+              "kind": "virus",
+              "label": "Hack_2A_3",
+              "number": 8
+            }
+          ],
+          "next": [
+            "2A4"
+          ],
+          "w": 326,
+          "x": 2956,
+          "y": 324,
+          "h": 150
+        },
+        {
+          "id": "2A4",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic2A_4",
+              "number": 10
+            },
+            {
+              "kind": "hardware",
+              "label": "Hack_2A_4",
+              "number": 9
+            }
+          ],
+          "next": [
+            "2A5"
+          ],
+          "w": 326,
+          "x": 3308,
+          "y": 324,
+          "h": 150
+        },
+        {
+          "id": "2A5",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic2A_5",
+              "number": 11
+            },
+            {
+              "kind": "choice",
+              "label": "choice-2a5",
+              "number": 0
+            },
+            {
+              "kind": "film",
+              "label": "Comic2A_5b",
+              "number": 12
+            }
+          ],
+          "next": [
+            "3A1",
+            "3B1"
+          ],
+          "w": 484,
+          "x": 3660,
+          "y": 324,
+          "h": 150
+        }
+      ]
+    },
+    {
+      "id": "2B",
+      "x": 2240,
+      "y": 1017,
+      "w": 1758,
+      "h": 210,
+      "nodes": [
+        {
+          "id": "2B1",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic2B_1",
+              "number": 13
+            },
+            {
+              "kind": "virus",
+              "label": "Hack_2B_1",
+              "number": 10
+            }
+          ],
+          "next": [
+            "2B2"
+          ],
+          "w": 326,
+          "x": 2252,
+          "y": 1064,
+          "h": 150
+        },
+        {
+          "id": "2B2",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic2B_2",
+              "number": 14
+            },
+            {
+              "kind": "hardware",
+              "label": "Hack_2B_2",
+              "number": 11
+            }
+          ],
+          "next": [
+            "2B3A"
+          ],
+          "w": 326,
+          "x": 2604,
+          "y": 1064,
+          "h": 150
+        },
+        {
+          "id": "2B3A",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic2B_3",
+              "number": 15
+            },
+            {
+              "kind": "chase",
+              "label": "Hack_2B_3A",
+              "number": 12
+            }
+          ],
+          "next": [
+            "2B3B"
+          ],
+          "w": 326,
+          "x": 2956,
+          "y": 1064,
+          "h": 150
+        },
+        {
+          "id": "2B3B",
+          "cards": [
+            {
+              "kind": "virus",
+              "label": "Hack_2B_3B",
+              "number": 13
+            }
+          ],
+          "next": [
+            "2B4"
+          ],
+          "w": 168,
+          "x": 3308,
+          "y": 1064,
+          "h": 150
+        },
+        {
+          "id": "2B4",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic2B_4",
+              "number": 16
+            },
+            {
+              "kind": "choice",
+              "label": "choice-2b4",
+              "number": 0
+            },
+            {
+              "kind": "film",
+              "label": "Comic2B_4b",
+              "number": 17
+            }
+          ],
+          "next": [
+            "3C1",
+            "3D1"
+          ],
+          "w": 484,
+          "x": 3502,
+          "y": 1064,
+          "h": 150
+        }
+      ]
+    },
+    {
+      "id": "3A",
+      "x": 4248,
+      "y": 92,
+      "w": 1284,
+      "h": 210,
+      "nodes": [
+        {
+          "id": "3A1",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic3A_2",
+              "number": 18
+            },
+            {
+              "kind": "hardware",
+              "label": "Hack_3A_3A",
+              "number": 14
+            }
+          ],
+          "next": [
+            "3A3B"
+          ],
+          "w": 326,
+          "x": 4260,
+          "y": 139,
+          "h": 150
+        },
+        {
+          "id": "3A3B",
+          "cards": [
+            {
+              "kind": "chase",
+              "label": "Hack_3A_3B",
+              "number": 15
+            }
+          ],
+          "next": [
+            "3A3c"
+          ],
+          "w": 168,
+          "x": 4612,
+          "y": 139,
+          "h": 150
+        },
+        {
+          "id": "3A3c",
+          "cards": [
+            {
+              "kind": "virus",
+              "label": "Hack_3A_3C",
+              "number": 16
+            }
+          ],
+          "next": [
+            "3A2"
+          ],
+          "w": 168,
+          "x": 4806,
+          "y": 139,
+          "h": 150
+        },
+        {
+          "id": "3A2",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic3A_4",
+              "number": 19
+            },
+            {
+              "kind": "hardware",
+              "label": "Hack_3A_5",
+              "number": 17
+            }
+          ],
+          "next": [
+            "3A3"
+          ],
+          "w": 326,
+          "x": 5000,
+          "y": 139,
+          "h": 150
+        },
+        {
+          "id": "3A3",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic3A_6",
+              "number": 20
+            }
+          ],
+          "next": [
+            "41"
+          ],
+          "w": 168,
+          "x": 5352,
+          "y": 139,
+          "h": 150
+        }
+      ]
+    },
+    {
+      "id": "3B",
+      "x": 4248,
+      "y": 462,
+      "w": 1564,
+      "h": 210,
+      "nodes": [
+        {
+          "id": "3B1",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic3B_1",
+              "number": 21
+            },
+            {
+              "kind": "chase",
+              "label": "Hack_3B_1",
+              "number": 18
+            }
+          ],
+          "next": [
+            "3B2"
+          ],
+          "w": 326,
+          "x": 4260,
+          "y": 509,
+          "h": 150
+        },
+        {
+          "id": "3B2",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic3B_2",
+              "number": 22
+            },
+            {
+              "kind": "virus",
+              "label": "Hack_3B_2",
+              "number": 19
+            }
+          ],
+          "next": [
+            "3B3"
+          ],
+          "w": 326,
+          "x": 4612,
+          "y": 509,
+          "h": 150
+        },
+        {
+          "id": "3B3",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic3B_3",
+              "number": 23
+            },
+            {
+              "kind": "hardware",
+              "label": "Hack_3B_3",
+              "number": 20
+            }
+          ],
+          "next": [
+            "3B4"
+          ],
+          "w": 326,
+          "x": 4964,
+          "y": 509,
+          "h": 150
+        },
+        {
+          "id": "3B4",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic3B_4",
+              "number": 24
+            },
+            {
+              "kind": "film",
+              "label": "Comic3B_6",
+              "number": 25
+            },
+            {
+              "kind": "chase",
+              "label": "Hack_3B_5",
+              "number": 21
+            }
+          ],
+          "next": [
+            "41"
+          ],
+          "w": 484,
+          "x": 5316,
+          "y": 509,
+          "h": 150
+        }
+      ]
+    },
+    {
+      "id": "3C",
+      "x": 4248,
+      "y": 832,
+      "w": 1564,
+      "h": 210,
+      "nodes": [
+        {
+          "id": "3C1",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic3C_1",
+              "number": 26
+            },
+            {
+              "kind": "hardware",
+              "label": "Hack_3C_1",
+              "number": 22
+            }
+          ],
+          "next": [
+            "3C2"
+          ],
+          "w": 326,
+          "x": 4260,
+          "y": 879,
+          "h": 150
+        },
+        {
+          "id": "3C2",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic3C_2",
+              "number": 27
+            },
+            {
+              "kind": "virus",
+              "label": "Hack_3C_2",
+              "number": 23
+            }
+          ],
+          "next": [
+            "3C3"
+          ],
+          "w": 326,
+          "x": 4612,
+          "y": 879,
+          "h": 150
+        },
+        {
+          "id": "3C3",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic3C_4",
+              "number": 28
+            },
+            {
+              "kind": "chase",
+              "label": "Hack_3C_3",
+              "number": 24
+            }
+          ],
+          "next": [
+            "3C4"
+          ],
+          "w": 326,
+          "x": 4964,
+          "y": 879,
+          "h": 150
+        },
+        {
+          "id": "3C4",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic3C_5",
+              "number": 29
+            },
+            {
+              "kind": "film",
+              "label": "Comic3C_6",
+              "number": 30
+            },
+            {
+              "kind": "virus",
+              "label": "Hack_3C_4",
+              "number": 25
+            }
+          ],
+          "next": [
+            "41"
+          ],
+          "w": 484,
+          "x": 5316,
+          "y": 879,
+          "h": 150
+        }
+      ]
+    },
+    {
+      "id": "3D",
+      "x": 4248,
+      "y": 1202,
+      "w": 1284,
+      "h": 210,
+      "nodes": [
+        {
+          "id": "3D1",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic3D_1",
+              "number": 31
+            },
+            {
+              "kind": "virus",
+              "label": "Hack_3D_1",
+              "number": 26
+            }
+          ],
+          "next": [
+            "3D2"
+          ],
+          "w": 326,
+          "x": 4260,
+          "y": 1249,
+          "h": 150
+        },
+        {
+          "id": "3D2",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic3D_2",
+              "number": 32
+            },
+            {
+              "kind": "hardware",
+              "label": "Hack_3D_4A",
+              "number": 27
+            }
+          ],
+          "next": [
+            "3D4B"
+          ],
+          "w": 326,
+          "x": 4612,
+          "y": 1249,
+          "h": 150
+        },
+        {
+          "id": "3D4B",
+          "cards": [
+            {
+              "kind": "chase",
+              "label": "Hack_3D_4B",
+              "number": 28
+            }
+          ],
+          "next": [
+            "3D4C"
+          ],
+          "w": 168,
+          "x": 4964,
+          "y": 1249,
+          "h": 150
+        },
+        {
+          "id": "3D4C",
+          "cards": [
+            {
+              "kind": "virus",
+              "label": "Hack_3D_4C",
+              "number": 29
+            }
+          ],
+          "next": [
+            "3D3"
+          ],
+          "w": 168,
+          "x": 5158,
+          "y": 1249,
+          "h": 150
+        },
+        {
+          "id": "3D3",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic3D_5",
+              "number": 33
+            }
+          ],
+          "next": [
+            "41"
+          ],
+          "w": 168,
+          "x": 5352,
+          "y": 1249,
+          "h": 150
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "x": 5904,
+      "y": 647,
+      "w": 1126,
+      "h": 210,
+      "nodes": [
+        {
+          "id": "41",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic4_1",
+              "number": 34
+            },
+            {
+              "kind": "chase",
+              "label": "Hack_4_1A",
+              "number": 30
+            }
+          ],
+          "next": [
+            "41B"
+          ],
+          "w": 326,
+          "x": 5916,
+          "y": 694,
+          "h": 150
+        },
+        {
+          "id": "41B",
+          "cards": [
+            {
+              "kind": "virus",
+              "label": "Hack_4_1B",
+              "number": 31
+            }
+          ],
+          "next": [
+            "41C"
+          ],
+          "w": 168,
+          "x": 6268,
+          "y": 694,
+          "h": 150
+        },
+        {
+          "id": "41C",
+          "cards": [
+            {
+              "kind": "hardware",
+              "label": "Hack_4_1C",
+              "number": 32
+            }
+          ],
+          "next": [
+            "41D"
+          ],
+          "w": 168,
+          "x": 6462,
+          "y": 694,
+          "h": 150
+        },
+        {
+          "id": "41D",
+          "cards": [
+            {
+              "kind": "chase",
+              "label": "Hack_4_1D",
+              "number": 33
+            }
+          ],
+          "next": [
+            "42"
+          ],
+          "w": 168,
+          "x": 6656,
+          "y": 694,
+          "h": 150
+        },
+        {
+          "id": "42",
+          "cards": [
+            {
+              "kind": "film",
+              "label": "Comic4_2",
+              "number": 35
+            }
+          ],
+          "next": [],
+          "w": 168,
+          "x": 6850,
+          "y": 694,
+          "h": 150
+        }
+      ],
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "w": 770,
+        "h": 417,
+        "nodes": [
+          {
+            "id": "41",
+            "x": 30,
+            "y": 63,
+            "w": 326,
+            "h": 150
+          },
+          {
+            "id": "41B",
+            "x": 380,
+            "y": 63,
+            "w": 168,
+            "h": 150
+          },
+          {
+            "id": "41C",
+            "x": 572,
+            "y": 63,
+            "w": 168,
+            "h": 150
+          },
+          {
+            "id": "41D",
+            "x": 30,
+            "y": 241,
+            "w": 168,
+            "h": 150
+          },
+          {
+            "id": "42",
+            "x": 380,
+            "y": 241,
+            "w": 168,
+            "h": 150
+          }
+        ]
+      }
+    }
+  ],
+  "card": {
+    "width": 150,
+    "height": 110,
+    "gap": 8
+  }
+}

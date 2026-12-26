@@ -1,41 +1,43 @@
-# 死亡空间：导火索 · 重燃 / Dead Space: Ignition Reignited
+# Dead Space Ignition Port · Xbox B4
 
-**Xbox · Windows x64 · Multiplayer Test Build 3**
+## 变更源码与核验
 
-1. 请解压到新目录，再运行 `HLEIG-Online.exe`。两个版本都使用玩家自行准备的 `Franco.marker`，也可指定已导入的数据。联机模板档随程序提供，两版各自保存个人档案。此 Godot 测试包仅用于联机，移植版另有战役入口。
-2. 选「创建局域网房间」，指定私有网卡或虚拟局域网网卡。默认 TCP 27878 被占用时，请换成空闲端口。双方选择「硬件破解 MP1」第 1 关。
-3. 房主复制邀请。房客选「加入局域网房间」，选同一局域网的网卡，将完整的 `IPv4:端口 房间码` 粘到地址框。也可以手动输入地址和 12 位码。房主接受后，双方点「准备」，由房主开始。
-4. 可选的附近房间功能会向所选子网广播房间码。只在可信局域网启用。房客选网卡再点「查找附近的房间」。不支持广播的虚拟网络请用手动邀请。仍须房主批准。
-5. 公网默认关闭。旧内置预设升级后停用，明确设置的自定义服务器保留。可自行部署 [Server Test 1](https://github.com/SomJsA/HLEIG-Ignition-Private-Server/releases/tag/community-server-test-1)。快速匹配要求双方在同一服务器各自绑定识别码，选择兼容关卡并关闭排位。局域网不要求绑定。
+此目录收录 Windows 启动器、剧情助手、联机组件、Android 应用和相关原生改动。对应程序是 `HLEIG-Xbox-Windows-x64-B4.zip` 和 `HLEIG-Xbox-Android-arm64-B4.apk`。B4.json 记录版本、程序摘要及构建输入。重编需另备完整 SDK、工程依赖和自有素材。
 
-**已测范围**　Windows 同一宿主的 VMnet1 上，两版交换房主，检查了加入审批和每方向 139 帧输入与棋盘一致性。快速匹配在本机服务上测试到双方进入加载。公网穿透、真实双手柄游玩及本版整局结算仍待实测。
+在本目录使用 Python 3.10 或更新版本执行 `python -B verify.py` 核验源码。把两份程序放到同一目录，再执行 `python -B verify.py --packages <程序目录>` 核验整包摘要和所有成员。程序无需解压。`program.sha256` 相对 Windows ZIP 的唯一顶层目录，`android.sha256` 相对 APK 根目录，`sources.sha256` 相对此目录。每项使用 SHA-256、两个空格、相对路径。`packages.sha256` 记录两个程序文件。
 
-## English
+### Windows
 
-Extract into a new folder and run `HLEIG-Online.exe`. Supply your own `Franco.marker` or select previously imported data. The two editions keep separate profiles. The Godot package is for multiplayer. The Port also includes a campaign launcher.
+用 Windows PowerShell 5.1 和 .NET Framework 4.x x64 编译启动器。联机组件使用同一套 Python 和 PyInstaller 环境，输出到空目录。
 
-Host a LAN room on a private or virtual LAN adapter. If TCP 27878 is busy, choose a free port. For mixed clients, select Hardware Crack MP1, level 1. The guest selects a local adapter and pastes the entire `IPv4:port room-code` invitation in the address field, or enters the address and 12-character code separately. The host accepts the guest. Both players ready up and the host starts the game.
+~~~powershell
+.\windows\build-windows-launcher.ps1 -Online -Output .\out\HLEIG-Online.exe
+.\peer\deploy\build-peer-windows.ps1 -Python (Get-Command python).Source -Output .\out\peer-build
+python -B -m unittest discover -s peer/tests -p test_lan_room.py
+~~~
 
-Optional nearby discovery broadcasts the code on the selected subnet. Enable it only on a trusted LAN. Use manual invitations if a virtual network blocks broadcasts. Host approval still applies.
+原生代码需要匹配的 ReXGlue SDK、宿主工程、生成的运行时和原编译选项。将 native/projects/ds_ignition/src 里的变更文件放回原工程。room_frame_link.cpp 包含自建服务的路径前缀处理。
 
-Internet play is off by default. This build retires old presets and preserves explicitly configured custom servers. Quick match requires both players to bind their own IDs on the same compatible self-hosted server and select a compatible, unranked level. LAN play needs no account.
+### Android
 
-Verified on one Windows host using VMnet1, with both host roles and 139 matching input and board frames each. A local server test reached loading on both clients via quick match. Internet traversal, two physical controllers and a full B3 round remain unverified.
+使用 JDK 21、Gradle 8.12、Android Gradle Plugin 8.7.3、Android SDK 35、NDK 29.0.14206865、Chaquopy 17.2.0 与 Python 3.13。构建目标为 arm64-v8a，最低 API 26。安装包名 `org.somjs.hleig.xbox360.beta`，版本 0.4.0-beta.4，versionCode 66。
 
-## 联机源码 / Multiplayer source
+把 native/android/xam_content.cpp 放回对应的原生工程，在编译该文件时定义 `REX_IGNITION_QA_PROCESS="org.somjs.hleig.xbox360.beta:campaign"`，重新链接 librexxam.so，并放入相应的运行时库目录。先配置本机 SDK 和离线依赖，再在 android/android-app 执行下列命令。尖括号参数需替换为本地路径。另需自备启动器图片、初始空白存档模板及项目所需资源。`android/qa` 内有服务地址单元测试及可选的 Gradle 初始化脚本。签名由发布者独立处理。
 
-本标签提供本次联机启动器、原有本机房间助手源文件、测试和包清单。程序包复用上一版的运行时及房间助手二进制，详见 `B3.json`。完整项目另见各自仓库的开发分支。游戏数据、第三方引擎和工具链需单独准备。
+~~~text
+gradle --offline --no-daemon -Pandroid.useAndroidX=true -PhleigVersionCode=66 -PhleigRemoteLeaderboard -PhleigNativeDir=<hleigNativeDir> :app:assembleRelease :app:lintRelease :app:testReleaseUnitTest
+~~~
 
-This tag contains the Windows lobby sources, the existing local peer source, tests and a program manifest. The runtime and peer binaries are carried forward from the build in `B3.json`. Any native overlay and `BUILD-INPUTS.json` describe that earlier runtime. The source bundle covers multiplayer changes. The parent project, engine, toolchain and licensed game data are separate.
+Xbox Windows 的剧情入口由 room_trace_session.cpp、ds_ignition_movie_trace.cpp 和同目录 WindowsStoryStart.h 配合实现。D3D12 采用 English MP1 SDK，在该 SDK 的 texture_cache.cpp 应用 native/rexglue/no-texture-dump.patch 后重编。原始文件 SHA 收录在 B4.json。
 
-On Windows with .NET Framework 4.x, rebuild the launcher from this directory using PowerShell.
+The Xbox Windows story entry uses room_trace_session.cpp, ds_ignition_movie_trace.cpp and WindowsStoryStart.h. Apply native/rexglue/no-texture-dump.patch to the English MP1 SDK texture_cache.cpp before rebuilding D3D12. B4.json records the original file hash.
 
-```powershell
-.\windows\build-windows-launcher.ps1 -Output .\out\HLEIG-Online.exe -Online
-```
+## Source changes and verification
 
-The switch enables manual self-hosted configuration. A fresh profile starts offline. To run the loopback contract tests, unzip the Server Test 1 source package and provide its directory containing `tests` and `hleig_private`.
+This kit includes the matching Windows launcher, campaign assistant, LAN peer, Android project and native changes. The matching programs are `HLEIG-Xbox-Windows-x64-B4.zip` and `HLEIG-Xbox-Android-arm64-B4.apk`. B4.json records the build inputs and program hashes. Rebuilding requires your own game assets, the corresponding native SDK, full host project and dependencies.
 
-```powershell
-python -B .\tests\check_launcher_contract.py .\windows .\server-test-1
-```
+Run `python -B verify.py` here using Python 3.10 or later. Put both programs in the same directory and run `python -B verify.py --packages <package-directory>` to verify both archives and their members without extracting them. The paths in program.sha256 are relative to the Windows ZIP's top-level directory. The paths in android.sha256 start at the APK root. The file sources.sha256 covers this directory except itself. The file packages.sha256 covers both programs.
+
+For Windows, use PowerShell 5.1 and .NET Framework 4.x x64 for the launcher. Use Python and PyInstaller for the peer. The commands above build both components and run the peer tests. Apply the native source changes under native/projects/ds_ignition/src to the matching host checkout with its original compiler flags. room_frame_link.cpp handles the optional self-hosted service prefix.
+
+For Android, use JDK 21, Gradle 8.12, Android Gradle Plugin 8.7.3, Android SDK 35, NDK 29.0.14206865, Chaquopy 17.2.0 and Python 3.13. The arm64-v8a application `org.somjs.hleig.xbox360.beta` targets API 35 with minimum API 26. Compile native/android/xam_content.cpp with `REX_IGNITION_QA_PROCESS="org.somjs.hleig.xbox360.beta:campaign"` and relink librexxam.so for this edition. Use the Gradle command above in android/android-app with local paths and cached dependencies. Supply launcher graphics, blank seed files, your own assets and native libraries separately. The publisher handles release signing.

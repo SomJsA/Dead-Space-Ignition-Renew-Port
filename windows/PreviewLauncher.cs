@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
-internal sealed class PreviewLauncher : Form
+internal sealed partial class PreviewLauncher : Form
 {
     private readonly string root = AppDomain.CurrentDomain.BaseDirectory;
     private readonly bool godotRoom;
@@ -58,6 +58,9 @@ internal sealed class PreviewLauncher : Form
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
         string directory = AppDomain.CurrentDomain.BaseDirectory;
+        // Do not auto-migrate the player's legacy online identity into a beta profile.
+        if (String.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("HLEIG_DOCUMENTS_ROOT")))
+            Environment.SetEnvironmentVariable("HLEIG_DOCUMENTS_ROOT", FrancoData.DocumentsRoot());
         bool godot = Array.IndexOf(args, "--godot-room") >= 0 || Directory.Exists(Path.Combine(directory, "godot-host"));
 #if HLEIG_REMOTE_LEADERBOARD
         LeaderboardLauncher.SetEdition(godot);
@@ -68,32 +71,9 @@ internal sealed class PreviewLauncher : Form
     private PreviewLauncher(bool godotRoom)
     {
         this.godotRoom = godotRoom;
-        ClientSize = new Size(530, 350);
-        AutoScaleMode = AutoScaleMode.Dpi;
-        StartPosition = FormStartPosition.CenterScreen;
-        FormBorderStyle = FormBorderStyle.FixedDialog;
-        MaximizeBox = false;
-        Font = SystemFonts.MessageBoxFont;
-        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2,
-                                           Padding = new Padding(20), RowCount = 9 };
-        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 53));
-        layout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 47));
-        foreach (int height in new[] { 43, 28, 34, 34, 32, 32, 28, 26, 44 })
-            layout.RowStyles.Add(new RowStyle(SizeType.Absolute, height));
-        layout.Controls.Add(title, 0, 0); layout.SetColumnSpan(title, 2);
-        layout.Controls.Add(dataStatus, 0, 1); layout.SetColumnSpan(dataStatus, 2);
-        layout.Controls.Add(importData, 0, 2); layout.Controls.Add(selectData, 1, 2);
-        layout.Controls.Add(openProfile, 0, 3); layout.Controls.Add(importSave, 1, 3);
-        layout.Controls.Add(interfaceLabel, 0, 4); layout.Controls.Add(interfaceLanguage, 1, 4);
-        layout.Controls.Add(captionLabel, 0, 5); layout.Controls.Add(captionLanguage, 1, 5);
-        layout.Controls.Add(captions, 0, 6); layout.Controls.Add(assistant, 1, 6);
-        layout.Controls.Add(status, 0, 7); layout.SetColumnSpan(status, 2);
-        if (HasCampaign) layout.Controls.Add(play, 0, 8);
-        else { assistant.Visible = importSave.Visible = false; }
-        if (godotRoom) layout.SetColumnSpan(play, 2);
-        else
+        BuildBetaLayout();
+        if (!godotRoom)
         {
-            layout.Controls.Add(localPlay, 1, 8);
             localPlay.Click += async delegate
             {
                 if (MessageBox.Show(this,
@@ -104,15 +84,7 @@ internal sealed class PreviewLauncher : Form
             };
         }
 #if HLEIG_REMOTE_LEADERBOARD
-        ClientSize = new Size(530, 420);
-        layout.RowCount += 2;
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
-        layout.Controls.Add(leaderboard, 0, 9);
         leaderboard.Click += delegate { LeaderboardLauncher.Show(this, root, Chinese); };
-        layout.Controls.Add(multiplayer, 1, 9);
-        layout.Controls.Add(hostLan, 0, 10);
-        layout.Controls.Add(joinLan, 1, 10);
         multiplayer.Click += async delegate {
             try {
                 if (!LeaderboardLauncher.HasServer) LeaderboardLauncher.Show(this, root, Chinese);
@@ -122,12 +94,10 @@ internal sealed class PreviewLauncher : Form
         hostLan.Click += async delegate { await OpenLanRoom(true); };
         joinLan.Click += async delegate { await OpenLanRoom(false); };
 #endif
-        Controls.Add(layout);
         interfaceLanguage.SelectedIndex = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "zh" ? 0 : 1;
         ReadSettings();
         assistant.Checked = HasCampaign && File.Exists(AssistantPath);
         ApplyLanguage();
-        ApplyTitleFont();
         interfaceLanguage.SelectedIndexChanged += delegate { ApplyLanguage(); SaveSettings(); };
         captionLanguage.SelectedIndexChanged += delegate { SaveSettings(); };
         captions.CheckedChanged += delegate { captionLanguage.Enabled = captions.Checked; SaveSettings(); };
@@ -204,7 +174,6 @@ internal sealed class PreviewLauncher : Form
 
     private void ApplyLanguage()
     {
-        title.Text = Text = godotRoom ? "HLEIG · Godot" : "HLEIG · Xbox";
         importData.Text = Chinese ? "导入 Franco.marker" : "Import Franco.marker";
         selectData.Text = Chinese ? "选择已有游戏数据" : "Locate game data";
         importSave.Text = Chinese ? "导入旧存档" : "Import campaign save";
@@ -221,11 +190,13 @@ internal sealed class PreviewLauncher : Form
         hostLan.Text = Chinese ? "创建局域网房间" : "Host LAN room";
         joinLan.Text = Chinese ? "加入局域网房间" : "Join LAN room";
 #endif
+        LocalizeBetaLayout();
         RefreshDataStatus();
     }
 
     private void RefreshDataStatus()
     {
+        UpdateCaptionOptions();
         try
         {
             var location = FrancoData.Resolve(root, true);
@@ -307,10 +278,10 @@ internal sealed class PreviewLauncher : Form
         catch (Exception error) { status.Text = error.Message; }
     }
 
-    private async Task StartCampaign()
+    private async Task StartCampaign(bool storyTree = false)
     {
         if (!HasCampaign) return;
-        if (!godotRoom && (!assistant.Checked || !File.Exists(Path.Combine(root, "Start-Campaign-Navigation.ps1")))) { await StartGame(); return; }
+        if (!storyTree && !godotRoom && (!assistant.Checked || !File.Exists(Path.Combine(root, "Start-Campaign-Navigation.ps1")))) { await StartGame(); return; }
         if (game != null || starting) return;
 #if HLEIG_REMOTE_LEADERBOARD
         if (roomLobby != null && roomLobby.Engaged) return;
@@ -320,7 +291,8 @@ internal sealed class PreviewLauncher : Form
             PrepareGameData();
             string arguments = "-NoProfile -STA -ExecutionPolicy Bypass -File " +
                 Quote(Path.Combine(root, "Start-Campaign-Navigation.ps1")) + " -Client " +
-                (godotRoom ? "Godot" : "Xbox") + (assistant.Checked ? " -EnableAssistant" : "");
+                (godotRoom ? "Godot" : "Xbox") + (assistant.Checked ? " -EnableAssistant" : "") +
+                (storyTree ? " -StoryTree" : "") + " -InterfaceLanguage " + (Chinese ? "zh-CN" : "en");
             var command = new ProcessStartInfo("powershell.exe", arguments)
                 { WorkingDirectory = root, UseShellExecute = false, CreateNoWindow = true };
             ConfigureEngineData(command);
@@ -366,27 +338,18 @@ internal sealed class PreviewLauncher : Form
         return new Font("Microsoft YaHei UI", size);
     }
 
-    private void ApplyTitleFont() { title.Font = LoadFont("mstiffhei-title.ttf", 19); }
+
 
     private void PrepareGameData()
     {
         if (File.Exists(Path.Combine(TitleRoot, "default.xex"))) return;
-        if (!File.Exists(Path.Combine(root, "Start-Ignition.ps1")))
-            throw new IOException("Import Franco.marker or select an existing game-data directory.");
-        var prepare = new ProcessStartInfo("powershell.exe", "-NoProfile -ExecutionPolicy Bypass -File " +
-            Quote(Path.Combine(root, "Start-Ignition.ps1")) + " -PrepareOnly")
-            { UseShellExecute = false, CreateNoWindow = true, RedirectStandardError = true };
-        using (var unpack = Process.Start(prepare))
-        {
-            string error = unpack.StandardError.ReadToEnd();
-            unpack.WaitForExit();
-            if (unpack.ExitCode != 0) throw new IOException(error.Trim());
-        }
+        throw new IOException(Chinese ? "请导入 Franco.marker 或选择已解压的游戏数据目录。" :
+            "Import Franco.marker or select an existing game data folder.");
     }
 
     private void EnableLaunchControls(bool enabled)
     {
-        play.Enabled = enabled && HasCampaign;
+        stories.Enabled = play.Enabled = enabled && HasCampaign;
         localPlay.Enabled = enabled;
         importData.Enabled = selectData.Enabled = importSave.Enabled = enabled;
 #if HLEIG_REMOTE_LEADERBOARD
@@ -487,8 +450,7 @@ internal sealed class PreviewLauncher : Form
         {
             if (configure == null) await Task.Run((Action)PrepareGameData);
             if (IsDisposed) return false;
-            ApplyTitleFont();
-            var runtime = Path.Combine(root, "runtime");
+                var runtime = Path.Combine(root, "runtime");
             string profile;
 #if HLEIG_REMOTE_LEADERBOARD
             if (configure != null)
@@ -506,7 +468,7 @@ internal sealed class PreviewLauncher : Form
                 " --kernel.license_mask=1 --hid.mnk_mode=true --ui.fullscreen=false --ui.window_width=1280" +
                 " --ui.window_height=720 --ui.aspect_ratio=16:9 --gpu.frame_limit=60 --gpu.resolution_scale_x=1" +
                 " --gpu.resolution_scale_y=1 --gpu.xenos.swap_post_effect=none")
-                { UseShellExecute = false, WorkingDirectory = runtime, RedirectStandardOutput = true };
+                { UseShellExecute = false, WorkingDirectory = cache, RedirectStandardOutput = true };
             info.Arguments += " " + Quote("--app.cache_root=" + cache);
             if (local)
             {
@@ -520,7 +482,7 @@ internal sealed class PreviewLauncher : Form
             if (godotRoom)
             {
                 info.FileName = Path.Combine(root, "Godot.exe");
-                info.WorkingDirectory = root;
+                info.WorkingDirectory = cache;
                 info.Arguments = "--path " + Quote(Path.Combine(root, "godot-host")) +
                     " --rendering-method gl_compatibility -- --windows-live " + Quote(TitleRoot) +
                     " " + Quote(profile) + " " + Quote(cache) + " --mp1-room";
@@ -551,6 +513,7 @@ internal sealed class PreviewLauncher : Form
             game = new Process { StartInfo = info };
             game.OutputDataReceived += ReadClock;
             game.Start();
+            PortGameWindow.Follow(game, root, godotRoom);
             game.BeginOutputReadLine();
             timer.Start();
             Hide();
@@ -577,9 +540,39 @@ internal sealed class PreviewLauncher : Form
         string seed = Path.Combine(root, "story-seed");
         string content = Path.Combine(profile, "B13EBABEBABEBABE", "58410A7B");
         string data = Path.Combine(content, "00000001", "SaveGame", "vt3_save.bin");
-        if (File.Exists(data)) return;
-        CopyMissing(Path.Combine(seed, "SaveGame.header"), Path.Combine(content, "Headers", "00000001", "SaveGame.header"));
-        CopyMissing(Path.Combine(seed, "vt3_save.bin"), data);
+        string header = Path.Combine(content, "Headers", "00000001", "SaveGame.header");
+        string dataSeed = Path.Combine(seed, "vt3_save.bin");
+        string headSeed = Path.Combine(seed, "SaveGame.header");
+        if (!ProfileSize(dataSeed, 2048) || !ProfileSize(headSeed, 328))
+            throw new IOException(Chinese ? "联机初始存档不完整，请重新解压程序包。" :
+                "The multiplayer starter is incomplete. Extract a clean copy of the program.");
+        if (!(File.Exists(data) && File.Exists(header)))
+        {
+            if (!MatchesOrMissing(data, dataSeed) || !MatchesOrMissing(header, headSeed)) throw ProfileError();
+            CopyMissing(headSeed, header);
+            CopyMissing(dataSeed, data);
+        }
+        if (!ProfileSize(data, 2048) || !ProfileSize(header, 328)) throw ProfileError();
+    }
+
+    private IOException ProfileError()
+    {
+        return new IOException(Chinese ? "多人存档不完整，已保留原文件。请先备份再恢复。" :
+            "Multiplayer save is incomplete. Original files preserved. Back up before restoring.");
+    }
+
+    private static bool ProfileSize(string file, long size)
+    {
+        return File.Exists(file) && new FileInfo(file).Length == size;
+    }
+
+    private static bool MatchesOrMissing(string path, string seed)
+    {
+        if (!File.Exists(path)) return true;
+        if (!ProfileSize(path, new FileInfo(seed).Length)) return false;
+        byte[] a = File.ReadAllBytes(path), b = File.ReadAllBytes(seed);
+        for (int i = 0; i < a.Length; ++i) if (a[i] != b[i]) return false;
+        return true;
     }
 
     private static void CopyMissing(string source, string output)
@@ -652,9 +645,10 @@ internal sealed class PreviewLauncher : Form
             ClearGodotTicket();
             if (overlay != null) overlay.Hide();
             timer.Stop();
+            int exitCode = game.ExitCode;
             game.Dispose();
             game = null;
-            status.Text = "";
+            status.Text = exitCode == 0 ? "" : (Chinese ? "游戏已退出，代码 " : "Game exited with code ") + exitCode;
             EnableLaunchControls(true);
             Show();
 #if HLEIG_REMOTE_LEADERBOARD

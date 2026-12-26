@@ -1,0 +1,12 @@
+pluginManagement {
+    repositories {
+        mavenCentral()
+        google()
+        gradlePluginPortal()
+    }
+}
+
+include ':app'
+if (providers.gradleProperty('hleigGodotHost').isPresent()) {
+    include ':godot-host'
+}

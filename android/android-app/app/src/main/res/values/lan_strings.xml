@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lan_title">Local Network Play</string>
+    <string name="lan_host">Host on selected adapter</string>
+    <string name="lan_join">Join by host address</string>
+    <string name="lan_port">Listen port (default 27878)</string>
+    <string name="lan_host_address">Host IPv4 or full invitation with port and room code</string>
+    <string name="lan_no_adapter">No active IPv4 network adapter was found.</string>
+    <string name="lan_bad_address">Enter a valid IPv4 address and port from 1 to 65535.</string>
+    <string name="lan_approve">Accept guest</string>
+    <string name="lan_wait_approval">Waiting for the host to accept.</string>
+    <string name="lan_start_error">Could not open the LAN room. Check the selected adapter, port and game data.</string>
+    <string name="room_quick_match">Quick match (unranked)</string>
+</resources>

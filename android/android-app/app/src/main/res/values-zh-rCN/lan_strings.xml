@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lan_title">局域网联机</string>
+    <string name="lan_host">在所选网卡监听</string>
+    <string name="lan_join">按房主地址加入</string>
+    <string name="lan_port">监听端口（默认 27878）</string>
+    <string name="lan_host_address">房主 IPv4 地址或整段邀请（地址、端口和房间码）</string>
+    <string name="lan_no_adapter">未找到启用的 IPv4 网卡。</string>
+    <string name="lan_bad_address">请输入有效的 IPv4 地址和 1 到 65535 之间的端口。</string>
+    <string name="lan_approve">接受加入</string>
+    <string name="lan_wait_approval">等待房主接受。</string>
+    <string name="lan_start_error">无法打开局域网房间，请检查所选网卡、端口和游戏数据。</string>
+    <string name="room_quick_match">快速匹配（非排位）</string>
+</resources>

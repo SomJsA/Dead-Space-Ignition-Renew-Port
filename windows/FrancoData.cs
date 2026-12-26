@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 
 public sealed class FrancoData
@@ -25,7 +25,7 @@ public sealed class FrancoData
         if (!String.IsNullOrWhiteSpace(configured)) return Path.GetFullPath(configured);
         string documents = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
         if (String.IsNullOrWhiteSpace(documents)) throw new IOException("Windows Documents is unavailable.");
-        return Path.Combine(documents, "HLEIG");
+        return Path.Combine(documents, "HLEIG", "PrivateTest");
     }
 
     public static string DataDirectory()
@@ -157,5 +157,75 @@ public sealed class FrancoData
             return ReadMarked(directory);
         }
         return legacy;
+    }
+}
+
+// Shared by the launcher and navigation entry point. Only receives this launch's
+// child process object. Title and icon updates never activate a window.
+public static class PortGameWindow
+{
+    private const string User = "user32.dll";
+    [System.Runtime.InteropServices.DllImport(User)]
+    private static extern uint GetWindowThreadProcessId(IntPtr window, out uint process);
+    [System.Runtime.InteropServices.DllImport(User, EntryPoint="SendMessageTimeoutW", CharSet=System.Runtime.InteropServices.CharSet.Unicode)]
+    private static extern IntPtr SetTitle(IntPtr window, uint message, IntPtr param, string text, uint flags, uint timeout, out IntPtr result);
+    [System.Runtime.InteropServices.DllImport(User, EntryPoint="SendMessageTimeoutW")]
+    private static extern IntPtr SetIcon(IntPtr window, uint message, IntPtr param, IntPtr icon, uint flags, uint timeout, out IntPtr result);
+    [System.Runtime.InteropServices.DllImport("shell32.dll", CharSet=System.Runtime.InteropServices.CharSet.Unicode)]
+    private static extern uint ExtractIconEx(string file, int index, out IntPtr large, out IntPtr small, uint count);
+    [System.Runtime.InteropServices.DllImport(User)]
+    private static extern bool DestroyIcon(IntPtr icon);
+
+    public static void Follow(System.Diagnostics.Process child, string root, bool godot)
+    {
+        int id = child.Id;
+        DateTime started;
+        try { started = child.StartTime; }
+        catch (InvalidOperationException) { return; }
+        catch (System.ComponentModel.Win32Exception) { return; }
+        string expected = Path.GetFullPath(Path.Combine(root, godot ? "Godot.exe" : @"runtime\ds_ignition.exe"));
+        string label = "Dead Space Ignition Port · " + (godot ? "Godot" : "Xbox");
+        System.Threading.ThreadPool.QueueUserWorkItem(delegate
+        {
+            IntPtr large = IntPtr.Zero, small = IntPtr.Zero, last = IntPtr.Zero;
+            try
+            {
+                using (var app = System.Diagnostics.Process.GetProcessById(id))
+                {
+                    if (app.StartTime != started ||
+                        !String.Equals(app.MainModule.FileName, expected, StringComparison.OrdinalIgnoreCase)) return;
+                    ExtractIconEx(Path.Combine(root, "HLEIG-Online.exe"), 0, out large, out small, 1);
+                    do
+                    {
+                        app.Refresh();
+                        IntPtr handle = app.MainWindowHandle;
+                        uint owner;
+                        if (handle == IntPtr.Zero || GetWindowThreadProcessId(handle, out owner) == 0 || owner != id) continue;
+                        IntPtr result;
+                        string title = app.MainWindowTitle;
+                        // A restarted Xbox session can already have received its native
+                        // title by the first poll. Only accept the known game windows.
+                        bool nativeTitle = !godot &&
+                            title.StartsWith("ds_ignition [rexglue-", StringComparison.OrdinalIgnoreCase);
+                        if (title.Length != 0 && title != label && !nativeTitle &&
+                            title.IndexOf("Ignition", StringComparison.OrdinalIgnoreCase) < 0 &&
+                            title.IndexOf("Godot", StringComparison.OrdinalIgnoreCase) < 0) continue;
+                        if (title != label) SetTitle(handle, 12, IntPtr.Zero, label, 2, 120, out result);
+                        if (last == handle) continue;
+                        if (small != IntPtr.Zero && SetIcon(handle, 128, IntPtr.Zero, small, 2, 120, out result) == IntPtr.Zero) continue;
+                        if (large != IntPtr.Zero && SetIcon(handle, 128, new IntPtr(1), large, 2, 120, out result) == IntPtr.Zero) continue;
+                        last = handle;
+                    } while (!app.WaitForExit(last == IntPtr.Zero ? 200 : 1400));
+                }
+            }
+            catch (ArgumentException) { }
+            catch (InvalidOperationException) { }
+            catch (System.ComponentModel.Win32Exception) { }
+            finally
+            {
+                if (small != IntPtr.Zero) DestroyIcon(small);
+                if (large != IntPtr.Zero && large != small) DestroyIcon(large);
+            }
+        });
     }
 }

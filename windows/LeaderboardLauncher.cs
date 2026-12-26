@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -96,13 +96,22 @@ internal sealed class LeaderboardLauncher
 
     private static string NormalizeOrigin(string address)
     {
+        if (String.IsNullOrWhiteSpace(address)) throw new FormatException();
+        string raw = address.Trim();
+        int start = raw.IndexOf("://", StringComparison.Ordinal);
+        int slash = start < 0 ? -1 : raw.IndexOf('/', start + 3);
+        string suffix = slash < 0 ? "" : raw.Substring(slash);
+        bool mounted = suffix == "/hleig" || suffix == "/hleig/";
         Uri uri;
-        if (!Uri.TryCreate(address.Trim(), UriKind.Absolute, out uri)
+        if (start < 1 || raw.IndexOfAny(new[] { '?', '#', '@', '\\' }) >= 0
+            || (!mounted && suffix != "" && suffix != "/")
+            || !Uri.TryCreate(raw, UriKind.Absolute, out uri)
             || (uri.Scheme != "http" && uri.Scheme != "https") || String.IsNullOrEmpty(uri.Host)
             || uri.UserInfo.Length != 0 || uri.Query.Length != 0 || uri.Fragment.Length != 0
-            || uri.AbsolutePath != "/" || uri.Port == 0 || address.Contains("\\"))
+            || uri.Port == 0 || (mounted ? uri.AbsolutePath != suffix : uri.AbsolutePath != "/"))
             throw new FormatException();
-        return uri.GetLeftPart(UriPartial.Authority).ToLowerInvariant();
+        // Include the service name in saved settings, device identity and all API calls.
+        return uri.GetLeftPart(UriPartial.Authority).ToLowerInvariant() + (mounted ? "/hleig" : "");
     }
 
     private static string NormalizeDigits(string input)
@@ -285,7 +294,7 @@ internal sealed class LeaderboardLauncher
     {
         var saved = Load();
         using (var dialog = new Form {
-            Text = chinese ? "公网联机与排行榜" : "Online play and leaderboards", ClientSize = new Size(500, 230),
+            Text = chinese ? "自建服务器" : "Self-hosted server", ClientSize = new Size(500, 230),
             StartPosition = FormStartPosition.CenterParent, FormBorderStyle = FormBorderStyle.FixedDialog,
             MaximizeBox = false, MinimizeBox = false
         })
@@ -308,7 +317,7 @@ internal sealed class LeaderboardLauncher
                 Text = bound ? (chinese ? "注销本设备" : "Unbind this device")
                     : (chinese ? "保存／绑定" : "Save / bind") };
             AddRow(fields, 0, chinese ? "服务器" : "Server", mode);
-            AddRow(fields, 1, chinese ? "自定义地址" : "Custom URL", origin);
+            AddRow(fields, 1, chinese ? "服务器基址" : "Server base URL", origin);
             AddRow(fields, 2, chinese ? "自定义令牌" : "Custom token", token);
             AddRow(fields, 3, chinese ? "数字识别码" : "Numeric code", code);
             fields.Controls.Add(status, 0, 4);
@@ -320,7 +329,12 @@ internal sealed class LeaderboardLauncher
                 code.Enabled = !bound && mode.SelectedIndex == 1;
             };
             update();
-            mode.SelectedIndexChanged += delegate { update(); };
+            Action showHint = delegate {
+                status.Text = origin.Enabled ? (chinese ? "如地址含 /hleig，请保留它。不要加 /v1 或 /v2。"
+                    : "Keep /hleig if supplied. Do not add /v1 or /v2.") : String.Empty;
+            };
+            showHint();
+            mode.SelectedIndexChanged += delegate { update(); showHint(); };
             action.Click += async delegate
             {
                 action.Enabled = false;

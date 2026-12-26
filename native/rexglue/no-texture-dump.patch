@@ -1,0 +1,56 @@
+--- a/src/gpu/xenos/d3d12/texture_cache.cpp
++++ b/src/gpu/xenos/d3d12/texture_cache.cpp
+@@ -1630,53 +1630,6 @@
+       }
+     }
+   }
+-  const u32 capture_base_size = d3d12_texture.GetGuestBaseSize();
+-  if (load_base && texture_key.base_page != 0 && width <= 4096 && height <= 4096) {
+-    const std::filesystem::path key_dir = "xenos_texture_dumps";
+-    const std::filesystem::path key_path =
+-        key_dir / std::format("key_{:08X}_{}x{}_fmt{:02X}_{}.txt",
+-                              texture_key.base_page << 12, width, height,
+-                              static_cast<u32>(guest_format), capture_base_size);
+-    if (!std::filesystem::exists(key_path)) {
+-      std::error_code key_error;
+-      std::filesystem::create_directories(key_dir, key_error);
+-      if (!key_error) {
+-        std::ofstream key_file(key_path);
+-        key_file << "guest_base=0x" << std::hex << (texture_key.base_page << 12)
+-                 << " width=" << std::dec << width << " height=" << height
+-                 << " format=" << static_cast<u32>(guest_format)
+-                 << " base_size=" << capture_base_size
+-                 << " pitch_blocks=" << (texture_key.pitch << 5)
+-                 << " endianness=" << static_cast<u32>(texture_key.endianness)
+-                 << " tiled=" << texture_key.tiled
+-                 << " packed_mips=" << texture_key.packed_mips
+-                 << " mip_max_level=" << texture_key.mip_max_level
+-                 << " depth_or_array_size=" << texture_key.GetDepthOrArraySize()
+-                 << " dimension=" << static_cast<u32>(texture_key.dimension)
+-                 << " mip_page=0x" << std::hex << (texture_key.mip_page << 12)
+-                 << "\n";
+-      }
+-    }
+-  }
+-  if (load_base && texture_key.base_page != 0 && width <= 4096 && height <= 4096 &&
+-      capture_base_size != 0 && capture_base_size <= 0x01000000) {
+-    const std::filesystem::path dump_dir = "xenos_texture_dumps";
+-    const std::filesystem::path dump_path =
+-        dump_dir / std::format("xenos_{:08X}_{}x{}_fmt{:02X}_{}.bin",
+-                               texture_key.base_page << 12, width, height,
+-                               static_cast<u32>(guest_format), capture_base_size);
+-    if (!std::filesystem::exists(dump_path)) {
+-      std::error_code dump_error;
+-      std::filesystem::create_directories(dump_dir, dump_error);
+-      std::vector<std::byte> dump_bytes(capture_base_size);
+-      if (!dump_error && GetSharedMemory().GetPhysicalMemory()
+-                              .CopyFromPhysical(texture_key.base_page << 12, dump_bytes)) {
+-        std::ofstream dump_file(dump_path, std::ios::binary);
+-        dump_file.write(reinterpret_cast<const char*>(dump_bytes.data()),
+-                        static_cast<std::streamsize>(dump_bytes.size()));
+-      }
+-    }
+-  }
+   const xenos::FormatInfo* guest_format_info = xenos::FormatInfo::Get(guest_format);
+   u32 block_width = guest_format_info->block_width;
+   u32 block_height = guest_format_info->block_height;
