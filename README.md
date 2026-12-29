@@ -1,6 +1,6 @@
 # Dead Space Ignition · port
 
-**Windows B5-W1 · Android v69 · 公开测试 / Public test**
+**R0.8 · Windows B5-W1 · Android v69 · 公开测试 / Public test**
 
 [下载与安装 / Downloads](https://github.com/SomJsA/Dead-Space-Ignition-Renew-Port/releases/tag/lan-test-build-5-w1-a69) · [两版对照 / Choose an edition](https://github.com/SomJsA/Dead-Space-Ignition-Renew-Hub/blob/test-build-5-w1-a69/README.md) · [构建说明](B5/README.zh-CN.md) · [Build instructions](B5/README.md)
 
@@ -49,3 +49,4 @@ Run `python -B verify.py` here using Python 3.10 or later. Put both programs in 
 For Windows, use PowerShell 5.1 and .NET Framework 4.x x64 for the launcher. Use Python and PyInstaller for the peer. The commands above build both components and run the peer tests. Apply the native source changes under native/projects/ds_ignition/src to the matching host checkout with its original compiler flags. room_frame_link.cpp handles the optional self-hosted service prefix.
 
 For Android, use JDK 21, Gradle 8.12, Android Gradle Plugin 8.7.3, Android SDK 35, NDK 29.0.14206865, Chaquopy 17.2.0 and Python 3.13. The arm64-v8a application `org.somjs.hleig.xbox360.beta` targets API 35 with minimum API 26. Compile native/android/xam_content.cpp with `REX_IGNITION_QA_PROCESS="org.somjs.hleig.xbox360.beta:campaign"` and relink librexxam.so for this edition. Use the Gradle command above in android/android-app with local paths and cached dependencies. Supply launcher graphics, blank seed files, your own assets and native libraries separately. The publisher handles release signing.
+
