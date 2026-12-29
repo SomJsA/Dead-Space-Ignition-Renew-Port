@@ -1,6 +1,6 @@
 # Dead Space Ignition · port
 
-**Windows B5-W1 · Android v69 · 私有测试 / Private test**
+**Windows B5-W1 · Android v69 · 公开测试 / Public test**
 
 [下载与安装 / Downloads](https://github.com/SomJsA/Dead-Space-Ignition-Renew-Port/releases/tag/lan-test-build-5-w1-a69) · [两版对照 / Choose an edition](https://github.com/SomJsA/Dead-Space-Ignition-Renew-Hub/blob/test-build-5-w1-a69/README.md) · [构建说明](B5/README.zh-CN.md) · [Build instructions](B5/README.md)
 
