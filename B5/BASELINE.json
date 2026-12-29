@@ -10,7 +10,7 @@
   "edition": "Xbox",
   "overrides": {
     "android/android-app/app/build.gradle": {
-      "after": "67af8a2ae338a143551745599e86ddb6a5d2c3b14e30083105bbbece6e2688a0",
+      "after": "4a5a448df6d72f00dcca708b64176905f41fb33a6e15caa4936ac8c9e1b93ee0",
       "before": "32ba0d347ee365a2bd59b48df8889acaa11acdb680790bb19801729006a61a1e"
     },
     "android/android-app/app/src/main/java/com/hleig/xbox360/CampaignAssistant.java": {
@@ -90,7 +90,7 @@
       "before": "fa41f09a363516562836b89da98ebb3b3c785c078f6cb0c8cff9c9d453a5a245"
     },
     "android/branding/android/res/values/port_branding.xml": {
-      "after": "1b0dc3296e58e56d29c3f6ce07a858479028c7cb90c3fcb52019e8b0d9d6f491",
+      "after": "cd733eb41531d6fa4e8d5f74c3fbf6478c12177a8ae34e1b6517cf49bd9f8ab0",
       "before": "7ac989de06fa2807516c434e5f16acdfb2dfe8a38f43a82ff8a9688297cc14fd"
     },
     "native/android/xbox/ds_ignition_movie_trace.cpp": {
@@ -193,6 +193,10 @@
       "after": "e8c5903d4999062b7d67b729fc0568dbf3bce13e39bbc59efb857516f8bf83df",
       "before": null
     },
+    "windows/ACCOUNT.md": {
+      "after": "97854e97a43cd4246200ad8ebe83b014fb84b518b3d9f101f8d89a2da0073aa9",
+      "before": null
+    },
     "windows/CampaignCanvas.cs": {
       "after": "7b5cca16bebc4f08cc83fe5720e82f0f42f518828f9ecd6f26e2d5b243b01c39",
       "before": "c02ecc3127321743665c94f63e9bfe4d79e19e4332575519968295304de506cd"
@@ -206,11 +210,11 @@
       "before": "579de8db86cf84848f577fbaf236a5b8622c1545d89f0791e2fa070250069bed"
     },
     "windows/PrivateBetaLayout.cs": {
-      "after": "2d7d0a6c22bfa326c023c18b08700e100f9939aa00e962184feb179970fbeeae",
+      "after": "348272d60c04d8b9ae8231589cbd585ad0ee335c2acb8f68b304b7ccf83db7d6",
       "before": "efb5eb52eba30eccb857c657b577877cc88a7c40cd6c5a3ed6965d762e63d659"
     },
     "windows/START-HERE.txt": {
-      "after": "0258326289ba43e6930c79ab92feedcc9f3939d41f62a2ec82b14bee1006573a",
+      "after": "ad0eba8df80ba597cff43e173fa9cab2bb5c22957b9dfe4cafc2e772de6256a9",
       "before": "29206c6fd3089ff5ccdefcd787692500f99263bcd58988f6ab6b4edd63d544ab"
     },
     "windows/Start-Campaign-Navigation.ps1": {

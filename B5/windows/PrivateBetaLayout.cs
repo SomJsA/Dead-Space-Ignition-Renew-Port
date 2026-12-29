@@ -87,7 +87,7 @@ internal sealed partial class PreviewLauncher
         title.UseCompatibleTextRendering = false;
         SetLabel(versionLabel, Mint, ContentAlignment.MiddleRight);
         versionLabel.Font = new Font("Segoe UI Semibold", 10, FontStyle.Regular);
-        versionLabel.Text = godotRoom ? "GODOT   /   B4" : "XBOX   /   B4";
+        versionLabel.Text = godotRoom ? "GODOT   /   B5-W1" : "XBOX   /   B5-W1";
         heading.Controls.Add(title, 0, 0);
         heading.Controls.Add(versionLabel, 1, 0);
         body.Controls.Add(heading, 0, 0);
@@ -283,7 +283,7 @@ internal sealed partial class PreviewLauncher
     private void LocalizeBetaLayout()
     {
         LocalizeGuide();
-        Text = "Dead Space Ignition Port · " + (godotRoom ? "Godot" : "Xbox") + " B4";
+        Text = "Dead Space Ignition Port · " + (godotRoom ? "Godot" : "Xbox") + " B5-W1";
         title.Text = "Dead Space Ignition Port";
         storyHeading.Text = Chinese ? "故事模式" : "Story";
         netHeading.Text = Chinese ? "局域网  /  硬件破解 1" : "LAN  /  Hardware Crack 1";

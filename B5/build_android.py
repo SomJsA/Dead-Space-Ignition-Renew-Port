@@ -1,4 +1,4 @@
-"""Build the B5 official beta from a verified isolated Android source tree."""
+"""Build the Android v69 release from a verified isolated Android source tree."""
 from pathlib import Path
 from hashlib import sha256
 import argparse
@@ -27,7 +27,7 @@ def main():
     source=args.source.resolve(strict=True)/'android/android-app'
     module=source/recipe['module']/'build.gradle'
     text=module.read_text('utf8')
-    for required in [recipe['applicationId'],'0.4.0-beta.5','versionCode = 68']:
+    for required in ["applicationId = '" + recipe['applicationId'] + "'",'0.4.0-rc.2','versionCode = 69']:
         if required not in text:raise ValueError('Build identity '+required)
     options=[args.gradle,'-p',str(source)]
     for item in recipe['arguments']:
@@ -37,7 +37,7 @@ def main():
             path=runtime if label=='runtime' else Path(config[label]).resolve(strict=True)
             item=key+'='+path.as_posix()
         options.append(item)
-    print('Identity',recipe['applicationId'],'versionCode 68')
+    print('Identity',recipe['applicationId'],'versionCode 69')
     if args.dry_run:return
     env=dict(os.environ)
     env.update(ANDROID_HOME=str(args.sdk),ANDROID_SDK_ROOT=str(args.sdk),JAVA_HOME=str(args.jdk),

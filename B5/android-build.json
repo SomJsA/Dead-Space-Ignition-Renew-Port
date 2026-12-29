@@ -1,16 +1,16 @@
 {
   "androidSdk": 35,
-  "applicationId": "org.somjs.hleig.xbox360.beta",
+  "applicationId": "org.somjs.hleig.xbox360",
   "arguments": [
     "--offline",
     "--no-daemon",
     "--no-build-cache",
     "--console=plain",
     "-Pandroid.useAndroidX=true",
-    "-PhleigVersionCode=68",
+    "-PhleigVersionCode=69",
     "-PhleigPlayerAccounts",
     "-PhleigNativeDir=@{runtime}",
-    "--max-workers=4",
+    "--max-workers=2",
     ":app:assembleRelease",
     ":app:lintRelease",
     ":app:testReleaseUnitTest"
@@ -39,9 +39,9 @@
     "arm64-v8a/librexppc.so": "b92f32c120658e911d739c18b7094d88f8d8e597ee99064fe8d2ccd4150aa6ab",
     "arm64-v8a/librexui-sdl3.so": "b1031e49d2aff25eeaf142ef25bd9f1373f0e4b481fd793879dc14b683a123ec",
     "arm64-v8a/librexui.so": "a45baac1c0255cc5b3deb9f24b15b7b93e0998c426243c056d7724ad888ed708",
-    "arm64-v8a/librexxam.so": "fa2dc009620949cdee3dacec8f6dbe612b7f85c76f74b5e546f4de74666dbf5e",
+    "arm64-v8a/librexxam.so": "e015a46741c9808aee51fc3e59e84727e9b28ad462e46b5d11acd490fdd44fe8",
     "arm64-v8a/librexxbdm.so": "804f465fb0d443ca1931d032628ef679b551601bfd94f3c8960f87adede8e06b"
   },
-  "versionCode": 68,
-  "versionName": "0.4.0-beta.5"
+  "versionCode": 69,
+  "versionName": "0.4.0-rc.2"
 }
