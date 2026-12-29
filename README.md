@@ -2,7 +2,7 @@
 
 **Windows B5-W1 · Android v69 · 私有测试 / Private test**
 
-[下载与安装 / Downloads](https://github.com/SomJsA/Dead-Space-Ignition-Port/releases/tag/lan-test-build-5-w1-a69) · [两版对照 / Choose an edition](https://github.com/SomJsA/HLEIG/blob/test-build-5-w1-a69/README.md) · [构建说明](B5/README.zh-CN.md) · [Build instructions](B5/README.md)
+[下载与安装 / Downloads](https://github.com/SomJsA/Dead-Space-Ignition-Renew-Port/releases/tag/lan-test-build-5-w1-a69) · [两版对照 / Choose an edition](https://github.com/SomJsA/Dead-Space-Ignition-Renew-Hub/blob/test-build-5-w1-a69/README.md) · [构建说明](B5/README.zh-CN.md) · [Build instructions](B5/README.md)
 
 以下为上轮基线文档。 The previous baseline notes follow.
 
