@@ -2,6 +2,10 @@
 
 **R0.8 · Windows B5-W1 · Android v69 · 公开测试 / Public test**
 
+Bug 修复可能需要一周左右。
+
+Bug fixes may take about a week.
+
 [下载与安装 / Downloads](https://github.com/SomJsA/Dead-Space-Ignition-Renew-Port/releases/tag/lan-test-build-5-w1-a69) · [两版对照 / Choose an edition](https://github.com/SomJsA/Dead-Space-Ignition-Renew-Hub/blob/test-build-5-w1-a69/README.md) · [构建说明](B5/README.zh-CN.md) · [Build instructions](B5/README.md)
 
 以下为上轮基线文档。 The previous baseline notes follow.

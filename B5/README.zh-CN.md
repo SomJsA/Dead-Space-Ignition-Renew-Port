@@ -1,6 +1,6 @@
 # Dead Space Ignition Port · Xbox B5 · Windows W1 / Android v69
 
-这里收录 B5 私有测试版相对 B4 新增或改动的源码，包括 Windows 启动器、Android 应用、原生模块和测试。Godot 版另附 iOS 补件。两种前端分别维护，请使用各自的 B4 基线。
+这里收录 R0.8 公开测试版相对 B4 新增或改动的源码，包括 Windows 启动器、Android 应用、原生模块和测试。Godot 版另附 iOS 补件。两种前端分别维护，请使用各自的 B4 基线。
 
 ## 校验与还原
 

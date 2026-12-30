@@ -1,6 +1,6 @@
 # Dead Space Ignition Port · Xbox B5 · Windows W1 / Android v69
 
-This is an incremental source release for the private B5 test. It includes the changed Windows launcher, Android application, native code and tests. The Godot edition also includes the iOS overlays. The original B4 sources remain in the repository. Keep the two editions separate.
+This source overlay corresponds to the R0.8 public test build. It includes the changed Windows launcher, Android application, native code and tests. The Godot edition also includes the iOS overlays. The original B4 sources remain in the repository. Keep the two editions separate.
 
 ## Verify and apply
 
