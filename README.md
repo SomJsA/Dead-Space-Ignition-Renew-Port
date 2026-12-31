@@ -1,14 +1,8 @@
-# Dead Space Ignition · Port
+# Xbox 360 recompilation workspace
 
-**仅提供 Windows x64 PC 版，推荐使用手柄。** 连接手柄后再启动游戏。下载完成后解压到新目录，运行 `HLEIG-Online.exe`，导入你准备的 `Franco.marker`。
+This repository is an independent feasibility and implementation branch for a native PC/Android port of **Dead Space Ignition** from the Xbox 360/XBLA release.
 
-**Windows x64 PC only. A gamepad is recommended.** Connect it before starting the game. Extract the ZIP into a new directory, run `HLEIG-Online.exe` and import your `Franco.marker`.
-
-[下载 Port / Download Port](https://github.com/SomJsA/Dead-Space-Ignition-Renew-Port/releases/tag/lan-test-build-5-w1-a69) · [玩家手册](https://github.com/SomJsA/Dead-Space-Ignition-Renew-Hub/blob/main/PLAY.zh-CN.md) · [Player guide](https://github.com/SomJsA/Dead-Space-Ignition-Renew-Hub/blob/main/PLAY.md) · [Android & iOS · GodotRemake](https://github.com/SomJsA/Dead-Space-Ignition-Renew-Godot/releases/tag/rc8.1)
-
-## Development
-
-Port uses the Xbox 360 renderer. See [GOALS.md](GOALS.md) for the Windows release criteria. Earlier platform experiments remain archived in the source tree.
+The active product goal is documented in [GOALS.md](GOALS.md): a playable Windows PC build and a playable Android build, with stable 60 FPS as the performance target on declared test configurations.
 
 The existing PS3 recompilation project remains separate. This repository contains only tooling, notes, analysis, and reproducible metadata. The acquired game package and extracted LIVE payload stay local and are ignored by Git.
 
